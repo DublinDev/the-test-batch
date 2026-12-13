@@ -155,3 +155,44 @@ th {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * More contrast, for people who ask their system for it.
+ * The palette is defined once at the top of this file, so darkening a few variables carries through the whole site.
+ */
+@media (prefers-contrast: more) {
+  :root {
+    --espresso-soft: #3d2c23;
+    --raspberry: #8f1c3a;
+    --raspberry-dark: #6b1229;
+    --pistachio: #46633a;
+    --pistachio-dark: #2f4526;
+    --line: #6b5a4c;
+    --shadow: none;
+  }
+
+  input[type='text'],
+  input[type='search'],
+  input[type='email'],
+  input[type='password'],
+  input[type='number'],
+  select {
+    border: 2px solid var(--espresso);
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--espresso);
+  }
+}
+
+/*
+ * Forced colours, such as the Windows contrast themes. The browser swaps our colours for the
+ * person's own and drops background colours and shadows. Anything that showed its state with
+ * a background alone would lose it, so those places get a border, an underline or a system
+ * colour instead. The rest of these rules sit next to the components they belong to.
+ */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 3px solid Highlight;
+  }
+}

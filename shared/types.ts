@@ -77,6 +77,8 @@ export interface SandboxState {
   /** null until the first write. Nothing is stored for visitors who only browse. */
   id: string | null;
   switches: Switches;
+  /** Which attempt of a test this sandbox belongs to. 0 unless the sandbox was created with a higher number. */
+  attempt: number;
   expiresAt: string | null;
 }
 

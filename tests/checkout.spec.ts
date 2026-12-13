@@ -68,6 +68,22 @@ test.describe('checkout', () => {
       await expect(page.getByRole('heading', { name: 'Step 1 of 3: Your details' })).toBeVisible();
     });
 
+    test('required fields carry an asterisk that is drawn by CSS', async ({ page }) => {
+      await page.goto('/checkout');
+      await expect(page.getByTestId('required-note')).toHaveText('Fields marked with * are required.');
+
+      // The asterisk is a ::after pseudo-element, so no locator can find it. Its styles can still be read.
+      const required = page.getByText('Full name', { exact: true });
+      await expect(required).toHaveCSS('content', /^" \*"/, { pseudo: 'after' });
+      await expect(required).toHaveCSS('color', 'rgb(179, 38, 74)', { pseudo: 'after' });
+      await expect(page.getByText('Message on your cake (optional)')).toHaveCSS('content', 'none', { pseudo: 'after' });
+
+      // It is decoration: the field's name is still exactly "Full name", and it says it is required on its own.
+      const field = page.getByRole('textbox', { name: 'Full name', exact: true });
+      await expect(field).toHaveAttribute('aria-required', 'true');
+      await expect(page.getByRole('textbox', { name: /Message on your cake/ })).not.toHaveAttribute('aria-required');
+    });
+
     test('a cake message over the limit is refused', async ({ page }) => {
       await page.getByLabel('Full name').fill('Robin Baker');
       await page.getByLabel('Email address').fill('robin@example.com');

@@ -40,7 +40,7 @@ While changing the site, `npm run dev` gives you hot reloading on http://localho
 | `/bakes` | Listing loaded through the API with skeletons, debounced search, filters, sort and pagination |
 | `/bakes/:slug` | Size and quantity, tabs whose hidden panels stay in the DOM |
 | `/basket` | A table with the same "Remove" button on every row |
-| `/checkout` | Three steps with validation, and a card form in an iframe from a second origin |
+| `/checkout` | Three steps with validation, required fields marked by an asterisk drawn in CSS, and a card form in an iframe from a second origin |
 | `/orders/:number` | Order confirmation and details |
 | `/login`, `/account`, `/admin` | Sign in, sessions, an orders table with a "View" link per row, and a role-gated page where staff change order status |
 | `/inbox` | Every email the site would have sent. Nothing is ever really sent |
@@ -48,6 +48,8 @@ While changing the site, `npm run dev` gives you hot reloading on http://localho
 | `/api/*` | The REST API behind all of it, documented at `/api/docs` and `/api/openapi.json` |
 
 Two things are on every page on purpose. The navigation links exist twice in the DOM (desktop menu and mobile drawer), with only one visible. A cookie banner covers the bottom of the page until it is dismissed.
+
+The site also responds to display preferences: reduced motion, more contrast and forced colours each change something a test can check. `tests/preferences.spec.ts` shows how.
 
 Payments are pretend. In the card form, `4242 4242 4242 4242` is approved and `4000 0000 0000 0002` is declined, with any future expiry date and any three digits.
 
@@ -70,6 +72,7 @@ The catalogue is fixed seed data that everyone shares and nobody can change. Eve
 - A browser gets a sandbox through a cookie the first time it changes something. Visitors who only browse store nothing.
 - A test creates one with `POST /api/sandbox`, then sends the id as the `tb_sandbox` cookie or the `X-Sandbox-Id` header.
 - `DELETE /api/sandbox` resets it. Sandboxes expire 24 hours after last use.
+- A sandbox can be told which attempt of a test it belongs to, with `POST /api/sandbox` and `{ "attempt": 1 }`. The `api-fails-first-attempts` switch uses it to fail a test a set number of times and then let a retry pass.
 
 So tests can run in parallel and in any order, and nothing one visitor does is ever seen by another.
 

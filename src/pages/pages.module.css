@@ -544,3 +544,60 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (prefers-contrast: more) {
+  .pageButton {
+    border: 2px solid var(--espresso);
+  }
+}
+
+@media (forced-colors: active) {
+  /* Transparent borders turn solid in forced colours, so every tab would look selected. */
+  .tab {
+    border-bottom-color: Canvas;
+    margin-bottom: 0;
+  }
+
+  .tab[aria-selected='true'] {
+    border-bottom-color: Highlight;
+  }
+
+  .steps li {
+    border: 1px solid CanvasText;
+  }
+
+  /* The current step and the current page keep a filled background, drawn in the person's own highlight colours. */
+  .steps li[aria-current='step'],
+  .pageButton[aria-current='page'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+
+  .stepNumber {
+    border: 1px solid;
+  }
+
+  /* The switch on the control page is drawn entirely with backgrounds, so it is redrawn with system colours. */
+  .toggle {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 2px solid ButtonText;
+  }
+
+  .toggle::after {
+    top: calc(0.2rem - 2px);
+    left: calc(0.2rem - 2px);
+    background: ButtonText;
+  }
+
+  .toggle:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .toggle:checked::after {
+    background: HighlightText;
+  }
+}

@@ -1,13 +1,11 @@
 import { useState } from 'react';
-import { SWITCH_DEFINITIONS, type SwitchGroup, type SwitchId } from '../../shared/switches';
+import { SWITCH_DEFINITIONS, SWITCH_GROUPS, type SwitchId } from '../../shared/switches';
 import type { SandboxState } from '../../shared/types';
 import { ApiFailure, api } from '../api';
 import { useApp } from '../state';
 import ui from '../styles/ui.module.css';
 import styles from './pages.module.css';
 import { usePageTitle } from './usePageTitle';
-
-const GROUPS: SwitchGroup[] = ['Latency', 'Failures', 'Ordering', 'Markup', 'Layout', 'Functional bugs'];
 
 /**
  * The control page deliberately keeps its ids and labels fixed whatever the switches say,
@@ -79,7 +77,7 @@ export function ControlPage() {
         </button>
       </section>
 
-      {GROUPS.map((group) => (
+      {SWITCH_GROUPS.map((group) => (
         <section key={group} className={`${ui.card} ${styles.switchGroup}`} aria-labelledby={`group-${group}`}>
           <h2 id={`group-${group}`}>{group}</h2>
           {SWITCH_DEFINITIONS.filter((def) => def.group === group).map((def) => (

@@ -20,7 +20,7 @@ interface Payment {
 export function CheckoutPage() {
   usePageTitle('Checkout');
   const { ready, basket, user, sandbox, refresh } = useApp();
-  const { id, testId } = useMarkup();
+  const { id, testId, labelFor } = useMarkup();
   const navigate = useNavigate();
   const doubleSubmitBug = sandbox.switches['double-submit-order'];
 
@@ -166,6 +166,7 @@ export function CheckoutPage() {
 
   const errorList = Object.entries(errors).filter(([, message]) => message);
   const fieldProps = (field: string) => ({
+    'aria-required': true as const,
     'aria-invalid': errors[field] ? (true as const) : undefined,
     'aria-describedby': errors[field] ? id(`${field}-error`) : undefined,
   });
@@ -214,26 +215,38 @@ export function CheckoutPage() {
           </div>
         )}
 
+        {step < 2 && (
+          <p className={`${ui.muted} ${ui.requiredNote}`} {...testId('required-note')}>
+            Fields marked with <span className={ui.requiredMark}>*</span> are required.
+          </p>
+        )}
+
         {step === 0 && (
           <>
             <div className={ui.field}>
-              <label htmlFor={id('name')}>Full name</label>
+              <label {...labelFor(id('name'))} className={ui.required}>
+                Full name
+              </label>
               <input id={id('name')} type="text" autoComplete="name" value={values.name} onChange={set('name')} {...fieldProps('name')} />
               {fieldError('name')}
             </div>
             <div className={ui.field}>
-              <label htmlFor={id('email')}>Email address</label>
+              <label {...labelFor(id('email'))} className={ui.required}>
+                Email address
+              </label>
               <input id={id('email')} type="email" autoComplete="email" value={values.email} onChange={set('email')} {...fieldProps('email')} />
               {fieldError('email')}
             </div>
             <div className={ui.field}>
-              <label htmlFor={id('phone')}>Phone number</label>
+              <label {...labelFor(id('phone'))} className={ui.required}>
+                Phone number
+              </label>
               <input id={id('phone')} type="text" inputMode="tel" autoComplete="tel" value={values.phone} onChange={set('phone')} {...fieldProps('phone')} />
               {fieldError('phone')}
             </div>
             {hasCake && (
               <div className={ui.field}>
-                <label htmlFor={id('cakeMessage')}>Message on your cake (optional)</label>
+                <label {...labelFor(id('cakeMessage'))}>Message on your cake (optional)</label>
                 <input
                   id={id('cakeMessage')}
                   type="text"
@@ -254,7 +267,9 @@ export function CheckoutPage() {
         {step === 1 && (
           <>
             <div className={ui.field}>
-              <label htmlFor={id('shop')}>Collection shop</label>
+              <label {...labelFor(id('shop'))} className={ui.required}>
+                Collection shop
+              </label>
               <select id={id('shop')} value={values.shop} onChange={set('shop')} {...fieldProps('shop')}>
                 <option value="">Choose a shop</option>
                 {options?.shops.map((s) => (
@@ -266,7 +281,9 @@ export function CheckoutPage() {
               {fieldError('shop')}
             </div>
             <div className={ui.field}>
-              <label htmlFor={id('date')}>Collection day</label>
+              <label {...labelFor(id('date'))} className={ui.required}>
+                Collection day
+              </label>
               <select id={id('date')} value={values.date} onChange={set('date')} {...fieldProps('date')}>
                 <option value="">Choose a day</option>
                 {options?.days.map((d) => (
@@ -278,12 +295,12 @@ export function CheckoutPage() {
               {fieldError('date')}
             </div>
             <fieldset className={ui.field} aria-describedby={errors.time ? id('time-error') : undefined}>
-              <legend>Collection time</legend>
+              <legend className={ui.required}>Collection time</legend>
               <div className={styles.timeSlots}>
                 {options?.times.map((time) => (
                   <div key={time} className={styles.option}>
                     <input type="radio" name="time" id={id(`time-${time}`)} checked={values.time === time} onChange={() => setValues((current) => ({ ...current, time }))} />
-                    <label htmlFor={id(`time-${time}`)}>{time}</label>
+                    <label {...labelFor(id(`time-${time}`))}>{time}</label>
                   </div>
                 ))}
               </div>

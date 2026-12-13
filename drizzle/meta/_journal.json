@@ -15,6 +15,13 @@
       "when": 1797121546399,
       "tag": "0001_orders_and_inbox",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797183211727,
+      "tag": "0002_sandbox_attempt",
+      "breakpoints": true
     }
   ]
 }

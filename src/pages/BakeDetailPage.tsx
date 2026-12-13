@@ -24,8 +24,9 @@ const stars = (rating: number) => '★'.repeat(Math.round(rating)) + '☆'.repea
 
 export function BakeDetailPage() {
   const { slug } = useParams();
-  const { setBasket, showToast } = useApp();
-  const { id, testId } = useMarkup();
+  const { sandbox, setBasket, showToast } = useApp();
+  const shifted = sandbox.switches['shifted-button'];
+  const { id, testId, labelFor, ariaLabel } = useMarkup();
   const [bake, setBake] = useState<Bake | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading');
   const [optionId, setOptionId] = useState('');
@@ -132,7 +133,7 @@ export function BakeDetailPage() {
 
           <div className={styles.buyRow}>
             <div>
-              <label htmlFor={id('option')}>Size</label>
+              <label {...labelFor(id('option'))}>Size</label>
               <select id={id('option')} value={option.id} onChange={(event) => setOptionId(event.target.value)}>
                 {bake.options.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -142,9 +143,9 @@ export function BakeDetailPage() {
               </select>
             </div>
             <div>
-              <label htmlFor={id('quantity')}>Quantity</label>
+              <label {...labelFor(id('quantity'))}>Quantity</label>
               <div className={styles.stepper}>
-                <button type="button" aria-label="Decrease quantity" disabled={quantity <= 1} onClick={() => setQuantity((q) => clamp(q - 1))}>
+                <button type="button" {...ariaLabel('Decrease quantity')} disabled={quantity <= 1} onClick={() => setQuantity((q) => clamp(q - 1))}>
                   −
                 </button>
                 <input
@@ -154,7 +155,7 @@ export function BakeDetailPage() {
                   value={quantity}
                   onChange={(event) => setQuantity(clamp(Number(event.target.value.replace(/\D/g, ''))))}
                 />
-                <button type="button" aria-label="Increase quantity" disabled={quantity >= 99} onClick={() => setQuantity((q) => clamp(q + 1))}>
+                <button type="button" {...ariaLabel('Increase quantity')} disabled={quantity >= 99} onClick={() => setQuantity((q) => clamp(q + 1))}>
                   +
                 </button>
               </div>
@@ -164,7 +165,7 @@ export function BakeDetailPage() {
           <p className={`${ui.price} ${styles.detailPrice}`} {...testId('detail-price')}>
             {formatPrice(option.priceCents * quantity)}
           </p>
-          <button type="button" className={ui.button} onClick={add} disabled={adding}>
+          <button type="button" className={`${ui.button} ${shifted ? ui.shifted : ''}`} onClick={add} disabled={adding}>
             Add to basket
           </button>
         </div>

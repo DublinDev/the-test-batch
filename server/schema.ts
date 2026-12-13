@@ -14,6 +14,8 @@ export const sandboxes = sqliteTable(
     switches: text('switches').notNull().default('{}'),
     /** Counts API calls while the failure switch is on, so the failure pattern is repeatable. */
     chaosCounter: integer('chaos_counter').notNull().default(0),
+    /** Which attempt of a test this sandbox belongs to: 0 for the first run, 1 for the first retry. Set when the sandbox is created. */
+    attempt: integer('attempt').notNull().default(0),
   },
   (t) => [index('sandboxes_last_used_idx').on(t.lastUsedAt)],
 );

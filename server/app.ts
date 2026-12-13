@@ -52,6 +52,8 @@ const MAX_BASKET_LINES = 30;
 const MAX_QUANTITY = 99;
 const MAX_SESSIONS = 20;
 const MAX_BODY_BYTES = 16 * 1024;
+/** The highest attempt number a sandbox can be created with. Far more retries than any test run needs. */
+const MAX_ATTEMPT = 20;
 const MAX_ORDERS = 50;
 const MAX_EMAILS = 100;
 const CAKE_MESSAGE_LIMIT = 40;
@@ -126,7 +128,7 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
     });
   }
 
-  async function createSandbox(c: Ctx): Promise<SandboxRow> {
+  async function createSandbox(c: Ctx, attempt = 0): Promise<SandboxRow> {
     const now = Date.now();
     // Housekeeping happens here, on a write that is already paying for a database call.
     const expired = await db
@@ -142,6 +144,7 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
       lastUsedAt: now,
       switches: '{}',
       chaosCounter: 0,
+      attempt,
     };
     await db.insert(schema.sandboxes).values(row);
     setSandboxCookie(c, row.id);
@@ -158,6 +161,7 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
     return {
       id: row?.id ?? null,
       switches: c.get('switches'),
+      attempt: row?.attempt ?? 0,
       expiresAt: row ? new Date(row.lastUsedAt + SANDBOX_TTL_MS).toISOString() : null,
     };
   };
@@ -240,6 +244,10 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
     const switches = c.get('switches');
     const sandbox = c.get('sandbox');
     if (switches['api-delay'] > 0) await sleep(switches['api-delay']);
+    // Unlike the failure rate, this one goes away on a retry: the retried test's sandbox carries a higher attempt number.
+    if (sandbox && sandbox.attempt < switches['api-fails-first-attempts']) {
+      return fail(c, 500, 'chaos', 'This failure was caused by the "api-fails-first-attempts" switch.');
+    }
     if (switches['api-failure-rate'] > 0 && sandbox) {
       const rows = await db
         .update(schema.sandboxes)
@@ -265,8 +273,14 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
   app.get('/api/sandbox', (c) => c.json(sandboxState(c)));
 
   app.post('/api/sandbox', async (c) => {
+    // A test can say which attempt this is, so the "api-fails-first-attempts" switch knows when to stop failing.
+    const body = (await c.req.json().catch(() => null)) as { attempt?: unknown } | null;
+    const attempt = body?.attempt ?? 0;
+    if (typeof attempt !== 'number' || !Number.isInteger(attempt) || attempt < 0 || attempt > MAX_ATTEMPT) {
+      return fail(c, 400, 'validation', `"attempt" must be a whole number from 0 to ${MAX_ATTEMPT}.`);
+    }
     // Always a brand new sandbox, even if the caller already had one.
-    await createSandbox(c);
+    await createSandbox(c, attempt);
     deleteCookie(c, SESSION_COOKIE, { path: '/' });
     return c.json(sandboxState(c), 201);
   });
