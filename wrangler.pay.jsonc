@@ -3,5 +3,6 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "the-test-batch-pay",
   "main": "server/pay-worker.ts",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "pay.thetestbatch.com", "custom_domain": true }]
 }

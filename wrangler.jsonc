@@ -6,6 +6,7 @@
   "compatibility_date": "2026-12-01",
   // Where the payment form lives. This value is for local use; the deploy command overrides it.
   "vars": { "PAY_ORIGIN": "http://localhost:4174" },
+  "routes": [{ "pattern": "thetestbatch.com", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application",
