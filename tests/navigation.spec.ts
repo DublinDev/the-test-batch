@@ -34,6 +34,24 @@ test.describe('navigation', () => {
     );
   });
 
+  test('the about page explains the site and links to everything needed to use it', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'About this site' })).toBeVisible();
+
+    // The demo accounts and test cards are listed, so nobody has to guess.
+    await expect(page.getByRole('table', { name: 'Demo accounts' }).getByRole('row')).toHaveCount(4);
+    await expect(page.getByRole('table', { name: 'Test cards' })).toContainText('4242 4242 4242 4242');
+
+    // Every switch on the control page is described here too.
+    const switches = page.getByRole('region', { name: 'Breaking it on purpose' });
+    await expect(switches.getByRole('listitem')).toHaveCount(10);
+
+    await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Running your own copy' }).click();
+    await expect(page.getByRole('heading', { name: 'Running your own copy' })).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'View the code on GitHub' })).toHaveAttribute('href', 'https://github.com/DublinDev/the-test-batch');
+  });
+
   test('unknown pages show a helpful message', async ({ page }) => {
     await page.goto('/no-such-page');
     await expect(page.getByRole('heading', { name: 'That page is not on the menu' })).toBeVisible();

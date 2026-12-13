@@ -34,6 +34,7 @@ While changing the site, `npm run dev` gives you hot reloading on http://localho
 | Page | What it is good for |
 |---|---|
 | `/` | Home page with featured bakes |
+| `/about` | What the site is and how to use it |
 | `/bakes` | Listing loaded through the API with skeletons, debounced search, filters, sort and pagination |
 | `/bakes/:slug` | Size and quantity, tabs whose hidden panels stay in the DOM |
 | `/basket` | A table with the same "Remove" button on every row |

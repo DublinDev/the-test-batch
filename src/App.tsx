@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
+import { AboutPage } from './pages/AboutPage';
 import { AccountPage } from './pages/AccountPage';
 import { AdminPage } from './pages/AdminPage';
 import { BakeDetailPage } from './pages/BakeDetailPage';
@@ -18,6 +19,7 @@ export function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        <Route path="about" element={<AboutPage />} />
         <Route path="bakes" element={<BakesPage />} />
         <Route path="bakes/:slug" element={<BakeDetailPage />} />
         <Route path="basket" element={<BasketPage />} />

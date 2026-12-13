@@ -360,6 +360,47 @@
   margin: 0;
 }
 
+.about {
+  max-width: 50rem;
+  margin: 0 auto;
+}
+
+.about section {
+  margin-top: 2.75rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.about h2 {
+  scroll-margin-top: 5.5rem;
+}
+
+.about li {
+  margin-bottom: 0.5rem;
+}
+
+.contents h2 {
+  font-size: 1.1rem;
+}
+
+.contents ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  columns: 2;
+}
+
+.switchList {
+  padding-left: 1.2rem;
+}
+
+.codeBlock {
+  background: var(--espresso);
+  color: #f6eadb;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  font: 0.92rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 .checkout {
   max-width: 44rem;
   margin: 0 auto;

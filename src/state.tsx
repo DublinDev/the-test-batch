@@ -11,6 +11,8 @@ export interface Toast {
 interface AppState {
   /** False until the first round of API calls has finished. */
   ready: boolean;
+  /** True once the sandbox's switches are known. Pages whose behaviour depends on a switch wait for this. */
+  switchesReady: boolean;
   sandbox: SandboxState;
   user: User | null;
   basket: Basket;
@@ -31,6 +33,7 @@ const AppContext = createContext<AppState | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [switchesReady, setSwitchesReady] = useState(false);
   const [sandbox, setSandbox] = useState<SandboxState>(EMPTY_SANDBOX);
   const [user, setUser] = useState<User | null>(null);
   const [basket, setBasket] = useState<Basket>(EMPTY_BASKET);
@@ -39,12 +42,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     // Each call is allowed to fail on its own, because the failure switch can break any of them.
-    const [sandboxResult, meResult, basketResult] = await Promise.allSettled([
-      api<SandboxState>('/api/sandbox'),
-      api<{ user: User | null }>('/api/auth/me'),
-      api<Basket>('/api/basket'),
-    ]);
-    setSandbox(sandboxResult.status === 'fulfilled' ? sandboxResult.value : EMPTY_SANDBOX);
+    const sandboxCall = api<SandboxState>('/api/sandbox')
+      .then(setSandbox, () => setSandbox(EMPTY_SANDBOX))
+      .finally(() => setSwitchesReady(true));
+    const [meResult, basketResult] = await Promise.allSettled([api<{ user: User | null }>('/api/auth/me'), api<Basket>('/api/basket')]);
+    await sandboxCall;
     setUser(meResult.status === 'fulfilled' ? meResult.value.user : null);
     setBasket(basketResult.status === 'fulfilled' ? basketResult.value : EMPTY_BASKET);
     setReady(true);
@@ -66,8 +68,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   );
 
   const value = useMemo(
-    () => ({ ready, sandbox, user, basket, toasts, setSandbox, setUser, setBasket, refresh, showToast, dismissToast }),
-    [ready, sandbox, user, basket, toasts, refresh, showToast, dismissToast],
+    () => ({ ready, switchesReady, sandbox, user, basket, toasts, setSandbox, setUser, setBasket, refresh, showToast, dismissToast }),
+    [ready, switchesReady, sandbox, user, basket, toasts, refresh, showToast, dismissToast],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

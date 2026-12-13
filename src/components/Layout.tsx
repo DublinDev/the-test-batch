@@ -25,6 +25,11 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
           Control
         </NavLink>
       </li>
+      <li>
+        <NavLink to="/about" className={linkClass} onClick={onNavigate}>
+          About
+        </NavLink>
+      </li>
       {user?.role === 'admin' && (
         <li>
           <NavLink to="/admin" className={linkClass} onClick={onNavigate}>
@@ -206,6 +211,8 @@ function Footer() {
           Nothing here is flaky unless you ask.
         </p>
         <p>
+          <Link to="/about">About this site</Link>
+          <br />
           <Link to="/control">Bug and chaos switches</Link>
           <br />
           <Link to="/inbox">Inbox</Link>

@@ -28,7 +28,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 
 export function BakesPage() {
   usePageTitle('All bakes');
-  const { sandbox } = useApp();
+  const { sandbox, switchesReady } = useApp();
   const { id, testId } = useMarkup();
   const outOfOrder = sandbox.switches['search-out-of-order'];
 
@@ -78,6 +78,8 @@ export function BakesPage() {
 
   const queryString = params.toString();
   useEffect(() => {
+    // Several switches change how this page behaves, so it waits until it knows which are on.
+    if (!switchesReady) return;
     const requestNumber = ++latestRequest.current;
     setStatus('loading');
     api<BakeListResponse>(`/api/bakes?${queryString}`)
@@ -93,7 +95,7 @@ export function BakesPage() {
         setErrorMessage(err instanceof ApiFailure ? err.message : 'Something went wrong.');
         setStatus('error');
       });
-  }, [queryString, attempt, outOfOrder]);
+  }, [queryString, attempt, outOfOrder, switchesReady]);
 
   const filtersActive = Boolean(query || category || dietary.length);
 
