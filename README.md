@@ -96,6 +96,14 @@ test('three knots in the basket', async ({ page, sandbox }) => {
 
 Everything is off by default. Turn switches on at `/control`, or with `PUT /api/sandbox/switches` and a JSON body such as `{ "api-delay": 2000 }`. They only affect your own sandbox. The full list with examples is in [docs/switches.md](docs/switches.md).
 
+## Examples
+
+`examples/` holds small, self-contained demonstrations of one Playwright feature each. They have their own config and are not part of `npm test`, because some of them fail on purpose.
+
+| Example | Shows |
+|---|---|
+| [`examples/conditional-retries`](examples/conditional-retries) | Playwright 1.66 retry rules: a 500 from the environment is retried, a real bug is not. Also two rules at once, where the largest matching count applies |
+
 ## API
 
 The full reference is served by the site itself at `/api/docs`, with an OpenAPI document at `/api/openapi.json`. It covers the catalogue, basket, checkout and orders, accounts, admin, inbox and sandbox endpoints.
@@ -108,6 +116,7 @@ Errors always look like `{ "error": { "code": "...", "message": "...", "fields":
 - `server/` is the API, written with Hono. `server/app.ts` is the whole API. `server/node.ts` runs it on Node with a SQLite file, and `server/worker.ts` runs the same code on Cloudflare Workers with D1. `server/pay.ts` is Crumb Pay, the pretend payment provider on the second origin.
 - `shared/` holds the types and the switch definitions used by both.
 - `tests/` is the reference Playwright suite.
+- `examples/` holds one-feature demonstrations with their own configs.
 - `drizzle/` holds the database migrations, generated from `server/schema.ts` with `npm run db:generate`.
 
 `npm run test:workers` runs the same tests against the Cloudflare Workers runtime locally, to check the two runtimes behave the same.
