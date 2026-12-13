@@ -15,7 +15,7 @@ const GROUPS: SwitchGroup[] = ['Latency', 'Failures', 'Ordering', 'Markup', 'Lay
  */
 export function ControlPage() {
   usePageTitle('Control');
-  const { sandbox, setSandbox, refresh, showToast } = useApp();
+  const { ready, sandbox, setSandbox, refresh, showToast } = useApp();
   const [error, setError] = useState('');
   const activeCount = SWITCH_DEFINITIONS.filter((def) => Boolean(sandbox.switches[def.id])).length;
 
@@ -71,10 +71,10 @@ export function ControlPage() {
           )}
           <br />
           <span className={ui.muted} role="status">
-            {activeCount === 0 ? 'All switches are off.' : activeCount === 1 ? '1 switch is on.' : `${activeCount} switches are on.`}
+            {!ready ? 'Loading your switches...' : activeCount === 0 ? 'All switches are off.' : activeCount === 1 ? '1 switch is on.' : `${activeCount} switches are on.`}
           </span>
         </p>
-        <button type="button" className={ui.buttonSecondary} onClick={reset}>
+        <button type="button" className={ui.buttonSecondary} onClick={reset} disabled={!ready}>
           Reset my sandbox
         </button>
       </section>
@@ -96,6 +96,7 @@ export function ControlPage() {
                   role="switch"
                   className={styles.toggle}
                   checked={sandbox.switches[def.id] as boolean}
+                  disabled={!ready}
                   aria-describedby={`switch-${def.id}-help`}
                   onChange={(event) => setSwitch(def.id, event.target.checked)}
                 />
@@ -103,6 +104,7 @@ export function ControlPage() {
                 <select
                   id={`switch-${def.id}`}
                   value={sandbox.switches[def.id] as number}
+                  disabled={!ready}
                   aria-describedby={`switch-${def.id}-help`}
                   onChange={(event) => setSwitch(def.id, Number(event.target.value))}
                 >

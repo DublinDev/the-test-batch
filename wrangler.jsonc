@@ -13,8 +13,8 @@
     {
       "binding": "DB",
       "database_name": "the-test-batch",
-      // Placeholder. Replaced with the real id when the database is created at deploy time.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // An id, not a secret. It is only usable by someone signed in to the owning Cloudflare account.
+      "database_id": "ecdf98f9-3770-4e4c-a0f3-c810f1991adc",
       "migrations_dir": "drizzle"
     }
   ]
