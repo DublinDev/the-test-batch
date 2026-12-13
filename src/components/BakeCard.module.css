@@ -1,0 +1,68 @@
+.grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.image {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  background: #f3e9d9;
+}
+
+.body {
+  padding: 1rem 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.body h3 {
+  margin: 0;
+}
+
+.body h3 a {
+  color: var(--espresso);
+  text-decoration: none;
+}
+
+.body h3 a:hover {
+  color: var(--raspberry);
+  text-decoration: underline;
+}
+
+.summary {
+  margin: 0;
+  color: var(--espresso-soft);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+.skeletonImage {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.skeletonLine {
+  height: 1rem;
+}

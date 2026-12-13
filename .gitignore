@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.data/
+.wrangler/
+test-results/
+playwright-report/
+blob-report/
+playwright/.auth/
+.DS_Store
+*.log
+DESIGN-v1.md
