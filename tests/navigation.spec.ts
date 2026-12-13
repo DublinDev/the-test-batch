@@ -25,6 +25,13 @@ test.describe('navigation', () => {
     await expect(page.getByRole('link', { name: /^Basket/ })).toHaveCount(1);
   });
 
+  test('the top menu links to the public repository', async ({ page }) => {
+    await page.goto('/');
+    const repoLink = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Code on GitHub' });
+    await expect(repoLink).toBeVisible();
+    await expect(repoLink).toHaveAttribute('href', 'https://github.com/DublinDev/the-test-batch');
+  });
+
   test('the footer links to the source code', async ({ page }) => {
     await page.goto('/');
     const footer = page.getByRole('contentinfo');
