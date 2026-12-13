@@ -48,7 +48,7 @@ const ENDPOINTS: Endpoint[] = [
 ];
 
 const INTRO =
-  'The API behind The Test Batch, a demo bakery built to be tested. Everything you change lives in a sandbox: send the tb_sandbox cookie, or the X-Sandbox-Id header with an id from POST /api/sandbox. Errors always have the shape { "error": { "code", "message", "fields" } }. Nothing here is real: no orders, no payments, no email.';
+  'The API behind The Test Batch, a demo bakery built to be tested. Everything you change lives in a sandbox: send the tb_sandbox cookie, or the X-Sandbox-Id header with an id from POST /api/sandbox. Errors always have the shape { "error": { "code", "message", "fields" } }. Nothing here is real: no orders, no payments, no email. On the public site, requests that change something are limited per address and answer 429 with a Retry-After header when the limit is reached.';
 
 export function openApiDocument() {
   const paths: Record<string, Record<string, unknown>> = {};

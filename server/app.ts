@@ -77,7 +77,7 @@ const formatEuros = (cents: number) => `€${(cents / 100).toFixed(2)}`;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const fail = (c: Ctx, status: 400 | 401 | 403 | 404 | 409 | 413 | 423 | 500, code: string, message: string, fields?: Record<string, string>) =>
+const fail = (c: Ctx, status: 400 | 401 | 403 | 404 | 409 | 413 | 423 | 429 | 500, code: string, message: string, fields?: Record<string, string>) =>
   c.json<ApiError>({ error: { code, message, ...(fields ? { fields } : {}) } }, status);
 
 /** A small seeded generator, so "20% of calls fail" fails the same calls in every fresh sandbox. */
@@ -99,7 +99,13 @@ function readSwitches(row: SandboxRow | null): Switches {
 
 const toSummary = ({ description: _d, reviews: _r, ...summary }: (typeof BAKES)[number]): BakeSummary => summary;
 
-export function createApp({ db, payOrigin }: { db: Database; payOrigin: string }) {
+/**
+ * Asked before every request that changes something. Returns false when the caller has made too many.
+ * The hosted site backs this with Cloudflare's rate limiter. Locally there is no limit unless one is supplied.
+ */
+export type RateLimit = (kind: 'sandbox' | 'write', key: string) => Promise<boolean>;
+
+export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigin: string; rateLimit?: RateLimit }) {
   const app = new Hono<Env>();
 
   async function deleteSandboxData(id: string) {
@@ -173,6 +179,20 @@ export function createApp({ db, payOrigin }: { db: Database; payOrigin: string }
       onError: (c) => fail(c as unknown as Ctx, 413, 'too-large', 'Requests are limited to 16 KB.'),
     }),
   );
+
+  // Limits on a public site: each address may only make so many changes a minute. Reading is never limited here.
+  if (rateLimit) {
+    app.use('/api/*', async (c, next) => {
+      if (c.req.method === 'GET' || c.req.method === 'HEAD' || c.req.method === 'OPTIONS') return next();
+      const address = c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? 'unknown';
+      const kind = c.req.method === 'POST' && c.req.path === '/api/sandbox' ? 'sandbox' : 'write';
+      if (!(await rateLimit(kind, address))) {
+        c.header('Retry-After', '60');
+        return fail(c, 429, 'rate-limited', 'Too many requests from your address. Wait a minute and try again.');
+      }
+      return next();
+    });
+  }
 
   // 1. Work out which sandbox this request belongs to: a header (tests) or a cookie (browsers).
   app.use('/api/*', async (c, next) => {

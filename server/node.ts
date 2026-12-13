@@ -11,7 +11,7 @@ import { createNodeWebSocket } from '@hono/node-ws';
 import BetterSqlite from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
-import { addApiNotFound, addWebSocketRoutes, createApp, type Database } from './app';
+import { addApiNotFound, addWebSocketRoutes, createApp, type Database, type RateLimit } from './app';
 import { createPayApp } from './pay';
 import * as schema from './schema';
 
@@ -28,7 +28,25 @@ migrate(db, { migrationsFolder: resolve(root, 'drizzle') });
 
 // The payment service runs on the next port up, which makes it a different origin from the shop.
 const payPort = port + 1;
-const app = createApp({ db: db as unknown as Database, payOrigin: `http://localhost:${payPort}` });
+
+// Locally there are no limits, unless RATE_LIMIT is set to a number of changes allowed per minute.
+// This exists so the "too many requests" answer can be tested without the hosted site.
+const perMinute = Number(process.env.RATE_LIMIT) || 0;
+const counts = new Map<string, { windowStart: number; used: number }>();
+const rateLimit: RateLimit | undefined = perMinute
+  ? async (kind, key) => {
+      const now = Date.now();
+      const entry = counts.get(`${kind}:${key}`);
+      if (!entry || now - entry.windowStart >= 60_000) {
+        counts.set(`${kind}:${key}`, { windowStart: now, used: 1 });
+        return true;
+      }
+      entry.used += 1;
+      return entry.used <= perMinute;
+    }
+  : undefined;
+
+const app = createApp({ db: db as unknown as Database, payOrigin: `http://localhost:${payPort}`, rateLimit });
 const { injectWebSocket, upgradeWebSocket } = createNodeWebSocket({ app });
 addWebSocketRoutes(app, upgradeWebSocket);
 addApiNotFound(app);
