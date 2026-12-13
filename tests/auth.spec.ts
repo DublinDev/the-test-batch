@@ -81,9 +81,9 @@ test.describe('roles', () => {
   test('an admin sees the admin area', async ({ page, sandbox }) => {
     await sandbox.loginAs('admin');
     await page.goto('/admin');
-    await expect(page.getByRole('heading', { name: 'Admin: bakes' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Admin' })).toBeVisible();
     // One header row plus sixteen bakes.
-    await expect(page.getByRole('row')).toHaveCount(17);
+    await expect(page.getByRole('table', { name: 'All bakes' }).getByRole('row')).toHaveCount(17);
     await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Admin' })).toBeVisible();
   });
 

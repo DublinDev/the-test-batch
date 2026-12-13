@@ -12,6 +12,7 @@ import BetterSqlite from 'better-sqlite3';
 import { drizzle } from 'drizzle-orm/better-sqlite3';
 import { migrate } from 'drizzle-orm/better-sqlite3/migrator';
 import { addApiNotFound, addWebSocketRoutes, createApp, type Database } from './app';
+import { createPayApp } from './pay';
 import * as schema from './schema';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,7 +26,9 @@ sqlite.pragma('journal_mode = WAL');
 const db = drizzle(sqlite, { schema });
 migrate(db, { migrationsFolder: resolve(root, 'drizzle') });
 
-const app = createApp({ db: db as unknown as Database });
+// The payment service runs on the next port up, which makes it a different origin from the shop.
+const payPort = port + 1;
+const app = createApp({ db: db as unknown as Database, payOrigin: `http://localhost:${payPort}` });
 const { injectWebSocket, upgradeWebSocket } = createNodeWebSocket({ app });
 addWebSocketRoutes(app, upgradeWebSocket);
 addApiNotFound(app);
@@ -44,3 +47,7 @@ const server = serve({ fetch: app.fetch, port }, () => {
   console.log(`The Test Batch is open at http://localhost:${port}`);
 });
 injectWebSocket(server);
+
+serve({ fetch: createPayApp().fetch, port: payPort }, () => {
+  console.log(`Crumb Pay (the second origin) is at http://localhost:${payPort}`);
+});

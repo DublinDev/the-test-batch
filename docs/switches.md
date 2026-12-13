@@ -21,5 +21,6 @@ The sandbox endpoints themselves are never delayed or failed, so a switch can al
 | `basket-total-rounding` | `true`, `false` | The basket total is calculated in floating point and rounded down. Line totals stay correct | Three Cinnamon Knots: lines say €10.20, total says €10.19 |
 | `sort-does-not-sort` | `true`, `false` | The sort dropdown changes but the order does not | `/bakes` |
 | `search-drops-first-letter` | `true`, `false` | Search ignores the first character | Searching "rye" finds 3 bakes instead of 1 |
+| `double-submit-order` | `true`, `false` | The "Place order" button stays live while the order is sent, the server takes longer, and it accepts the same payment twice | Double-click "Place order" and two orders appear in `/account` or `/api/orders` |
 
 `tests/switches.spec.ts` has one test per switch.

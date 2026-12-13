@@ -106,6 +106,32 @@ test.describe('switches', () => {
     await expect(page.getByTestId('result-count')).toHaveText(`${stale.total} bakes`);
   });
 
+  test('double-submit-order turns two quick clicks into two orders', async ({ page, sandbox, api }) => {
+    await sandbox.setSwitches({ 'double-submit-order': true });
+    await sandbox.addToBasket(1, 1);
+    await page.goto('/checkout');
+    await page.getByLabel('Full name').fill('Robin Baker');
+    await page.getByLabel('Email address').fill('robin@example.com');
+    await page.getByLabel('Phone number').fill('087 123 4567');
+    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByLabel('Collection shop').selectOption({ index: 1 });
+    await page.getByLabel('Collection day').selectOption({ index: 1 });
+    await page.getByRole('radio', { name: '12:00' }).check();
+    await page.getByRole('button', { name: 'Continue' }).click();
+    const pay = page.frameLocator('iframe[title="Secure payment"]');
+    await pay.getByLabel('Card number').fill('4242 4242 4242 4242');
+    await pay.getByLabel('Expiry date').fill('12/39');
+    await pay.getByLabel('Security code').fill('123');
+    await pay.getByRole('button', { name: /^Pay/ }).click();
+    await expect(page.getByText('Card ending 4242 approved.')).toBeVisible();
+
+    // An impatient customer double-clicks. With the bug on, nothing stops the second click.
+    await page.getByRole('button', { name: 'Place order' }).dblclick();
+    await expect(page.getByRole('heading', { name: /Your order is confirmed/ })).toBeVisible();
+
+    await expect.poll(async () => (await (await api.get('/api/orders')).json()).items.length).toBe(2);
+  });
+
   test('random-ids removes test ids and changes element ids', async ({ page, sandbox }) => {
     await sandbox.setSwitches({ 'random-ids': true });
     await page.goto('/bakes');

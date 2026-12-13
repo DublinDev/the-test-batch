@@ -43,3 +43,42 @@ export const basketItems = sqliteTable(
   },
   (t) => [index('basket_items_sandbox_idx').on(t.sandboxId, t.owner)],
 );
+
+export const orders = sqliteTable(
+  'orders',
+  {
+    id: text('id').primaryKey(),
+    sandboxId: text('sandbox_id').notNull(),
+    owner: text('owner').notNull(),
+    number: text('number').notNull(),
+    status: text('status').notNull(),
+    createdAt: integer('created_at').notNull(),
+    name: text('name').notNull(),
+    email: text('email').notNull(),
+    phone: text('phone').notNull(),
+    cakeMessage: text('cake_message').notNull(),
+    shop: text('shop').notNull(),
+    date: text('date').notNull(),
+    time: text('time').notNull(),
+    /** JSON copy of the basket lines at the moment of ordering. */
+    items: text('items').notNull(),
+    totalCents: integer('total_cents').notNull(),
+    paymentToken: text('payment_token').notNull(),
+    cardLast4: text('card_last4').notNull(),
+  },
+  (t) => [index('orders_sandbox_idx').on(t.sandboxId, t.owner)],
+);
+
+/** The fake mailbox. Nothing is ever sent to a real address. */
+export const emails = sqliteTable(
+  'emails',
+  {
+    id: text('id').primaryKey(),
+    sandboxId: text('sandbox_id').notNull(),
+    toAddress: text('to_address').notNull(),
+    subject: text('subject').notNull(),
+    body: text('body').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [index('emails_sandbox_idx').on(t.sandboxId)],
+);

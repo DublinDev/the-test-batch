@@ -24,6 +24,8 @@ export interface Switches {
   'sort-does-not-sort': boolean;
   /** Functional bug: search ignores the first letter you type. */
   'search-drops-first-letter': boolean;
+  /** Functional bug: the "Place order" button stays live while the order is sent, and a second click makes a second order. */
+  'double-submit-order': boolean;
 }
 
 export type SwitchId = keyof Switches;
@@ -38,6 +40,7 @@ export const DEFAULT_SWITCHES: Switches = {
   'basket-total-rounding': false,
   'sort-does-not-sort': false,
   'search-drops-first-letter': false,
+  'double-submit-order': false,
 };
 
 export type SwitchGroup = 'Latency' | 'Failures' | 'Ordering' | 'Markup' | 'Layout' | 'Functional bugs';
@@ -126,6 +129,13 @@ export const SWITCH_DEFINITIONS: SwitchDefinition[] = [
     group: 'Functional bugs',
     label: 'Search drops the first letter',
     description: 'Search ignores the first character, so "rye" searches for "ye".',
+    kind: 'toggle',
+  },
+  {
+    id: 'double-submit-order',
+    group: 'Functional bugs',
+    label: 'Double submit creates two orders',
+    description: 'The "Place order" button is not disabled while the order is sent, and the server accepts the same payment twice.',
     kind: 'toggle',
   },
 ];

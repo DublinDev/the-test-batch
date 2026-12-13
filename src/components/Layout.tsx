@@ -208,7 +208,9 @@ function Footer() {
         <p>
           <Link to="/control">Bug and chaos switches</Link>
           <br />
-          <Link to="/bakes">All bakes</Link>
+          <Link to="/inbox">Inbox</Link>
+          <br />
+          <a href="/api/docs">API reference</a>
         </p>
       </div>
     </footer>

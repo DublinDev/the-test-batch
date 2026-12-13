@@ -23,7 +23,7 @@ npm run build
 npm start
 ```
 
-Then open http://localhost:4173. Everything runs offline: no accounts, no Docker, no external fonts or scripts.
+Then open http://localhost:4173. The pretend payment provider starts alongside it on http://localhost:4174, which makes it a genuinely different origin. Everything runs offline: no accounts, no Docker, no external fonts or scripts.
 
 While changing the site, `npm run dev` gives you hot reloading on http://localhost:5173.
 
@@ -35,13 +35,18 @@ While changing the site, `npm run dev` gives you hot reloading on http://localho
 | `/bakes` | Listing loaded through the API with skeletons, debounced search, filters, sort and pagination |
 | `/bakes/:slug` | Size and quantity, tabs whose hidden panels stay in the DOM |
 | `/basket` | A table with the same "Remove" button on every row |
-| `/login`, `/account`, `/admin` | Sign in, sessions and a role-gated page |
+| `/checkout` | Three steps with validation, and a card form in an iframe from a second origin |
+| `/orders/:number` | Order confirmation and details |
+| `/login`, `/account`, `/admin` | Sign in, sessions, an orders table with a "View" link per row, and a role-gated page where staff change order status |
+| `/inbox` | Every email the site would have sent. Nothing is ever really sent |
 | `/control` | Bug and chaos switches for your own sandbox |
-| `/api/*` | The REST API behind all of it |
+| `/api/*` | The REST API behind all of it, documented at `/api/docs` and `/api/openapi.json` |
 
 Two things are on every page on purpose. The navigation links exist twice in the DOM (desktop menu and mobile drawer), with only one visible. A cookie banner covers the bottom of the page until it is dismissed.
 
-Checkout, orders, the payment iframe and the inbox come in the next phase. See `DESIGN.md` for the full plan.
+Payments are pretend. In the card form, `4242 4242 4242 4242` is approved and `4000 0000 0000 0002` is declined, with any future expiry date and any three digits.
+
+See `DESIGN.md` for the full plan and what comes next.
 
 ## Demo accounts
 
@@ -55,7 +60,7 @@ These exist in every sandbox. They are public on purpose.
 
 ## Sandboxes
 
-The catalogue is fixed seed data that everyone shares and nobody can change. Everything else (basket, sessions, switches) belongs to a **sandbox**.
+The catalogue is fixed seed data that everyone shares and nobody can change. Everything else (basket, sessions, orders, inbox, switches) belongs to a **sandbox**.
 
 - A browser gets a sandbox through a cookie the first time it changes something. Visitors who only browse store nothing.
 - A test creates one with `POST /api/sandbox`, then sends the id as the `tb_sandbox` cookie or the `X-Sandbox-Id` header.
@@ -71,6 +76,8 @@ import { expect, test } from './fixtures';
 test('three knots in the basket', async ({ page, sandbox }) => {
   await sandbox.addToBasket(4, 3);
   await sandbox.loginAs('customer');
+  await sandbox.placeOrder();
+  await sandbox.addToBasket(4, 3);
   await sandbox.setSwitches({ 'api-delay': 500 });
   await page.goto('/basket');
   await expect(page.getByTestId('basket-total')).toHaveText('€10.20');
@@ -83,26 +90,14 @@ Everything is off by default. Turn switches on at `/control`, or with `PUT /api/
 
 ## API
 
-| Method and path | What it does |
-|---|---|
-| `GET /api/bakes` | List bakes. Query: `q`, `category`, `dietary`, `sort`, `page`, `pageSize`, `featured` |
-| `GET /api/bakes/:slug` | One bake with description and reviews |
-| `GET /api/catalogue` | Categories, dietary tags and allergens |
-| `GET /api/basket` | The current basket |
-| `POST /api/basket/items` | Add `{ bakeId, optionId?, quantity? }` |
-| `PATCH /api/basket/items/:id` | Set `{ quantity }` |
-| `DELETE /api/basket/items/:id`, `DELETE /api/basket` | Remove one line, or all of them |
-| `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` | Sessions |
-| `GET /api/account`, `GET /api/admin/bakes` | Need a session, and the admin role |
-| `GET /api/sandbox`, `POST /api/sandbox`, `DELETE /api/sandbox` | Inspect, create and reset a sandbox |
-| `GET /api/sandbox/switches`, `PUT /api/sandbox/switches` | Read and set switches |
+The full reference is served by the site itself at `/api/docs`, with an OpenAPI document at `/api/openapi.json`. It covers the catalogue, basket, checkout and orders, accounts, admin, inbox and sandbox endpoints.
 
 Errors always look like `{ "error": { "code": "...", "message": "...", "fields": { } } }`.
 
 ## How it is built
 
 - `src/` is the front end: React, React Router and CSS Modules, built with Vite. No UI library, so the markup only changes when this repo changes it.
-- `server/` is the API, written with Hono. `server/app.ts` is the whole API. `server/node.ts` runs it on Node with a SQLite file, and `server/worker.ts` runs the same code on Cloudflare Workers with D1.
+- `server/` is the API, written with Hono. `server/app.ts` is the whole API. `server/node.ts` runs it on Node with a SQLite file, and `server/worker.ts` runs the same code on Cloudflare Workers with D1. `server/pay.ts` is Crumb Pay, the pretend payment provider on the second origin.
 - `shared/` holds the types and the switch definitions used by both.
 - `tests/` is the reference Playwright suite.
 - `drizzle/` holds the database migrations, generated from `server/schema.ts` with `npm run db:generate`.

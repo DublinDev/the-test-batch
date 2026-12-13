@@ -9,6 +9,8 @@ import * as schema from './schema';
 
 interface Bindings {
   DB: D1Database;
+  /** Origin of the Crumb Pay Worker. */
+  PAY_ORIGIN: string;
 }
 
 let cached: { binding: D1Database; app: ReturnType<typeof createApp> } | undefined;
@@ -16,7 +18,7 @@ let cached: { binding: D1Database; app: ReturnType<typeof createApp> } | undefin
 export default {
   fetch(request: Request, env: Bindings, ctx: ExecutionContext) {
     if (!cached || cached.binding !== env.DB) {
-      const app = createApp({ db: drizzle(env.DB, { schema }) as unknown as Database });
+      const app = createApp({ db: drizzle(env.DB, { schema }) as unknown as Database, payOrigin: env.PAY_ORIGIN });
       addWebSocketRoutes(app, upgradeWebSocket);
       addApiNotFound(app);
       cached = { binding: env.DB, app };

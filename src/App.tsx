@@ -8,8 +8,10 @@ import { BasketPage } from './pages/BasketPage';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { ControlPage } from './pages/ControlPage';
 import { HomePage } from './pages/HomePage';
+import { InboxMessagePage, InboxPage } from './pages/InboxPage';
 import { LoginPage } from './pages/LoginPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { OrderPage } from './pages/OrderPage';
 
 export function App() {
   return (
@@ -20,6 +22,9 @@ export function App() {
         <Route path="bakes/:slug" element={<BakeDetailPage />} />
         <Route path="basket" element={<BasketPage />} />
         <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="orders/:number" element={<OrderPage />} />
+        <Route path="inbox" element={<InboxPage />} />
+        <Route path="inbox/:id" element={<InboxMessagePage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="account" element={<AccountPage />} />
         <Route path="admin" element={<AdminPage />} />

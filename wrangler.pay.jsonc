@@ -1,0 +1,7 @@
+{
+  // The second origin: a separate Worker that serves the payment form embedded in the checkout.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-test-batch-pay",
+  "main": "server/pay-worker.ts",
+  "compatibility_date": "2026-12-01"
+}

@@ -83,3 +83,43 @@ export interface SandboxState {
 export interface ApiError {
   error: { code: string; message: string; fields?: Record<string, string> };
 }
+
+export type OrderStatus = 'received' | 'baking' | 'ready' | 'collected';
+
+export interface Order {
+  id: string;
+  /** The number shown to customers, for example TB-1001. Numbering restarts in every sandbox. */
+  number: string;
+  status: OrderStatus;
+  createdAt: string;
+  name: string;
+  email: string;
+  phone: string;
+  cakeMessage: string;
+  shop: string;
+  shopName: string;
+  date: string;
+  time: string;
+  items: BasketLine[];
+  totalCents: number;
+  cardLast4: string;
+}
+
+export interface CollectionOptions {
+  shops: { id: string; name: string; address: string }[];
+  days: { date: string; label: string }[];
+  times: string[];
+}
+
+export interface Email {
+  id: string;
+  to: string;
+  subject: string;
+  body: string;
+  sentAt: string;
+}
+
+export interface SiteConfig {
+  /** Origin of the payment service. It is a different origin from the shop on purpose. */
+  payOrigin: string;
+}

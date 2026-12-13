@@ -14,7 +14,7 @@
     "dev:web": "vite",
     "build": "vite build",
     "start": "tsx server/node.ts",
-    "start:workers": "wrangler d1 migrations apply DB --local && wrangler dev --port 4173",
+    "start:workers": "wrangler d1 migrations apply DB --local && concurrently -k -n shop,pay \"wrangler dev --port 4173\" \"wrangler dev --config wrangler.pay.jsonc --port 4174 --inspector-port 9230\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "db:generate": "drizzle-kit generate",
     "test": "playwright test",

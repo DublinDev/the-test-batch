@@ -1,7 +1,7 @@
 import { test as base, expect, type APIRequestContext, type APIResponse } from '@playwright/test';
 import { SEEDED_ACCOUNTS } from '../server/accounts';
 import type { Switches } from '../shared/switches';
-import type { Basket, User } from '../shared/types';
+import type { Basket, CollectionOptions, Order, User } from '../shared/types';
 
 export const accounts = {
   customer: SEEDED_ACCOUNTS.find((a) => a.id === 'user-customer')!,
@@ -17,6 +17,8 @@ export interface Sandbox {
   addToBasket(bakeId: number, quantity?: number, optionId?: string): Promise<Basket>;
   /** Sign in through the API. The page is signed in the next time it loads. */
   loginAs(role: 'customer' | 'admin'): Promise<User>;
+  /** Place an order for whatever is in the basket, without touching the UI. */
+  placeOrder(details?: Partial<Record<'name' | 'email' | 'phone' | 'cakeMessage' | 'shop' | 'date' | 'time', string>>): Promise<Order>;
 }
 
 interface Fixtures {
@@ -66,6 +68,23 @@ export const test = base.extend<Fixtures>({
           const { email, password } = accounts[role];
           const response = await ok(await context.request.post('/api/auth/login', { data: { email, password } }));
           return ((await response.json()) as { user: User }).user;
+        },
+        async placeOrder(details = {}) {
+          const options = (await (await ok(await context.request.get('/api/collection'))).json()) as CollectionOptions;
+          const data = {
+            name: 'Casey Customer',
+            email: accounts.customer.email,
+            phone: '087 123 4567',
+            cakeMessage: '',
+            shop: options.shops[0].id,
+            date: options.days[0].date,
+            time: options.times[1],
+            // The API accepts any well-formed token, so tests do not need to drive the payment form.
+            paymentToken: `tok_${crypto.randomUUID().replaceAll('-', '').slice(0, 20)}`,
+            cardLast4: '4242',
+            ...details,
+          };
+          return (await (await ok(await context.request.post('/api/orders', { data }))).json()) as Order;
         },
       });
 
