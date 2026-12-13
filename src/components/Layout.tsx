@@ -212,6 +212,11 @@ function Footer() {
           <br />
           <a href="/api/docs">API reference</a>
         </p>
+        <p>
+          Want your own copy to test against?
+          <br />
+          <a href="https://github.com/DublinDev/the-test-batch">Get the code on GitHub</a>
+        </p>
       </div>
     </footer>
   );

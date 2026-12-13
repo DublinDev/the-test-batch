@@ -1,0 +1,31 @@
+name: Test the public site
+
+# Run by hand from the Actions tab. It uses the public site's daily request allowance, so it is not automatic.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Site to test
+        default: https://thetestbatch.com
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config playwright.live.config.ts
+        env:
+          BASE_URL: ${{ inputs.base_url }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-live
+          path: playwright-report/
+          retention-days: 14

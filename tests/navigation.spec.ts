@@ -25,6 +25,15 @@ test.describe('navigation', () => {
     await expect(page.getByRole('link', { name: /^Basket/ })).toHaveCount(1);
   });
 
+  test('the footer links to the source code', async ({ page }) => {
+    await page.goto('/');
+    const footer = page.getByRole('contentinfo');
+    await expect(footer.getByRole('link', { name: 'Get the code on GitHub' })).toHaveAttribute(
+      'href',
+      'https://github.com/DublinDev/the-test-batch',
+    );
+  });
+
   test('unknown pages show a helpful message', async ({ page }) => {
     await page.goto('/no-such-page');
     await expect(page.getByRole('heading', { name: 'That page is not on the menu' })).toBeVisible();
