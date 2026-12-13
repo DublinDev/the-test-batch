@@ -1,5 +1,7 @@
 # The Test Batch
 
+[![Tests](https://github.com/DublinDev/the-test-batch/actions/workflows/tests.yml/badge.svg)](https://github.com/DublinDev/the-test-batch/actions/workflows/tests.yml)
+
 A demo bakery shop built to be tested. It is the system under test for Playwright (TypeScript) training videos, and you can run the exact same site on your own machine.
 
 A public copy runs at https://thetestbatch.com. It is a convenience, not a dependency: the tests in this repo never use it.
