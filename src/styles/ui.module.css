@@ -33,6 +33,13 @@
   cursor: not-allowed;
 }
 
+/* Switch "shifted-button": a small visual bug that changes no text and moves nothing else. */
+.shifted {
+  position: relative;
+  top: 3px;
+  left: 2px;
+}
+
 .buttonSecondary {
   background: transparent;
   color: var(--raspberry);
@@ -117,6 +124,28 @@
   color: var(--espresso-soft);
 }
 
+/*
+ * The asterisk on a required field is drawn by CSS, so it is not in the DOM.
+ * The empty string after the slash is its text for screen readers: the field says it is required
+ * through aria-required instead, and the label's name stays exactly "Full name".
+ */
+.required::after {
+  content: ' *';
+  content: ' *' / '';
+  color: var(--raspberry);
+  font-weight: 700;
+}
+
+.requiredMark {
+  color: var(--raspberry);
+  font-weight: 700;
+}
+
+.requiredNote {
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
 .price {
   font-family: var(--font-heading);
   font-weight: 600;
@@ -143,4 +172,11 @@
 .narrow {
   max-width: 30rem;
   margin: 0 auto;
+}
+
+@media (forced-colors: active) {
+  /* A tag is only a coloured pill, and the colour is gone. */
+  .tag {
+    border: 1px solid;
+  }
 }

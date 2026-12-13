@@ -29,7 +29,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 export function BakesPage() {
   usePageTitle('All bakes');
   const { sandbox, switchesReady } = useApp();
-  const { id, testId } = useMarkup();
+  const { id, testId, labelFor } = useMarkup();
   const outOfOrder = sandbox.switches['search-out-of-order'];
 
   // The URL is the source of truth for filters, so every state of this page can be linked to.
@@ -109,7 +109,7 @@ export function BakesPage() {
       <div className={styles.listing}>
         <form className={`${ui.card} ${styles.filters}`} role="search" aria-label="Filter bakes" onSubmit={(e) => e.preventDefault()}>
           <div>
-            <label htmlFor={id('search')}>Search bakes</label>
+            <label {...labelFor(id('search'))}>Search bakes</label>
             <input
               id={id('search')}
               type="search"
@@ -135,7 +135,7 @@ export function BakesPage() {
                     update({ category: option.id });
                   }}
                 />
-                <label htmlFor={id(`category-${option.id || 'all'}`)}>{option.name}</label>
+                <label {...labelFor(id(`category-${option.id || 'all'}`))}>{option.name}</label>
               </div>
             ))}
           </fieldset>
@@ -154,7 +154,7 @@ export function BakesPage() {
                     update({ dietary: next.join(',') });
                   }}
                 />
-                <label htmlFor={id(`dietary-${tag}`)}>{label}</label>
+                <label {...labelFor(id(`dietary-${tag}`))}>{label}</label>
               </div>
             ))}
           </fieldset>
@@ -181,7 +181,7 @@ export function BakesPage() {
               {status === 'error' && 'Bakes unavailable'}
             </p>
             <div className={styles.sort}>
-              <label htmlFor={id('sort')}>Sort by</label>
+              <label {...labelFor(id('sort'))}>Sort by</label>
               <select id={id('sort')} value={sort} onChange={(event) => update({ sort: event.target.value === 'featured' ? '' : event.target.value })}>
                 {SORTS.map((option) => (
                   <option key={option.id} value={option.id}>

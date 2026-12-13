@@ -60,6 +60,36 @@ test.describe('switches', () => {
     expect(await pattern()).toEqual(first);
   });
 
+  test('api-fails-first-attempts fails until the sandbox reaches that attempt', async ({ playwright, baseURL }) => {
+    // The fixture passes testInfo.retry when it creates a sandbox. Here two sandboxes stand in for a first run and its retry.
+    const statusOnAttempt = async (attempt: number) => {
+      const client = await playwright.request.newContext({ baseURL });
+      const created = await client.post('/api/sandbox', { data: { attempt } });
+      expect((await created.json()).attempt).toBe(attempt);
+      await client.put('/api/sandbox/switches', { data: { 'api-fails-first-attempts': 1 } });
+      const status = (await client.get('/api/bakes')).status();
+      await client.delete('/api/sandbox');
+      await client.dispose();
+      return status;
+    };
+    expect(await statusOnAttempt(0)).toBe(500);
+    expect(await statusOnAttempt(1)).toBe(200);
+  });
+
+  test('api-fails-first-attempts breaks the page on a first attempt', async ({ page, sandbox }, testInfo) => {
+    // This suite runs without the switch, so the only attempt that sees the failure is the first one.
+    test.skip(testInfo.retry > 0, 'On a retry the sandbox has moved past the failing attempt, which is the point of the switch.');
+    await sandbox.setSwitches({ 'api-fails-first-attempts': 1 });
+    await page.goto('/bakes');
+    await expect(page.getByRole('alert')).toContainText('We could not load the bakes.');
+  });
+
+  test('a sandbox refuses an attempt number that makes no sense', async ({ request }) => {
+    const response = await request.post('/api/sandbox', { data: { attempt: -1 } });
+    expect(response.status()).toBe(400);
+    expect((await response.json()).error.code).toBe('validation');
+  });
+
   test('basket-total-rounding makes three Cinnamon Knots a cent too cheap', async ({ page, sandbox }) => {
     await sandbox.addToBasket(4, 3);
     await page.goto('/basket');
@@ -171,5 +201,53 @@ test.describe('switches', () => {
 
     await expect(popup).toBeHidden();
     await expect(page.getByRole('status').filter({ hasText: 'added to your basket' })).toBeVisible();
+  });
+
+  test('shifted-button nudges "Add to basket" and moves nothing else', async ({ page, sandbox }) => {
+    await page.goto('/bakes/butter-croissant');
+    const button = page.getByRole('button', { name: 'Add to basket' });
+    const price = page.getByTestId('detail-price');
+    await expect(button).toBeVisible();
+    const buttonBefore = (await button.boundingBox())!;
+    const priceBefore = (await price.boundingBox())!;
+
+    await sandbox.setSwitches({ 'shifted-button': true });
+    await page.reload();
+    await expect(button).toBeVisible();
+    const buttonAfter = (await button.boundingBox())!;
+
+    // Too small to notice by eye, which is what makes it a job for a screenshot comparison.
+    expect(buttonAfter.x - buttonBefore.x).toBe(2);
+    expect(buttonAfter.y - buttonBefore.y).toBe(3);
+    expect(buttonAfter.width).toBe(buttonBefore.width);
+    expect(await price.boundingBox()).toEqual(priceBefore);
+  });
+
+  test('missing-labels leaves the page looking the same but takes the names away', async ({ page, sandbox }) => {
+    await page.goto('/login');
+    await expect(page.getByRole('textbox', { name: 'Email address' })).toBeVisible();
+    await expect(page.getByLabel('Password')).toBeVisible();
+
+    await sandbox.setSwitches({ 'missing-labels': true });
+    await page.reload();
+
+    // The words are still on the page, and so are the fields. They have simply stopped belonging to each other.
+    const form = page.locator('form');
+    await expect(form.getByText('Email address', { exact: true })).toBeVisible();
+    await expect(form.getByText('Password', { exact: true })).toBeVisible();
+    await expect(form.locator('input')).toHaveCount(2);
+    await expect(page.getByRole('textbox', { name: 'Email address' })).toHaveCount(0);
+    await expect(page.getByLabel('Password')).toHaveCount(0);
+  });
+
+  test('missing-labels also strips the names from icon-only buttons', async ({ page, sandbox }) => {
+    await sandbox.setSwitches({ 'missing-labels': true });
+    await page.goto('/bakes/butter-croissant');
+    await expect(page.getByRole('heading', { level: 1, name: 'Butter Croissant' })).toBeVisible();
+
+    await expect(page.getByRole('button', { name: 'Increase quantity' })).toHaveCount(0);
+    // The button is still there and still works. Only its text, a plus sign, is left to name it.
+    await page.getByRole('button', { name: '+', exact: true }).click();
+    await expect(page.getByRole('textbox')).toHaveValue('2');
   });
 });

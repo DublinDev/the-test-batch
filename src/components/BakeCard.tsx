@@ -15,7 +15,8 @@ export const DIETARY_LABELS: Record<string, string> = {
 
 /** Every card has the same "Add to basket" button. Telling them apart is the test author's job. */
 export function BakeCard({ bake }: { bake: BakeSummary }) {
-  const { setBasket, showToast } = useApp();
+  const { sandbox, setBasket, showToast } = useApp();
+  const shifted = sandbox.switches['shifted-button'];
   const { testId } = useMarkup();
   const [adding, setAdding] = useState(false);
 
@@ -50,7 +51,7 @@ export function BakeCard({ bake }: { bake: BakeSummary }) {
           <span className={ui.price} {...testId('bake-price')}>
             {formatPrice(bake.priceCents)}
           </span>
-          <button type="button" className={ui.button} onClick={add} disabled={adding}>
+          <button type="button" className={`${ui.button} ${shifted ? ui.shifted : ''}`} onClick={add} disabled={adding}>
             Add to basket
           </button>
         </div>

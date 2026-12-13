@@ -46,9 +46,10 @@ export const test = base.extend<Fixtures>({
    * Tests can run in parallel, in any order, and never see each other's data.
    */
   sandbox: [
-    async ({ context, acceptCookies }, use) => {
+    async ({ context, acceptCookies }, use, testInfo) => {
       // The response sets the sandbox cookie on the browser context, so the page uses the same sandbox.
-      const created = await ok(await context.request.post('/api/sandbox'));
+      // The sandbox is told which attempt this is, so the "api-fails-first-attempts" switch can stop failing on a retry.
+      const created = await ok(await context.request.post('/api/sandbox', { data: { attempt: testInfo.retry } }));
       const { id } = (await created.json()) as { id: string };
 
       if (acceptCookies) {

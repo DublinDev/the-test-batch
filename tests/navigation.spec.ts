@@ -52,7 +52,7 @@ test.describe('navigation', () => {
 
     // Every switch on the control page is described here too.
     const switches = page.getByRole('region', { name: 'Breaking it on purpose' });
-    await expect(switches.getByRole('listitem')).toHaveCount(10);
+    await expect(switches.getByRole('listitem')).toHaveCount(13);
 
     await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Running your own copy' }).click();
     await expect(page.getByRole('heading', { name: 'Running your own copy' })).toBeInViewport();

@@ -10,6 +10,8 @@ export interface Switches {
   'api-delay': number;
   /** Failures: percentage of API calls that return a 500. Seeded, so a fresh sandbox always fails the same calls. */
   'api-failure-rate': number;
+  /** Failures: every API call returns a 500 until the sandbox's attempt number reaches this value. A test fails this many times, then passes on retry. */
+  'api-fails-first-attempts': number;
   /** Ordering: search responses come back out of order and the page shows whichever arrived last. */
   'search-out-of-order': boolean;
   /** Markup: ids and data-testid attributes are randomised on every page load. */
@@ -26,6 +28,10 @@ export interface Switches {
   'search-drops-first-letter': boolean;
   /** Functional bug: the "Place order" button stays live while the order is sent, and a second click makes a second order. */
   'double-submit-order': boolean;
+  /** Visual bug: the "Add to basket" buttons sit a few pixels away from where they should be. */
+  'shifted-button': boolean;
+  /** Accessibility bug: labels are no longer linked to their fields and icon-only buttons lose their names. Nothing looks different. */
+  'missing-labels': boolean;
 }
 
 export type SwitchId = keyof Switches;
@@ -33,6 +39,7 @@ export type SwitchId = keyof Switches;
 export const DEFAULT_SWITCHES: Switches = {
   'api-delay': 0,
   'api-failure-rate': 0,
+  'api-fails-first-attempts': 0,
   'search-out-of-order': false,
   'random-ids': false,
   'newsletter-popup': false,
@@ -41,9 +48,14 @@ export const DEFAULT_SWITCHES: Switches = {
   'sort-does-not-sort': false,
   'search-drops-first-letter': false,
   'double-submit-order': false,
+  'shifted-button': false,
+  'missing-labels': false,
 };
 
-export type SwitchGroup = 'Latency' | 'Failures' | 'Ordering' | 'Markup' | 'Layout' | 'Functional bugs';
+export type SwitchGroup = 'Latency' | 'Failures' | 'Ordering' | 'Markup' | 'Layout' | 'Functional bugs' | 'Visual bugs' | 'Accessibility bugs';
+
+/** The order the groups appear in on the control page. */
+export const SWITCH_GROUPS: SwitchGroup[] = ['Latency', 'Failures', 'Ordering', 'Markup', 'Layout', 'Functional bugs', 'Visual bugs', 'Accessibility bugs'];
 
 export interface SwitchDefinition {
   id: SwitchId;
@@ -80,6 +92,20 @@ export const SWITCH_DEFINITIONS: SwitchDefinition[] = [
       { value: 20, label: '20% of calls' },
       { value: 50, label: '50% of calls' },
       { value: 100, label: 'Every call' },
+    ],
+  },
+  {
+    id: 'api-fails-first-attempts',
+    group: 'Failures',
+    label: 'API fails on the first attempts',
+    description:
+      'Every API call returns a 500 error until the sandbox reaches this attempt number. A test passes its retry number when it creates its sandbox, so it fails this many times and then passes. A sandbox made in the browser is always attempt 0.',
+    kind: 'choice',
+    choices: [
+      { value: 0, label: 'Never' },
+      { value: 1, label: 'First attempt' },
+      { value: 2, label: 'First 2 attempts' },
+      { value: 3, label: 'First 3 attempts' },
     ],
   },
   {
@@ -136,6 +162,20 @@ export const SWITCH_DEFINITIONS: SwitchDefinition[] = [
     group: 'Functional bugs',
     label: 'Double submit creates two orders',
     description: 'The "Place order" button is not disabled while the order is sent, and the server accepts the same payment twice.',
+    kind: 'toggle',
+  },
+  {
+    id: 'shifted-button',
+    group: 'Visual bugs',
+    label: 'Shifted button',
+    description: 'Every "Add to basket" button sits 3 pixels lower and 2 pixels further right than it should. Nothing else moves.',
+    kind: 'toggle',
+  },
+  {
+    id: 'missing-labels',
+    group: 'Accessibility bugs',
+    label: 'Missing labels',
+    description: 'Labels are no longer linked to their fields, and icon-only buttons lose their names. The pages look exactly the same.',
     kind: 'toggle',
   },
 ];

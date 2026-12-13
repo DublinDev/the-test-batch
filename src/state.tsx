@@ -26,7 +26,7 @@ interface AppState {
 }
 
 const EMPTY_BASKET: Basket = { items: [], itemCount: 0, totalCents: 0 };
-const EMPTY_SANDBOX: SandboxState = { id: null, switches: DEFAULT_SWITCHES, expiresAt: null };
+const EMPTY_SANDBOX: SandboxState = { id: null, switches: DEFAULT_SWITCHES, attempt: 0, expiresAt: null };
 export const TOAST_LIFETIME_MS = 4000;
 
 const AppContext = createContext<AppState | null>(null);
@@ -86,14 +86,23 @@ const loadSuffix = Math.random().toString(36).slice(2, 8);
 /**
  * Stable ids and test ids for elements. With the "random-ids" switch on, ids change on every
  * page load and data-testid attributes disappear, which is what many real sites look like.
+ *
+ * Labels go through here too. With the "missing-labels" switch on, a label is no longer linked
+ * to its field and an icon-only button has no name, while the page looks exactly the same.
  */
 export function useMarkup() {
-  const randomIds = useApp().sandbox.switches['random-ids'];
+  const { switches } = useApp().sandbox;
+  const randomIds = switches['random-ids'];
+  const missingLabels = switches['missing-labels'];
   return useMemo(
     () => ({
       id: (name: string) => (randomIds ? `${name}-${loadSuffix}` : name),
       testId: (name: string): { 'data-testid'?: string } => (randomIds ? {} : { 'data-testid': name }),
+      /** Spread onto a <label> to link it to the field with this id. */
+      labelFor: (fieldId: string): { htmlFor?: string } => (missingLabels ? {} : { htmlFor: fieldId }),
+      /** Spread onto a control that has no visible text, to give it a name. */
+      ariaLabel: (name: string): { 'aria-label'?: string } => (missingLabels ? {} : { 'aria-label': name }),
     }),
-    [randomIds],
+    [randomIds, missingLabels],
   );
 }

@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router';
 import type { BakeSummary, Order, OrderStatus } from '../../shared/types';
 import { ApiFailure, api, formatPrice } from '../api';
 import { STATUS_LABELS, formatDay } from './OrderPage';
-import { useApp } from '../state';
+import { useApp, useMarkup } from '../state';
 import ui from '../styles/ui.module.css';
 import styles from './pages.module.css';
 import { usePageTitle } from './usePageTitle';
@@ -11,6 +11,7 @@ import { usePageTitle } from './usePageTitle';
 export function AdminPage() {
   usePageTitle('Admin');
   const { ready, user, showToast } = useApp();
+  const { labelFor } = useMarkup();
   const [orders, setOrders] = useState<Order[] | null>(null);
   const [bakes, setBakes] = useState<BakeSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -95,7 +96,7 @@ export function AdminPage() {
                     </td>
                     <td>{formatPrice(order.totalCents)}</td>
                     <td>
-                      <label className="visually-hidden" htmlFor={`status-${order.id}`}>
+                      <label className="visually-hidden" {...labelFor(`status-${order.id}`)}>
                         Status
                       </label>
                       <select

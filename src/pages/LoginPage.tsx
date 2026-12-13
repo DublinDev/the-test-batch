@@ -13,7 +13,7 @@ const safeNext = (value: string | null) => (value && value.startsWith('/') && !v
 export function LoginPage() {
   usePageTitle('Sign in');
   const { ready, user, setUser, refresh } = useApp();
-  const { id } = useMarkup();
+  const { id, labelFor } = useMarkup();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = safeNext(params.get('next'));
@@ -68,7 +68,7 @@ export function LoginPage() {
           </div>
         )}
         <div className={ui.field}>
-          <label htmlFor={id('email')}>Email address</label>
+          <label {...labelFor(id('email'))}>Email address</label>
           <input
             ref={emailRef}
             id={id('email')}
@@ -86,7 +86,7 @@ export function LoginPage() {
           )}
         </div>
         <div className={ui.field}>
-          <label htmlFor={id('password')}>Password</label>
+          <label {...labelFor(id('password'))}>Password</label>
           <input
             ref={passwordRef}
             id={id('password')}

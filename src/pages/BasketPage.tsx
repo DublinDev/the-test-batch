@@ -9,7 +9,7 @@ import { usePageTitle } from './usePageTitle';
 
 function Row({ line, onError }: { line: BasketLine; onError: (message: string) => void }) {
   const { setBasket, showToast } = useApp();
-  const { testId } = useMarkup();
+  const { testId, labelFor } = useMarkup();
   const [text, setText] = useState(String(line.quantity));
   const [busy, setBusy] = useState(false);
   useEffect(() => setText(String(line.quantity)), [line.quantity]);
@@ -52,7 +52,7 @@ function Row({ line, onError }: { line: BasketLine; onError: (message: string) =
       </td>
       <td>{formatPrice(line.unitPriceCents)}</td>
       <td>
-        <label className="visually-hidden" htmlFor={`quantity-${line.id}`}>
+        <label className="visually-hidden" {...labelFor(`quantity-${line.id}`)}>
           Quantity
         </label>
         <input

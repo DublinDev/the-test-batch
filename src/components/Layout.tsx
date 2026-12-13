@@ -133,12 +133,13 @@ function CookieBanner() {
 
 function Toasts() {
   const { toasts, dismissToast } = useApp();
+  const { ariaLabel } = useMarkup();
   return (
     <div className={styles.toasts} role="status" aria-live="polite">
       {toasts.map((toast) => (
         <div key={toast.id} className={styles.toast}>
           <span>{toast.message}</span>
-          <button type="button" aria-label="Dismiss" onClick={() => dismissToast(toast.id)}>
+          <button type="button" {...ariaLabel('Dismiss')} onClick={() => dismissToast(toast.id)}>
             ×
           </button>
         </div>
@@ -166,6 +167,7 @@ function LateBanner() {
 /** Switch "newsletter-popup": opens between 1 and 6 seconds after each page and covers everything. */
 function NewsletterPopup() {
   const { sandbox, showToast } = useApp();
+  const { labelFor, ariaLabel } = useMarkup();
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -183,7 +185,7 @@ function NewsletterPopup() {
   return (
     <div className={styles.backdrop}>
       <div className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="newsletter-title">
-        <button ref={closeRef} type="button" className={styles.dialogClose} aria-label="Close" onClick={() => setOpen(false)}>
+        <button ref={closeRef} type="button" className={styles.dialogClose} {...ariaLabel('Close')} onClick={() => setOpen(false)}>
           ×
         </button>
         <h2 id="newsletter-title">Get 10% off your first batch</h2>
@@ -195,7 +197,7 @@ function NewsletterPopup() {
             showToast('Thanks for joining. No email was sent, this is a demo.');
           }}
         >
-          <label htmlFor="newsletter-email">Email address</label>
+          <label {...labelFor('newsletter-email')}>Email address</label>
           <div className={styles.dialogForm}>
             <input id="newsletter-email" type="email" required placeholder="you@example.com" />
             <button type="submit" className={ui.button}>

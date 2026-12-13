@@ -331,3 +331,28 @@
   gap: 0.5rem;
   margin-top: 0.4rem;
 }
+
+@media (forced-colors: active) {
+  /* The current page was marked by a dark pill. Without backgrounds it needs another sign. */
+  .navLinkActive {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
+  }
+
+  .count {
+    border: 1px solid;
+  }
+
+  /* These float over the page, and their edge was a shadow or a change of colour. */
+  .toast,
+  .dialog {
+    border: 2px solid CanvasText;
+  }
+
+  .cookieBanner,
+  .lateBanner,
+  .demoStrip {
+    border-block: 2px solid CanvasText;
+  }
+}
