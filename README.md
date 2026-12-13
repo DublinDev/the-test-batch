@@ -2,6 +2,8 @@
 
 A demo bakery shop built to be tested. It is the system under test for Playwright (TypeScript) training videos, and you can run the exact same site on your own machine.
 
+A public copy runs at https://thetestbatch.com. It is a convenience, not a dependency: the tests in this repo never use it.
+
 > Demo site. No real orders or payments. Never enter a real password.
 
 ![The bakes listing page](docs/screenshot-bakes.png)
