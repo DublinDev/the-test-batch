@@ -10,6 +10,8 @@ export class BakeDetailPage {
   readonly increaseQuantityButton: Locator;
   readonly price: Locator;
   readonly addToBasketButton: Locator;
+  readonly quickAddBar: Locator;
+  readonly quickAddButton: Locator;
   readonly visiblePanel: Locator;
   readonly allPanels: Locator;
   readonly reviews: Locator;
@@ -23,7 +25,13 @@ export class BakeDetailPage {
     this.quantity = page.getByLabel('Quantity', { exact: true });
     this.increaseQuantityButton = page.getByRole('button', { name: 'Increase quantity' });
     this.price = page.getByTestId('detail-price');
-    this.addToBasketButton = page.getByRole('button', { name: 'Add to basket' });
+
+    // The page has this button twice. The main one, beside the price, comes first.
+    // The second is in the "Quick add" bar, which shows only once a visitor has scrolled past the main one.
+    // While the bar is hidden a role locator finds one button, and once it shows it finds two, so say which.
+    this.addToBasketButton = page.getByRole('button', { name: 'Add to basket' }).first();
+    this.quickAddBar = page.getByRole('region', { name: 'Quick add' });
+    this.quickAddButton = this.quickAddBar.getByRole('button', { name: 'Add to basket' });
 
     // All three panels are always in the page. Role locators leave out the hidden ones unless asked not to.
     this.visiblePanel = page.getByRole('tabpanel');
@@ -68,5 +76,10 @@ export class BakeDetailPage {
 
   async addToBasket() {
     await this.addToBasketButton.click();
+  }
+
+  /** Adds to the basket from the bar at the bottom of the screen. */
+  async quickAdd() {
+    await this.quickAddButton.click();
   }
 }
