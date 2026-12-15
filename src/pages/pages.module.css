@@ -263,6 +263,32 @@
   margin-bottom: 1rem;
 }
 
+.stickyBar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem max(1.25rem, calc((100vw - 72rem) / 2));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 18px rgb(43 29 22 / 8%);
+}
+
+.stickyBar[hidden] {
+  display: none;
+}
+
+.stickyName {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+  margin-right: auto;
+}
+
 .buyRow {
   display: grid;
   grid-template-columns: 1fr 8rem;

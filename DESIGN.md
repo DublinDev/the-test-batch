@@ -113,7 +113,7 @@ Most problems live in the shop, where viewers recognise them. The Lab holds only
 
 | Problem | Where it lives | Playwright topics |
 |---|---|---|
-| Same control in the DOM twice, one hidden | Desktop menu and mobile drawer both contain "Basket" | Strict mode, `locator.visible()`, `filter({ visible })`, `locateOnlyVisible` |
+| Same control in the DOM twice, one hidden | Desktop menu and mobile drawer both contain "Basket". Bake pages have a sticky "Add to basket" bar, hidden until you scroll past the main button | Strict mode, `locator.visible()`, `filter({ visible })`, `locateOnlyVisible` |
 | Hidden panels that stay in the DOM | Product tabs: description, allergens, reviews | Visibility, `toBeVisible` |
 | Repeated cards with identical buttons | "Add to basket" on every product card | `filter({ has })`, `locator.within()`, `getByRole` |
 | Data that arrives late | Listing loads through the API with skeletons | Auto-waiting, web-first assertions |
