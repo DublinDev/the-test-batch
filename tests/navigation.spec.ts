@@ -1,64 +1,55 @@
 import { expect, test } from './fixtures';
 
 test.describe('navigation', () => {
-  test('the home page shows three featured bakes', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Baked this morning. Tested all day.');
-    const featured = page.getByRole('region', { name: 'Featured bakes' });
-    await expect(featured.getByRole('article')).toHaveCount(3);
+  test('the home page shows three featured bakes', async ({ homePage }) => {
+    await homePage.goto();
+    await expect(homePage.heading).toHaveText('Baked this morning. Tested all day.');
+    await expect(homePage.featuredCards).toHaveCount(3);
   });
 
-  test('the basket link is in the DOM twice, but only one is visible', async ({ page }) => {
-    await page.goto('/');
+  test('the basket link is in the DOM twice, but only one is visible', async ({ page, homePage, header }) => {
+    await homePage.goto();
 
     // The desktop menu and the mobile drawer both contain the link.
-    const everyBasketLink = page.getByTestId('basket-link');
-    await expect(everyBasketLink).toHaveCount(2);
+    await expect(header.basketLinkCopies).toHaveCount(2);
 
-    // Asking for the visible one gives a locator that is safe to act on.
-    const basketLink = everyBasketLink.filter({ visible: true });
-    await expect(basketLink).toHaveCount(1);
-    await basketLink.click();
+    // The header's page object keeps the visible one, which is safe to act on.
+    await expect(header.basketLink).toHaveCount(1);
+    await header.openBasket();
     await expect(page).toHaveURL('/basket');
 
     // Role locators ignore hidden elements, so they never saw the duplicate in the first place.
     await expect(page.getByRole('link', { name: /^Basket/ })).toHaveCount(1);
   });
 
-  test('the test tools sit apart from the shop menu', async ({ page }) => {
-    await page.goto('/');
-    const tools = page.getByRole('navigation', { name: 'Test tools' });
-    await expect(tools.getByRole('link')).toHaveText(['Control', 'Code on GitHub']);
+  test('the test tools sit apart from the shop menu', async ({ page, homePage, testTools, header }) => {
+    await homePage.goto();
+    await expect(testTools.links).toHaveText(['Control', 'Code on GitHub']);
 
     // The shop menu holds only the shop.
-    const menu = page.getByRole('navigation', { name: 'Main' });
-    await expect(menu.getByRole('link', { name: 'Control' })).toHaveCount(0);
-    await expect(menu.getByRole('link', { name: 'Code on GitHub' })).toHaveCount(0);
+    await expect(header.link('Control')).toHaveCount(0);
+    await expect(header.link('Code on GitHub')).toHaveCount(0);
 
-    await tools.getByRole('link', { name: 'Control' }).click();
+    await testTools.openControl();
     await expect(page).toHaveURL('/control');
-    await expect(tools.getByRole('link', { name: 'Control' })).toHaveAttribute('aria-current', 'page');
+    await expect(testTools.controlLink).toHaveAttribute('aria-current', 'page');
   });
 
-  test('the test tools link to the public repository', async ({ page }) => {
-    await page.goto('/');
-    const repoLink = page.getByRole('navigation', { name: 'Test tools' }).getByRole('link', { name: 'Code on GitHub' });
-    await expect(repoLink).toBeVisible();
-    await expect(repoLink).toHaveAttribute('href', 'https://github.com/DublinDev/the-test-batch');
+  test('the test tools link to the public repository', async ({ homePage, testTools }) => {
+    await homePage.goto();
+    await expect(testTools.repoLink).toBeVisible();
+    await expect(testTools.repoLink).toHaveAttribute('href', 'https://github.com/DublinDev/the-test-batch');
   });
 
-  test('the footer links to the source code', async ({ page }) => {
-    await page.goto('/');
-    const footer = page.getByRole('contentinfo');
-    await expect(footer.getByRole('link', { name: 'Get the code on GitHub' })).toHaveAttribute(
-      'href',
-      'https://github.com/DublinDev/the-test-batch',
-    );
+  test('the footer links to the source code', async ({ homePage, footer }) => {
+    await homePage.goto();
+    await expect(footer.link('Get the code on GitHub')).toHaveAttribute('href', 'https://github.com/DublinDev/the-test-batch');
   });
 
-  test('the about page explains the site and links to everything needed to use it', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click();
+  // The About page and the "not found" page are plain text and links, so their locators stay in the test.
+  test('the about page explains the site and links to everything needed to use it', async ({ page, homePage, header }) => {
+    await homePage.goto();
+    await header.goTo('About');
     await expect(page.getByRole('heading', { level: 1, name: 'About this site' })).toBeVisible();
 
     // The demo accounts and test cards are listed, so nobody has to guess.
@@ -82,25 +73,23 @@ test.describe('navigation', () => {
   test.describe('on a phone', () => {
     test.use({ viewport: { width: 390, height: 800 } });
 
-    test('the menu opens a drawer with the same links', async ({ page }) => {
-      await page.goto('/');
-      const drawer = page.getByRole('navigation', { name: 'Mobile' });
-      await expect(page.getByRole('navigation', { name: 'Main' })).toBeHidden();
-      await expect(drawer).toBeHidden();
+    test('the menu opens a drawer with the same links', async ({ page, homePage, header }) => {
+      await homePage.goto();
+      await expect(header.mainNav).toBeHidden();
+      await expect(header.drawer).toBeHidden();
 
-      await page.getByRole('button', { name: 'Menu' }).click();
-      await expect(drawer).toBeVisible();
-      await drawer.getByRole('link', { name: 'Bakes' }).click();
+      await header.openMenu();
+      await expect(header.drawer).toBeVisible();
+      await header.goToFromDrawer('Bakes');
 
       await expect(page).toHaveURL('/bakes');
-      await expect(drawer).toBeHidden();
+      await expect(header.drawer).toBeHidden();
     });
 
-    test('the test tools stay on screen without opening the menu', async ({ page }) => {
-      await page.goto('/');
-      const tools = page.getByRole('navigation', { name: 'Test tools' });
-      await expect(tools.getByRole('link', { name: 'Control' })).toBeVisible();
-      await expect(tools.getByRole('link', { name: 'Code on GitHub' })).toBeVisible();
+    test('the test tools stay on screen without opening the menu', async ({ homePage, testTools }) => {
+      await homePage.goto();
+      await expect(testTools.controlLink).toBeVisible();
+      await expect(testTools.repoLink).toBeVisible();
     });
   });
 });
@@ -108,16 +97,15 @@ test.describe('navigation', () => {
 test.describe('cookie banner', () => {
   test.use({ acceptCookies: false });
 
-  test('stays away once a choice is made', async ({ page }) => {
-    await page.goto('/');
-    const banner = page.getByRole('region', { name: 'Cookies' });
-    await expect(banner).toBeVisible();
+  test('stays away once a choice is made', async ({ page, homePage, cookieBanner }) => {
+    await homePage.goto();
+    await expect(cookieBanner.banner).toBeVisible();
 
-    await banner.getByRole('button', { name: 'Only essential' }).click();
-    await expect(banner).toBeHidden();
+    await cookieBanner.chooseOnlyEssential();
+    await expect(cookieBanner.banner).toBeHidden();
 
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-    await expect(banner).toBeHidden();
+    await expect(homePage.heading).toBeVisible();
+    await expect(cookieBanner.banner).toBeHidden();
   });
 });

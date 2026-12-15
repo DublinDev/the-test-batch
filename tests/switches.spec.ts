@@ -1,3 +1,4 @@
+import { TEST_CARDS } from '../server/pay';
 import { expect, test } from './fixtures';
 
 /**
@@ -5,42 +6,41 @@ import { expect, test } from './fixtures';
  * In a video these are the "watch the test catch it" moments.
  */
 test.describe('switches', () => {
-  test('the control page turns a switch on and counts it', async ({ page }) => {
-    await page.goto('/control');
-    await expect(page.getByText('All switches are off.')).toBeVisible();
+  test('the control page turns a switch on and counts it', async ({ controlPage }) => {
+    await controlPage.goto();
+    await expect(controlPage.summary).toHaveText('All switches are off.');
 
-    await page.getByRole('switch', { name: 'Sort does not sort' }).check();
-    await expect(page.getByText('1 switch is on.')).toBeVisible();
+    await controlPage.turnOn('Sort does not sort');
+    await expect(controlPage.summary).toHaveText('1 switch is on.');
 
-    await page.getByLabel('API delay').selectOption({ label: '0.5 seconds' });
-    await expect(page.getByText('2 switches are on.')).toBeVisible();
+    await controlPage.choose('API delay', '0.5 seconds');
+    await expect(controlPage.summary).toHaveText('2 switches are on.');
 
-    await page.getByRole('button', { name: 'Reset my sandbox' }).click();
-    await expect(page.getByText('All switches are off.')).toBeVisible();
-    await expect(page.getByRole('switch', { name: 'Sort does not sort' })).not.toBeChecked();
+    await controlPage.reset();
+    await expect(controlPage.summary).toHaveText('All switches are off.');
+    await expect(controlPage.toggle('Sort does not sort')).not.toBeChecked();
   });
 
-  test('api-delay keeps the skeletons on screen', async ({ page, sandbox }) => {
+  test('api-delay keeps the skeletons on screen', async ({ bakesPage, sandbox }) => {
     await sandbox.setSwitches({ 'api-delay': 2000 });
-    await page.goto('/bakes');
+    await bakesPage.goto();
 
-    const results = page.getByRole('region', { name: 'Results' });
-    await expect(page.getByTestId('bake-skeletons')).toBeVisible();
-    await expect(results).toHaveAttribute('aria-busy', 'true');
+    await expect(bakesPage.skeletons).toBeVisible();
+    await expect(bakesPage.results).toHaveAttribute('aria-busy', 'true');
 
     // Web-first assertions wait for the real content without any sleep.
-    await expect(page.getByRole('article')).toHaveCount(6);
-    await expect(results).toHaveAttribute('aria-busy', 'false');
+    await expect(bakesPage.cards).toHaveCount(6);
+    await expect(bakesPage.results).toHaveAttribute('aria-busy', 'false');
   });
 
-  test('api-failure-rate shows an error that can be retried', async ({ page, sandbox }) => {
+  test('api-failure-rate shows an error that can be retried', async ({ bakesPage, sandbox }) => {
     await sandbox.setSwitches({ 'api-failure-rate': 100 });
-    await page.goto('/bakes');
-    await expect(page.getByRole('alert')).toContainText('We could not load the bakes.');
+    await bakesPage.goto();
+    await expect(bakesPage.error).toContainText('We could not load the bakes.');
 
     await sandbox.setSwitches({ 'api-failure-rate': 0 });
-    await page.getByRole('button', { name: 'Try again' }).click();
-    await expect(page.getByRole('article')).toHaveCount(6);
+    await bakesPage.tryAgain();
+    await expect(bakesPage.cards).toHaveCount(6);
   });
 
   test('api-failure-rate fails the same calls in every fresh sandbox', async ({ playwright, baseURL }) => {
@@ -76,12 +76,12 @@ test.describe('switches', () => {
     expect(await statusOnAttempt(1)).toBe(200);
   });
 
-  test('api-fails-first-attempts breaks the page on a first attempt', async ({ page, sandbox }, testInfo) => {
+  test('api-fails-first-attempts breaks the page on a first attempt', async ({ bakesPage, sandbox }, testInfo) => {
     // This suite runs without the switch, so the only attempt that sees the failure is the first one.
     test.skip(testInfo.retry > 0, 'On a retry the sandbox has moved past the failing attempt, which is the point of the switch.');
     await sandbox.setSwitches({ 'api-fails-first-attempts': 1 });
-    await page.goto('/bakes');
-    await expect(page.getByRole('alert')).toContainText('We could not load the bakes.');
+    await bakesPage.goto();
+    await expect(bakesPage.error).toContainText('We could not load the bakes.');
   });
 
   test('a sandbox refuses an attempt number that makes no sense', async ({ request }) => {
@@ -90,123 +90,113 @@ test.describe('switches', () => {
     expect((await response.json()).error.code).toBe('validation');
   });
 
-  test('basket-total-rounding makes three Cinnamon Knots a cent too cheap', async ({ page, sandbox }) => {
+  test('basket-total-rounding makes three Cinnamon Knots a cent too cheap', async ({ page, basketPage, sandbox }) => {
     await sandbox.addToBasket(4, 3);
-    await page.goto('/basket');
-    await expect(page.getByTestId('basket-total')).toHaveText('€10.20');
+    await basketPage.goto();
+    await expect(basketPage.total).toHaveText('€10.20');
 
     await sandbox.setSwitches({ 'basket-total-rounding': true });
     await page.reload();
-    await expect(page.getByTestId('line-total')).toHaveText('€10.20');
-    await expect(page.getByTestId('basket-total')).toHaveText('€10.19');
+    await expect(basketPage.row('Cinnamon Knot').lineTotal).toHaveText('€10.20');
+    await expect(basketPage.total).toHaveText('€10.19');
   });
 
-  test('sort-does-not-sort leaves the order alone', async ({ page, sandbox }) => {
+  test('sort-does-not-sort leaves the order alone', async ({ page, bakesPage, sandbox }) => {
     await sandbox.setSwitches({ 'sort-does-not-sort': true });
-    await page.goto('/bakes');
-    await page.getByLabel('Sort by').selectOption({ label: 'Price: low to high' });
+    await bakesPage.goto();
+    await bakesPage.sortBy('Price: low to high');
     await expect(page).toHaveURL(/sort=price-asc/);
-    await expect(page.getByRole('article')).toHaveCount(6);
+    await expect(bakesPage.cards).toHaveCount(6);
 
     // With the bug on, the cheapest bake is not first.
-    await expect(page.getByRole('article').first().getByRole('heading')).not.toHaveText('Almond Shortbread');
+    await expect(bakesPage.cardHeadings.first()).not.toHaveText('Almond Shortbread');
   });
 
-  test('search-drops-first-letter finds too much', async ({ page, sandbox }) => {
+  test('search-drops-first-letter finds too much', async ({ bakesPage, sandbox }) => {
     await sandbox.setSwitches({ 'search-drops-first-letter': true });
-    await page.goto('/bakes');
-    await page.getByRole('searchbox', { name: 'Search bakes' }).fill('rye');
+    await bakesPage.goto();
+    await bakesPage.search('rye');
 
     // "rye" should find one bake. Searching for "ye" also finds everything with "layers" in it.
-    await expect(page.getByTestId('result-count')).toHaveText('3 bakes');
+    await expect(bakesPage.resultCount).toHaveText('3 bakes');
   });
 
-  test('search-out-of-order shows results for an older search', async ({ page, sandbox }) => {
+  test('search-out-of-order shows results for an older search', async ({ page, bakesPage, sandbox }) => {
     await sandbox.setSwitches({ 'search-out-of-order': true });
-    await page.goto('/bakes');
-    await expect(page.getByRole('article')).toHaveCount(6);
+    await bakesPage.goto();
+    await expect(bakesPage.cards).toHaveCount(6);
 
     // The slowest answer is the one for the first letter, so it arrives last and wins.
     const firstLetterAnswer = page.waitForResponse((response) => new URL(response.url()).searchParams.get('q') === 'c');
-    await page.getByRole('searchbox', { name: 'Search bakes' }).pressSequentially('croissant', { delay: 80 });
+    await bakesPage.typeIntoSearch('croissant');
     const stale = await (await firstLetterAnswer).json();
 
     expect(stale.total).toBeGreaterThan(3);
-    await expect(page.getByRole('searchbox', { name: 'Search bakes' })).toHaveValue('croissant');
-    await expect(page.getByTestId('result-count')).toHaveText(`${stale.total} bakes`);
+    await expect(bakesPage.searchBox).toHaveValue('croissant');
+    await expect(bakesPage.resultCount).toHaveText(`${stale.total} bakes`);
   });
 
-  test('double-submit-order turns two quick clicks into two orders', async ({ page, sandbox, api }) => {
+  test('double-submit-order turns two quick clicks into two orders', async ({ checkoutPage, orderPage, sandbox, api }) => {
     await sandbox.setSwitches({ 'double-submit-order': true });
     await sandbox.addToBasket(1, 1);
-    await page.goto('/checkout');
-    await page.getByLabel('Full name').fill('Robin Baker');
-    await page.getByLabel('Email address').fill('robin@example.com');
-    await page.getByLabel('Phone number').fill('087 123 4567');
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await page.getByLabel('Collection shop').selectOption({ index: 1 });
-    await page.getByLabel('Collection day').selectOption({ index: 1 });
-    await page.getByRole('radio', { name: '12:00' }).check();
-    await page.getByRole('button', { name: 'Continue' }).click();
-    const pay = page.frameLocator('iframe[title="Secure payment"]');
-    await pay.getByLabel('Card number').fill('4242 4242 4242 4242');
-    await pay.getByLabel('Expiry date').fill('12/39');
-    await pay.getByLabel('Security code').fill('123');
-    await pay.getByRole('button', { name: /^Pay/ }).click();
-    await expect(page.getByText('Card ending 4242 approved.')).toBeVisible();
+    await checkoutPage.goto();
+    await checkoutPage.fillDetails({ name: 'Robin Baker', email: 'robin@example.com', phone: '087 123 4567' });
+    await checkoutPage.continue();
+    await checkoutPage.chooseCollection({ time: '12:00' });
+    await checkoutPage.continue();
+    await checkoutPage.payment.pay(TEST_CARDS.approved);
+    await expect(checkoutPage.cardApproved).toContainText('Card ending 4242 approved.');
 
     // An impatient customer double-clicks. With the bug on, nothing stops the second click.
-    await page.getByRole('button', { name: 'Place order' }).dblclick();
-    await expect(page.getByRole('heading', { name: /Your order is confirmed/ })).toBeVisible();
+    await checkoutPage.placeOrderWithDoubleClick();
+    await expect(orderPage.heading).toHaveText(/Your order is confirmed/);
 
     await expect.poll(async () => (await (await api.get('/api/orders')).json()).items.length).toBe(2);
   });
 
-  test('random-ids removes test ids and changes element ids', async ({ page, sandbox }) => {
+  test('random-ids removes test ids and changes element ids', async ({ page, bakesPage, sandbox }) => {
     await sandbox.setSwitches({ 'random-ids': true });
-    await page.goto('/bakes');
-    await expect(page.getByRole('article')).toHaveCount(6);
+    await bakesPage.goto();
+    await expect(bakesPage.cards).toHaveCount(6);
 
+    // This test is about the markup itself, so the locators that stop working are written out here.
     await expect(page.getByTestId('bake-card')).toHaveCount(0);
     await expect(page.locator('#search')).toHaveCount(0);
-    await expect(page.getByRole('searchbox', { name: 'Search bakes' })).toHaveAttribute('id', /^search-[a-z0-9]+$/);
+    await expect(bakesPage.searchBox).toHaveAttribute('id', /^search-[a-z0-9]+$/);
   });
 
-  test('late-banner pushes the page down after it has loaded', async ({ page, sandbox }) => {
+  test('late-banner pushes the page down after it has loaded', async ({ bakesPage, header, sandbox }) => {
     await sandbox.setSwitches({ 'late-banner': true });
-    await page.goto('/bakes');
-    const heading = page.getByRole('heading', { level: 1 });
-    const before = (await heading.boundingBox())!.y;
+    await bakesPage.goto();
+    const before = (await bakesPage.heading.boundingBox())!.y;
 
-    await expect(page.getByText('Free collection on every order this week.')).toBeVisible();
-    expect((await heading.boundingBox())!.y).toBeGreaterThan(before);
+    await expect(header.lateBanner).toBeVisible();
+    expect((await bakesPage.heading.boundingBox())!.y).toBeGreaterThan(before);
   });
 
-  test('newsletter-popup covers the page until a handler closes it', async ({ page, sandbox }) => {
+  test('newsletter-popup covers the page until a handler closes it', async ({ page, bakesPage, newsletterPopup, toasts, sandbox }) => {
     await sandbox.setSwitches({ 'newsletter-popup': true });
-    await page.goto('/bakes');
-    const popup = page.getByRole('dialog', { name: 'Get 10% off your first batch' });
-
-    const addToBasket = page.getByRole('article').first().getByRole('button', { name: 'Add to basket' });
+    await bakesPage.goto();
+    const card = bakesPage.firstCard;
 
     // It opens at a random moment in the first six seconds, and then nothing behind it can be clicked.
-    await expect(popup).toBeVisible({ timeout: 10_000 });
-    await expect(addToBasket.click({ timeout: 1000 })).rejects.toThrow(/intercepts pointer events/);
+    await expect(newsletterPopup.dialog).toBeVisible({ timeout: 10_000 });
+    await expect(card.addToBasketButton.click({ timeout: 1000 })).rejects.toThrow(/intercepts pointer events/);
 
     // A locator handler closes the popup whenever it gets in the way, and the click carries on.
-    await page.addLocatorHandler(popup, async () => {
-      await popup.getByRole('button', { name: 'Close' }).click();
+    await page.addLocatorHandler(newsletterPopup.dialog, async () => {
+      await newsletterPopup.close();
     });
-    await addToBasket.click();
+    await card.addToBasket();
 
-    await expect(popup).toBeHidden();
-    await expect(page.getByRole('status').filter({ hasText: 'added to your basket' })).toBeVisible();
+    await expect(newsletterPopup.dialog).toBeHidden();
+    await expect(toasts.message('added to your basket')).toBeVisible();
   });
 
-  test('shifted-button nudges "Add to basket" and moves nothing else', async ({ page, sandbox }) => {
-    await page.goto('/bakes/butter-croissant');
-    const button = page.getByRole('button', { name: 'Add to basket' });
-    const price = page.getByTestId('detail-price');
+  test('shifted-button nudges "Add to basket" and moves nothing else', async ({ page, bakeDetailPage, sandbox }) => {
+    await bakeDetailPage.goto('butter-croissant');
+    const button = bakeDetailPage.addToBasketButton;
+    const price = bakeDetailPage.price;
     await expect(button).toBeVisible();
     const buttonBefore = (await button.boundingBox())!;
     const priceBefore = (await price.boundingBox())!;
@@ -223,30 +213,30 @@ test.describe('switches', () => {
     expect(await price.boundingBox()).toEqual(priceBefore);
   });
 
-  test('missing-labels leaves the page looking the same but takes the names away', async ({ page, sandbox }) => {
-    await page.goto('/login');
-    await expect(page.getByRole('textbox', { name: 'Email address' })).toBeVisible();
-    await expect(page.getByLabel('Password')).toBeVisible();
+  test('missing-labels leaves the page looking the same but takes the names away', async ({ page, loginPage, sandbox }) => {
+    await loginPage.goto();
+    await expect(loginPage.email).toBeVisible();
+    await expect(loginPage.password).toBeVisible();
 
     await sandbox.setSwitches({ 'missing-labels': true });
     await page.reload();
 
     // The words are still on the page, and so are the fields. They have simply stopped belonging to each other.
-    const form = page.locator('form');
-    await expect(form.getByText('Email address', { exact: true })).toBeVisible();
-    await expect(form.getByText('Password', { exact: true })).toBeVisible();
-    await expect(form.locator('input')).toHaveCount(2);
-    await expect(page.getByRole('textbox', { name: 'Email address' })).toHaveCount(0);
-    await expect(page.getByLabel('Password')).toHaveCount(0);
+    await expect(loginPage.form.getByText('Email address', { exact: true })).toBeVisible();
+    await expect(loginPage.form.getByText('Password', { exact: true })).toBeVisible();
+    await expect(loginPage.form.locator('input')).toHaveCount(2);
+    await expect(loginPage.email).toHaveCount(0);
+    await expect(loginPage.password).toHaveCount(0);
   });
 
-  test('missing-labels also strips the names from icon-only buttons', async ({ page, sandbox }) => {
+  test('missing-labels also strips the names from icon-only buttons', async ({ page, bakeDetailPage, sandbox }) => {
     await sandbox.setSwitches({ 'missing-labels': true });
-    await page.goto('/bakes/butter-croissant');
-    await expect(page.getByRole('heading', { level: 1, name: 'Butter Croissant' })).toBeVisible();
+    await bakeDetailPage.goto('butter-croissant');
+    await expect(bakeDetailPage.heading).toHaveText('Butter Croissant');
 
-    await expect(page.getByRole('button', { name: 'Increase quantity' })).toHaveCount(0);
+    await expect(bakeDetailPage.increaseQuantityButton).toHaveCount(0);
     // The button is still there and still works. Only its text, a plus sign, is left to name it.
+    // The page object finds it and the field by their names, which are gone, so they are found another way here.
     await page.getByRole('button', { name: '+', exact: true }).click();
     await expect(page.getByRole('textbox')).toHaveValue('2');
   });
