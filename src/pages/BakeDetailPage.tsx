@@ -34,6 +34,9 @@ export function BakeDetailPage() {
   const [adding, setAdding] = useState(false);
   const [tab, setTab] = useState<Tab>('Description');
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  // The sticky bar shows once the shopper has scrolled past the main "Add to basket" button.
+  const mainButton = useRef<HTMLButtonElement | null>(null);
+  const [showStickyBar, setShowStickyBar] = useState(false);
   usePageTitle(bake?.name ?? 'Bake');
 
   useEffect(() => {
@@ -53,6 +56,20 @@ export function BakeDetailPage() {
       });
     return () => controller.abort();
   }, [slug]);
+
+  useEffect(() => {
+    const button = mainButton.current;
+    if (status !== 'ready' || !button) return;
+    // Once the main button has scrolled into the top third of the screen, the shopper is reading further down.
+    const update = () => setShowStickyBar(button.getBoundingClientRect().bottom < window.innerHeight * 0.35);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [status]);
 
   if (status === 'loading') {
     return (
@@ -165,10 +182,29 @@ export function BakeDetailPage() {
           <p className={`${ui.price} ${styles.detailPrice}`} {...testId('detail-price')}>
             {formatPrice(option.priceCents * quantity)}
           </p>
-          <button type="button" className={`${ui.button} ${shifted ? ui.shifted : ''}`} onClick={add} disabled={adding}>
+          <button
+            ref={mainButton}
+            type="button"
+            className={`${ui.button} ${shifted ? ui.shifted : ''}`}
+            onClick={add}
+            disabled={adding}
+            {...testId('add-to-basket')}
+          >
             Add to basket
           </button>
         </div>
+      </div>
+
+      {/*
+        A second "Add to basket" button, with the same test id, for shoppers who have scrolled past the first.
+        It is always in the DOM and hidden until it is needed, so getByTestId('add-to-basket') finds two elements.
+      */}
+      <div className={styles.stickyBar} hidden={!showStickyBar} aria-label="Quick add" role="region">
+        <span className={styles.stickyName}>{bake.name}</span>
+        <span className={ui.price}>{formatPrice(option.priceCents * quantity)}</span>
+        <button type="button" className={ui.button} onClick={add} disabled={adding} {...testId('add-to-basket')}>
+          Add to basket
+        </button>
       </div>
 
       {/* All three panels are always in the DOM. Only the selected one is visible. */}

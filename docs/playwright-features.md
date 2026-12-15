@@ -21,6 +21,7 @@ Other relevant features:
 
 | Version | Feature | Use on the site |
 |---|---|---|
+| 1.66 | `locateOnlyVisible` | Sticky "Add to basket" bar on bake pages: same test id as the main button, hidden until you scroll |
 | 1.66 | `retryStrategy: 'deferred'`, `testInfo.locks`, Blink mode for screenshot diffs | Flaky endpoint, shared counter, visual bugs |
 | 1.65 | `-exclusive-` lock, `onlyFailures` reporter option | Shared counter |
 | 1.64 | Elements in a hidden iframe now count as hidden (breaking), `includeShadow`, `page.getByRef()`, `testProject.default` | Hiding exhibit, web components |
