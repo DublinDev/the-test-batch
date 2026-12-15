@@ -2,6 +2,10 @@ import { test as base, expect, type APIRequestContext, type APIResponse } from '
 import { SEEDED_ACCOUNTS } from '../server/accounts';
 import type { Switches } from '../shared/switches';
 import type { Basket, CollectionOptions, Order, User } from '../shared/types';
+import { BakesPage } from './page-objects/bakes.page';
+import { BasketPage } from './page-objects/basket.page';
+import { SiteHeader } from './page-objects/components/site-header';
+import { Toasts } from './page-objects/components/toasts';
 
 export const accounts = {
   customer: SEEDED_ACCOUNTS.find((a) => a.id === 'user-customer')!,
@@ -29,12 +33,20 @@ interface Fixtures {
   api: APIRequestContext;
 }
 
+/** One page object per page, and one per piece of layout that every page shares. A test asks for the ones it needs. */
+interface PageObjects {
+  bakesPage: BakesPage;
+  basketPage: BasketPage;
+  header: SiteHeader;
+  toasts: Toasts;
+}
+
 async function ok(response: APIResponse): Promise<APIResponse> {
   expect(response.ok(), `${response.url()} answered ${response.status()}: ${await response.text()}`).toBeTruthy();
   return response;
 }
 
-export const test = base.extend<Fixtures>({
+export const test = base.extend<Fixtures & PageObjects>({
   acceptCookies: [true, { option: true }],
 
   api: async ({ context }, use) => {
@@ -93,6 +105,19 @@ export const test = base.extend<Fixtures>({
     },
     { auto: true },
   ],
+
+  bakesPage: async ({ page }, use) => {
+    await use(new BakesPage(page));
+  },
+  basketPage: async ({ page }, use) => {
+    await use(new BasketPage(page));
+  },
+  header: async ({ page }, use) => {
+    await use(new SiteHeader(page));
+  },
+  toasts: async ({ page }, use) => {
+    await use(new Toasts(page));
+  },
 });
 
 export { expect };
