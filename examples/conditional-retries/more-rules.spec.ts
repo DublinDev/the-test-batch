@@ -1,4 +1,4 @@
-import { expect, test } from '../../tests/fixtures';
+import { expect, test } from './fixtures';
 
 /**
  * The same two tests as basket.spec.ts, with a longer hiccup.

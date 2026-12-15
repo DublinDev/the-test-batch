@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { defineConfig } from '@playwright/test';
+import { defineConfig, devices } from '@playwright/test';
 import base from '../../playwright.config';
 
 /**
@@ -13,6 +13,8 @@ export default defineConfig({
   ...base,
   testDir: '.',
   testMatch: 'basket.spec.ts',
+  // The root config has one project per folder. This example is its own folder, so it needs only a browser.
+  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   workers: 1,
   reporter: [['list']],
 
