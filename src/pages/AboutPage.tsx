@@ -7,6 +7,45 @@ import { usePageTitle } from './usePageTitle';
 
 const REPO = 'https://github.com/DublinDev/the-test-batch';
 
+/** What the site is made of. Keep it in step with "How it is built" in the README. */
+const STACK = [
+  {
+    part: 'Pages',
+    tools: 'React, React Router and CSS Modules, built with Vite',
+    why: 'The kind of single-page app most teams test at work, with content that re-renders and class names that are generated.',
+  },
+  {
+    part: 'API',
+    tools: 'Hono',
+    why: 'One small app that runs unchanged on Node and on Cloudflare Workers.',
+  },
+  {
+    part: 'Data',
+    tools: 'SQLite through Drizzle',
+    why: 'A file on your own machine and Cloudflare D1 on the public copy, with the same tables and queries in both.',
+  },
+  {
+    part: 'Payment form',
+    tools: 'Crumb Pay, a second small Hono app',
+    why: 'It is served from a different address, so the card form at checkout is a real iframe from another origin.',
+  },
+  {
+    part: 'Hosting',
+    tools: 'Cloudflare Workers and D1',
+    why: 'Runs the public copy. Your own copy needs only Node.',
+  },
+  {
+    part: 'Tests',
+    tools: 'Playwright, run by GitHub Actions',
+    why: 'Every change is tested on Node and again on the Workers runtime, to check the two behave the same.',
+  },
+  {
+    part: 'Fonts',
+    tools: 'Fraunces and Inter',
+    why: 'Shipped with the site instead of fetched from a font service, so it works offline.',
+  },
+];
+
 /** Explains what the site is for and how to use it, for people arriving from a video or a search. */
 export function AboutPage() {
   usePageTitle('About this site');
@@ -42,6 +81,9 @@ export function AboutPage() {
           </li>
           <li>
             <a href="#testers">For test authors</a>
+          </li>
+          <li>
+            <a href="#stack">The tech stack</a>
           </li>
           <li>
             <a href="#run">Running your own copy</a>
@@ -226,6 +268,34 @@ export function AboutPage() {
             makes a lot of changes in a minute. For anything heavy, run your own copy.
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="stack">
+        <h2 id="stack">The tech stack</h2>
+        <p>
+          The whole site is written in TypeScript and kept small on purpose. There is no component library and nothing
+          is loaded from anyone else's servers, so the markup only changes when the code in the repo changes.
+        </p>
+        <table>
+          <caption className="visually-hidden">Tech stack</caption>
+          <thead>
+            <tr>
+              <th scope="col">Part</th>
+              <th scope="col">Built with</th>
+            </tr>
+          </thead>
+          <tbody>
+            {STACK.map((row) => (
+              <tr key={row.part}>
+                <th scope="row">{row.part}</th>
+                <td>
+                  {row.tools}
+                  <span className={`${ui.muted} ${styles.stackWhy}`}>{row.why}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </section>
 
       <section aria-labelledby="run">
