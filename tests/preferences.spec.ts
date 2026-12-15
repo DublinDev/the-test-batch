@@ -14,7 +14,7 @@ test.describe('display preferences', () => {
       await bakesPage.goto();
       // A bake has no box round it, only a softly rounded picture.
       await expect(bakesPage.cards.first()).toHaveCSS('border-top-style', 'none');
-      await expect(bakesPage.cards.first().locator('img')).toHaveCSS('border-top-left-radius', '20px');
+      await expect(bakesPage.firstCard.image).toHaveCSS('border-top-left-radius', '20px');
       await expect(bakesPage.searchBox).toHaveCSS('border-top-color', 'rgb(185, 169, 152)');
     });
   });

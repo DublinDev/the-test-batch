@@ -52,6 +52,20 @@ test.describe('bake detail', () => {
     expect(basket.items).toEqual([expect.objectContaining({ name: 'Butter Croissant', optionId: 'box-4', quantity: 3 })]);
   });
 
+  test('a quick-add bar appears once the main button is scrolled past', async ({ page, bakeDetailPage, header }) => {
+    await expect(bakeDetailPage.quickAddBar).toBeHidden();
+
+    await page.mouse.wheel(0, 2000);
+    await expect(bakeDetailPage.quickAddBar).toBeVisible();
+    await expect(bakeDetailPage.quickAddBar).toContainText('Butter Croissant');
+
+    // There are now two "Add to basket" buttons to choose from. Each adds one croissant.
+    await bakeDetailPage.quickAdd();
+    await expect(header.basketCount).toHaveText(/^1/);
+    await bakeDetailPage.addToBasket();
+    await expect(header.basketCount).toHaveText(/^2/);
+  });
+
   test('a bake that does not exist shows a friendly message', async ({ bakeDetailPage }) => {
     await bakeDetailPage.goto('garlic-doughnut');
     await expect(bakeDetailPage.heading).toHaveText('We do not bake that one');
