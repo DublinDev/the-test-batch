@@ -3,15 +3,18 @@
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2.5rem 2rem;
 }
 
-.card {
+/* No box around a bake: the picture is a soft rounded plate and the words sit under it. */
+.card.card {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   height: 100%;
+  background: none;
+  border: 0;
+  box-shadow: none;
 }
 
 .image {
@@ -19,10 +22,16 @@
   width: 100%;
   object-fit: cover;
   background: #f3e9d9;
+  border-radius: var(--radius);
+  transition: transform 0.25s ease;
+}
+
+.card:hover .image {
+  transform: translateY(-3px);
 }
 
 .body {
-  padding: 1rem 1.1rem 1.2rem;
+  padding: 1rem 0.1rem 0;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
@@ -31,6 +40,7 @@
 
 .body h3 {
   margin: 0;
+  font-size: 1.35rem;
 }
 
 .body h3 a {
@@ -47,6 +57,7 @@
   margin: 0;
   color: var(--espresso-soft);
   font-size: 0.95rem;
+  line-height: 1.5;
   flex: 1;
 }
 
@@ -55,12 +66,27 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-top: 0.4rem;
+  margin-top: 0.6rem;
 }
 
 .skeletonImage {
   aspect-ratio: 4 / 3;
-  border-radius: 0;
+  border-radius: var(--radius);
+}
+
+/* With more contrast the bake gets its edge back: a firm border round the whole card. */
+@media (prefers-contrast: more) {
+  .card.card {
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    padding: 0.6rem 0.6rem 0.9rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .image {
+    border: 1px solid CanvasText;
+  }
 }
 
 .skeletonLine {

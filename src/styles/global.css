@@ -1,6 +1,7 @@
 :root {
-  --cream: #fbf6ee;
+  --cream: #faf6ef;
   --paper: #fffdf8;
+  --plate: #f4e3c3;
   --espresso: #2b1d16;
   --espresso-soft: #5c4a40;
   --raspberry: #b3264a;
@@ -9,11 +10,13 @@
   --pistachio-dark: #46633a;
   --butter: #f2c14e;
   --line: #e6dccb;
+  --bronze: #8a5a2b;
   --danger: #a4201f;
-  --radius: 14px;
-  --shadow: 0 1px 2px rgb(43 29 22 / 8%), 0 6px 18px rgb(43 29 22 / 8%);
+  --radius: 20px;
+  --shadow: 0 1px 2px rgb(43 29 22 / 5%), 0 12px 32px rgb(43 29 22 / 7%);
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 *,
@@ -39,22 +42,27 @@ h1,
 h2,
 h3 {
   font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.15;
+  font-weight: 500;
+  line-height: 1.12;
   margin: 0 0 0.5em;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 2.9rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.2rem);
 }
 
 h2 {
-  font-size: 1.6rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+}
+
+h3 {
+  font-weight: 600;
 }
 
 h3 {
   font-size: 1.2rem;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -63,6 +71,8 @@ p {
 
 a {
   color: var(--raspberry);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
 }
 
 a:hover {
@@ -97,8 +107,18 @@ select {
   width: 100%;
   padding: 0.6rem 0.75rem;
   border: 1.5px solid #b9a998;
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--paper);
+  transition: border-color 0.15s;
+}
+
+input[type='text']:hover,
+input[type='search']:hover,
+input[type='email']:hover,
+input[type='password']:hover,
+input[type='number']:hover,
+select:hover {
+  border-color: var(--espresso-soft);
 }
 
 input[aria-invalid='true'] {

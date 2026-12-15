@@ -45,7 +45,12 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         )}
       </li>
       <li>
-        <NavLink to="/basket" className={linkClass} onClick={onNavigate} {...testId('basket-link')}>
+        <NavLink
+          to="/basket"
+          className={(state) => `${linkClass(state)} ${styles.basketLink}`}
+          onClick={onNavigate}
+          {...testId('basket-link')}
+        >
           Basket
           <span className={styles.count} {...testId('basket-count')}>
             {basket.itemCount}
@@ -243,12 +248,14 @@ function NewsletterPopup() {
 function Footer() {
   return (
     <footer className={styles.footer}>
-      <div className={styles.demoStrip}>Demo site. No real orders or payments. Never enter a real password.</div>
+      <div className={styles.demoStrip}>
+        <span>Demo site. No real orders or payments. Never enter a real password.</span>
+      </div>
       <div className={styles.footerInner}>
         <p>
-          <strong>The Test Batch</strong>
+          <strong className={styles.footerBrand}>The Test Batch</strong>
           <br />
-          Nothing here is flaky unless you ask.
+          <span className={styles.footerMuted}>Nothing here is flaky unless you ask.</span>
         </p>
         <p>
           <Link to="/about">About this site</Link>

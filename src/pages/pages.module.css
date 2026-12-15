@@ -1,31 +1,130 @@
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 2rem;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3rem;
   align-items: center;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 2.5rem;
-  margin-bottom: 3rem;
-  box-shadow: var(--shadow);
+  padding: 2.5rem 0 4.5rem;
 }
 
-.hero img {
-  border-radius: 18px;
-  width: 100%;
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.4rem;
+  color: var(--bronze);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.heroTitle {
+  font-size: clamp(2.6rem, 6.2vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.heroTitle em {
+  display: block;
+  font-weight: 400;
+  color: var(--raspberry);
+}
+
+.heroArt {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  width: min(100%, 30rem);
+  justify-self: center;
+  border-radius: 50%;
+  background: var(--plate);
+  box-shadow: inset 0 0 0 1.1rem #f8ebd2;
+}
+
+.heroArt img {
+  width: 92%;
+  margin-top: 6%;
 }
 
 .heroLead {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
+  line-height: 1.6;
   color: var(--espresso-soft);
-  max-width: 32rem;
+  max-width: 30rem;
+  margin: 1.75rem 0 2.25rem;
 }
 
 .heroActions {
   display: flex;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
   flex-wrap: wrap;
+}
+
+.heroActions a {
+  padding: 0.95rem 1.75rem;
+  font-size: 1.05rem;
+}
+
+/* The second action reads as a link: underlined text, no outline. */
+.heroActions a + a {
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--espresso);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+.heroActions a + a:hover {
+  color: var(--raspberry);
+  background: none;
+}
+
+.builtToTest {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 5rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.builtToTest h2 {
+  font-size: 1.85rem;
+  margin: 0;
+}
+
+.builtToTest h2 em,
+.heroTitle em {
+  font-style: italic;
+}
+
+.builtToTest h2 em {
+  color: var(--raspberry);
+}
+
+.builtToTest h3 {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  letter-spacing: 0;
+  margin-bottom: 0.4rem;
+}
+
+.builtToTest p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--espresso-soft);
 }
 
 .sectionHeader {
@@ -33,7 +132,13 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sectionHeader h2 {
+  margin: 0;
 }
 
 .listing {
@@ -604,7 +709,16 @@
   }
 
   .hero {
-    padding: 1.5rem;
+    padding: 0.5rem 0 3rem;
+  }
+
+  .heroArt {
+    width: min(60%, 15rem);
+  }
+
+  .builtToTest {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
   .filters {
