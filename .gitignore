@@ -9,3 +9,6 @@ playwright/.auth/
 .DS_Store
 *.log
 DESIGN-v1.md
+
+# The profile on thetestbatch.com/about-me. Personal, so it is never committed. Without it the page and its links do not exist.
+src/content/*.private.ts

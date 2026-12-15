@@ -1,5 +1,7 @@
 import { Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
+import { profile } from './content/profile';
+import { AboutMePage } from './pages/AboutMePage';
 import { AboutPage } from './pages/AboutPage';
 import { AccountPage } from './pages/AccountPage';
 import { AdminPage } from './pages/AdminPage';
@@ -20,6 +22,7 @@ export function App() {
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="about" element={<AboutPage />} />
+        {profile && <Route path="about-me" element={<AboutMePage profile={profile} />} />}
         <Route path="bakes" element={<BakesPage />} />
         <Route path="bakes/:slug" element={<BakeDetailPage />} />
         <Route path="basket" element={<BasketPage />} />

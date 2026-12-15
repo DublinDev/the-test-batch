@@ -378,6 +378,77 @@
   margin-bottom: 0.5rem;
 }
 
+.profileRole {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.profileLinks {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 1.25rem 0 0;
+}
+
+.profileNav {
+  margin-top: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.profileNav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0.75rem 0;
+  margin: 0;
+}
+
+.profile .profileNav li,
+.profile .profileLinks li,
+.profileCard li,
+.skillGroup li {
+  margin: 0;
+}
+
+.profileCard {
+  padding: 1.25rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.profileCard > :last-child {
+  margin-bottom: 0;
+}
+
+.profileCard ul + p {
+  margin-top: 0.75rem;
+}
+
+.profileCardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.profileCardHead h3,
+.profileCardHead p {
+  margin: 0 0 0.25rem;
+}
+
+.profileJob {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.skillGroup + .skillGroup {
+  margin-top: 1.25rem;
+}
+
 .contents h2 {
   font-size: 1.1rem;
 }

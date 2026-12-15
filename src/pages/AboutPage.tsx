@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { SWITCH_DEFINITIONS } from '../../shared/switches';
+import { profile } from '../content/profile';
 import ui from '../styles/ui.module.css';
 import styles from './pages.module.css';
 import { usePageTitle } from './usePageTitle';
@@ -17,6 +18,12 @@ export function AboutPage() {
         you always have something realistic, stable and safe to write tests against.
       </p>
       <p className={ui.notice}>Nothing here is real. No orders are baked, no payments are taken and no email is sent.</p>
+
+      {profile && (
+        <p>
+          It is built and maintained by <Link to="/about-me">{profile.name}</Link>.
+        </p>
+      )}
 
       <nav aria-label="On this page" className={`${ui.card} ${styles.panel} ${styles.contents}`}>
         <h2>On this page</h2>

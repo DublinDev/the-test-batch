@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { profile } from '../content/profile';
 import { useApp, useMarkup } from '../state';
 import ui from '../styles/ui.module.css';
 import styles from './Layout.module.css';
@@ -223,6 +224,12 @@ function Footer() {
         <p>
           <Link to="/about">About this site</Link>
           <br />
+          {profile && (
+            <>
+              <Link to="/about-me">Who made this</Link>
+              <br />
+            </>
+          )}
           <Link to="/control">Bug and chaos switches</Link>
           <br />
           <Link to="/inbox">Inbox</Link>
