@@ -2,7 +2,7 @@
 
 One Playwright feature per folder. Each test can be read on its own: it imports only from `@playwright/test`, the locators are written in the test, and any setup is a call you can see.
 
-For a complete suite, see [`tests/`](../tests).
+For a complete suite, built with page objects, see [`tests/`](../tests).
 
 | Example | Since Playwright | Shows |
 |---|---|---|

@@ -255,6 +255,7 @@ How it holds together:
 - **Every branch contains the whole site, and tests start it locally** through Playwright's `webServer`. So `git switch episodes/07-visible-locators`, `npm ci`, `npx playwright test` works years later, with the Playwright version that video used, pinned in the lock file. Episode branches never depend on the public site, which follows `main` and will drift from them.
 - **Site releases are tagged** (`site-v1.2.0`). Episode branches are cut from a tag. A changelog notes any change that affects locators.
 - **Bugs are switches, not branches.** There is no "buggy" branch to maintain. One codebase, many behaviours.
+- **Two kinds of test on `main`.** `tests/` is the reference suite, built with page objects. `examples/` has one folder per Playwright feature, readable on its own, which is where a post about that feature links. An example that has to fail to make its point lives there with its own config, so it needs no branch.
 - **Frozen means frozen.** Old episode branches get no dependency updates. The README says so and points to `main` for current code.
 - **The README has an episode table**: number, topic, branch, video link, Playwright version.
 - Automatic dependency updates run on `main` only.

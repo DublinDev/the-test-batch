@@ -81,16 +81,18 @@ So tests can run in parallel and in any order, and nothing one visitor does is e
 ```ts
 import { expect, test } from './fixtures';
 
-test('three knots in the basket', async ({ page, sandbox }) => {
+test('three knots in the basket', async ({ basketPage, sandbox }) => {
   await sandbox.addToBasket(4, 3);
   await sandbox.loginAs('customer');
   await sandbox.placeOrder();
   await sandbox.addToBasket(4, 3);
   await sandbox.setSwitches({ 'api-delay': 500 });
-  await page.goto('/basket');
-  await expect(page.getByTestId('basket-total')).toHaveText('€10.20');
+  await basketPage.goto();
+  await expect(basketPage.total).toHaveText('€10.20');
 });
 ```
+
+`basketPage` is a page object. The same file hands those out too, and [tests/README.md](tests/README.md) explains how the suite is put together.
 
 ## Switches
 
@@ -113,7 +115,7 @@ Errors always look like `{ "error": { "code": "...", "message": "...", "fields":
 - `src/` is the front end: React, React Router and CSS Modules, built with Vite. No UI library, so the markup only changes when this repo changes it.
 - `server/` is the API, written with Hono. `server/app.ts` is the whole API. `server/node.ts` runs it on Node with a SQLite file, and `server/worker.ts` runs the same code on Cloudflare Workers with D1. `server/pay.ts` is Crumb Pay, the pretend payment provider on the second origin.
 - `shared/` holds the types and the switch definitions used by both.
-- `tests/` is the reference Playwright suite.
+- `tests/` is the reference Playwright suite, built with page objects. See [tests/README.md](tests/README.md).
 - `examples/` holds one-feature demonstrations that import nothing from `tests/`.
 - `drizzle/` holds the database migrations, generated from `server/schema.ts` with `npm run db:generate`.
 
