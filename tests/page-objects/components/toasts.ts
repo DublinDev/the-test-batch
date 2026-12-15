@@ -16,4 +16,9 @@ export class Toasts {
     // Some pages have a second status region, such as the result count on the listing. The text tells them apart.
     return this.page.getByRole('status').getByText(text);
   }
+
+  /** The whole toast around that message, for checking how it is drawn and how it moves. */
+  box(text: string | RegExp): Locator {
+    return this.message(text).locator('..');
+  }
 }
