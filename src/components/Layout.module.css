@@ -19,19 +19,19 @@
  * in a dark strip, smaller and quieter than the shop links, the way a developer toolbar would.
  */
 .toolbar {
-  background: var(--espresso);
-  color: #f1e7da;
-  font-size: 0.85rem;
+  background: #231812;
+  color: #eadfcf;
+  font-size: 0.8rem;
 }
 
 .toolbarInner {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 0.35rem 1.25rem;
+  padding: 0.3rem 1.25rem;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .toolbarLabel {
@@ -39,9 +39,10 @@
   align-items: center;
   gap: 0.35rem;
   color: var(--butter);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -58,12 +59,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.2rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 28%);
+  padding: 0.2rem 0.7rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  color: #f1e7da;
+  color: #eadfcf;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -105,7 +106,8 @@
 }
 
 .header {
-  background: var(--paper);
+  background: rgb(250 246 239 / 92%);
+  backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -124,7 +126,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.25rem;
+  min-height: 4.5rem;
   gap: 1rem;
 }
 
@@ -133,16 +135,17 @@
   align-items: center;
   gap: 0.6rem;
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.45rem;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
   color: var(--espresso);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .logo img {
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 2rem;
+  height: 2rem;
 }
 
 .desktopNav ul,
@@ -151,7 +154,7 @@
   margin: 0;
   padding: 0;
   display: flex;
-  gap: 0.35rem;
+  gap: 0.5rem;
   align-items: center;
 }
 
@@ -163,7 +166,7 @@
   border-radius: 999px;
   color: var(--espresso);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
@@ -172,27 +175,48 @@
 }
 
 .navLink:hover {
-  background: #f3e9d9;
   color: var(--espresso);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.45em;
 }
 
-.navLinkActive {
-  background: var(--espresso);
-  color: #fff;
-}
-
+/* The current page gets a firm underline rather than a filled pill. */
+.navLinkActive,
 .navLinkActive:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
+}
+
+/* The basket is the one filled pill in the header. */
+.basketLink,
+.basketLink:hover {
+  margin-left: 0.4rem;
+  padding: 0.5rem 0.55rem 0.5rem 1.1rem;
   background: var(--espresso);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.basketLink:hover {
+  background: #000;
   color: #fff;
+}
+
+.basketLink.navLinkActive {
+  box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--espresso);
 }
 
 .count {
-  min-width: 1.5rem;
+  min-width: 1.4rem;
   padding: 0 0.4rem;
   border-radius: 999px;
   background: var(--raspberry);
   color: #fff;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  line-height: 1.4rem;
   text-align: center;
 }
 
@@ -200,7 +224,7 @@
   display: none;
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
-  border: 2px solid var(--espresso);
+  border: 1.5px solid var(--espresso);
   background: transparent;
   font-weight: 600;
   cursor: pointer;
@@ -257,10 +281,15 @@
     width: 100%;
     padding: 0.7rem 0.9rem;
   }
+
+  .drawer .basketLink {
+    margin: 0.4rem 0 0;
+    justify-content: space-between;
+  }
 }
 
 .main {
-  padding-top: 2rem;
+  padding-top: 2.5rem;
   padding-bottom: 4rem;
   min-height: 60vh;
 }
@@ -274,29 +303,70 @@
 }
 
 .footer {
-  background: var(--espresso);
-  color: #f1e7da;
-  padding: 2rem 0 6rem;
+  background: #231812;
+  color: #eadfcf;
+  padding: 3.5rem 0 6rem;
+  line-height: 1.8;
 }
 
 .footer a {
-  color: var(--butter);
+  color: #eadfcf;
+  text-decoration-color: rgb(234 223 207 / 35%);
 }
 
+.footer a:hover {
+  color: var(--butter);
+  text-decoration-color: currentColor;
+}
+
+/* Still the first thing in the footer, now a quiet pill with a butter dot instead of a full-width band. */
 .demoStrip {
+  max-width: 72rem;
+  margin: 0 auto 2.5rem;
+  padding: 0 1.25rem;
+}
+
+.demoStrip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgb(234 223 207 / 28%);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.demoStrip span::before {
+  content: '';
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
   background: var(--butter);
-  color: var(--espresso);
-  font-weight: 600;
-  text-align: center;
-  padding: 0.6rem 1rem;
 }
 
 .footerInner {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 2.5rem;
+  gap: 1.5rem 3rem;
   justify-content: space-between;
-  padding-top: 1.5rem;
+}
+
+.footerInner p {
+  margin: 0;
+}
+
+.footerBrand {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: #faf6ef;
+  letter-spacing: -0.01em;
+}
+
+.footerMuted {
+  color: #bfaf9e;
 }
 
 .cookieBanner {
@@ -440,8 +510,15 @@
 
   .toolbar,
   .cookieBanner,
-  .lateBanner,
-  .demoStrip {
+  .lateBanner {
     border-block: 2px solid CanvasText;
+  }
+
+  .demoStrip span {
+    border: 2px solid CanvasText;
+  }
+
+  .basketLink {
+    border: 2px solid;
   }
 }

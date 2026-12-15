@@ -26,7 +26,10 @@ export function HomePage() {
     <>
       <section className={styles.hero} aria-labelledby="hero-title">
         <div>
-          <h1 id="hero-title">Baked this morning. Tested all day.</h1>
+          <p className={styles.eyebrow}>Fresh from the oven from 7am</p>
+          <h1 id="hero-title" className={styles.heroTitle}>
+            Baked this morning. <em>Tested all day.</em>
+          </h1>
           <p className={styles.heroLead}>
             Croissants, sourdough and celebration cakes from a bakery that exists to be tested. Order online and collect
             from the counter.
@@ -40,7 +43,9 @@ export function HomePage() {
             </Link>
           </div>
         </div>
-        <img src="/images/butter-croissant.svg" alt="" width={400} height={300} />
+        <div className={styles.heroArt}>
+          <img src="/images/hero-croissant.svg" alt="" width={400} height={300} />
+        </div>
       </section>
 
       <section aria-labelledby="featured-title">
@@ -67,6 +72,26 @@ export function HomePage() {
                 ))}
           </ul>
         )}
+      </section>
+
+      <section className={styles.builtToTest} aria-labelledby="built-title">
+        <h2 id="built-title">
+          A real shop, <em>built to be tested</em>
+        </h2>
+        <div>
+          <h3>Bug and chaos switches</h3>
+          <p>
+            Turn on late banners, pop-ups and shifting buttons from the <Link to="/control">Control</Link> page.
+          </p>
+        </div>
+        <div>
+          <h3>Your own sandbox</h3>
+          <p>Every visitor and every test gets a fresh basket, so runs never trip over each other.</p>
+        </div>
+        <div>
+          <h3>Open source</h3>
+          <p>Pull the code and run the same shop locally against your own tests.</p>
+        </div>
       </section>
     </>
   );

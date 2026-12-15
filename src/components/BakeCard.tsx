@@ -51,7 +51,12 @@ export function BakeCard({ bake }: { bake: BakeSummary }) {
           <span className={ui.price} {...testId('bake-price')}>
             {formatPrice(bake.priceCents)}
           </span>
-          <button type="button" className={`${ui.button} ${shifted ? ui.shifted : ''}`} onClick={add} disabled={adding}>
+          <button
+            type="button"
+            className={`${ui.button} ${ui.buttonOutline} ${shifted ? ui.shifted : ''}`}
+            onClick={add}
+            disabled={adding}
+          >
             Add to basket
           </button>
         </div>

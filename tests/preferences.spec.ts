@@ -13,8 +13,9 @@ test.describe('display preferences', () => {
       await expect(toast.locator('..')).toHaveCSS('animation-duration', '0.2s');
 
       await page.goto('/bakes');
-      await expect(page.getByTestId('bake-card').first()).toHaveCSS('border-top-color', 'rgb(230, 220, 203)');
-      await expect(page.getByTestId('bake-card').first()).not.toHaveCSS('box-shadow', 'none');
+      // A bake has no box round it, only a softly rounded picture.
+      await expect(page.getByTestId('bake-card').first()).toHaveCSS('border-top-style', 'none');
+      await expect(page.getByTestId('bake-card').first().locator('img')).toHaveCSS('border-top-left-radius', '20px');
       await expect(page.getByRole('searchbox', { name: 'Search bakes' })).toHaveCSS('border-top-color', 'rgb(185, 169, 152)');
     });
   });

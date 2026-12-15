@@ -5,15 +5,15 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.6rem 1.1rem;
+  padding: 0.65rem 1.3rem;
   border-radius: 999px;
-  border: 2px solid var(--raspberry);
+  border: 1.5px solid var(--raspberry);
   background: var(--raspberry);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: background 0.15s, transform 0.1s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
 }
 
 .button:hover {
@@ -49,6 +49,19 @@
   background: #f6e3e8;
 }
 
+/* The quieter outline used on bake cards: espresso, filling in on hover. */
+.buttonOutline {
+  border-color: var(--espresso);
+  background: transparent;
+  color: var(--espresso);
+}
+
+.buttonOutline:hover {
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--paper);
+}
+
 .buttonQuiet {
   border-color: transparent;
   background: transparent;
@@ -66,11 +79,11 @@
 
 .tag {
   display: inline-block;
-  padding: 0.1rem 0.6rem;
+  padding: 0.1rem 0.65rem;
+  border: 1px solid #c9d6be;
   border-radius: 999px;
-  background: #e7efdf;
   color: var(--pistachio-dark);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
 }
 
@@ -147,9 +160,9 @@
 }
 
 .price {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 1.25rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .skeleton {
