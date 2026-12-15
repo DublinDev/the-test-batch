@@ -25,9 +25,24 @@ test.describe('navigation', () => {
     await expect(page.getByRole('link', { name: /^Basket/ })).toHaveCount(1);
   });
 
-  test('the top menu links to the public repository', async ({ page }) => {
+  test('the test tools sit apart from the shop menu', async ({ page }) => {
     await page.goto('/');
-    const repoLink = page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Code on GitHub' });
+    const tools = page.getByRole('navigation', { name: 'Test tools' });
+    await expect(tools.getByRole('link')).toHaveText(['Control', 'Code on GitHub']);
+
+    // The shop menu holds only the shop.
+    const menu = page.getByRole('navigation', { name: 'Main' });
+    await expect(menu.getByRole('link', { name: 'Control' })).toHaveCount(0);
+    await expect(menu.getByRole('link', { name: 'Code on GitHub' })).toHaveCount(0);
+
+    await tools.getByRole('link', { name: 'Control' }).click();
+    await expect(page).toHaveURL('/control');
+    await expect(tools.getByRole('link', { name: 'Control' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('the test tools link to the public repository', async ({ page }) => {
+    await page.goto('/');
+    const repoLink = page.getByRole('navigation', { name: 'Test tools' }).getByRole('link', { name: 'Code on GitHub' });
     await expect(repoLink).toBeVisible();
     await expect(repoLink).toHaveAttribute('href', 'https://github.com/DublinDev/the-test-batch');
   });
@@ -79,6 +94,13 @@ test.describe('navigation', () => {
 
       await expect(page).toHaveURL('/bakes');
       await expect(drawer).toBeHidden();
+    });
+
+    test('the test tools stay on screen without opening the menu', async ({ page }) => {
+      await page.goto('/');
+      const tools = page.getByRole('navigation', { name: 'Test tools' });
+      await expect(tools.getByRole('link', { name: 'Control' })).toBeVisible();
+      await expect(tools.getByRole('link', { name: 'Code on GitHub' })).toBeVisible();
     });
   });
 });

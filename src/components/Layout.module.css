@@ -14,6 +14,96 @@
   color: #fff;
 }
 
+/*
+ * Test tools. These belong to the site, not to the bakery, so they sit outside the shop's header
+ * in a dark strip, smaller and quieter than the shop links, the way a developer toolbar would.
+ */
+.toolbar {
+  background: var(--espresso);
+  color: #f1e7da;
+  font-size: 0.85rem;
+}
+
+.toolbarInner {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0.35rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.toolbarLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--butter);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.toolbar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.toolLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  color: #f1e7da;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toolLink svg {
+  flex-shrink: 0;
+}
+
+.toolLink:hover {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+
+.toolLinkActive,
+.toolLinkActive:hover {
+  background: var(--butter);
+  border-color: var(--butter);
+  color: var(--espresso);
+}
+
+/* The focus ring elsewhere can be espresso, which would vanish on this strip. */
+.toolbar :focus-visible {
+  outline-color: var(--butter);
+}
+
+/* On a phone the strip keeps its icon and links, and the words "Test tools" are left for screen readers. */
+@media (max-width: 520px) {
+  .toolbarInner {
+    gap: 0.5rem;
+  }
+
+  .toolbarLabelText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
 .header {
   background: var(--paper);
   border-bottom: 1px solid var(--line);
@@ -96,12 +186,6 @@
   color: #fff;
 }
 
-.repoLink {
-  border: 1.5px solid var(--espresso);
-  padding-top: 0.35rem;
-  padding-bottom: 0.35rem;
-}
-
 .count {
   min-width: 1.5rem;
   padding: 0 0.4rem;
@@ -142,10 +226,13 @@
     display: inline-flex;
   }
 
+  /* Hung from the bottom of the sticky header, so it lines up whether or not the test tools strip is on screen. */
   .drawer {
     display: block;
-    position: fixed;
-    inset: 4.25rem 0 auto 0;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     box-shadow: var(--shadow);
@@ -334,7 +421,8 @@
 
 @media (forced-colors: active) {
   /* The current page was marked by a dark pill. Without backgrounds it needs another sign. */
-  .navLinkActive {
+  .navLinkActive,
+  .toolLinkActive {
     text-decoration: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: 0.35em;
@@ -350,6 +438,7 @@
     border: 2px solid CanvasText;
   }
 
+  .toolbar,
   .cookieBanner,
   .lateBanner,
   .demoStrip {
