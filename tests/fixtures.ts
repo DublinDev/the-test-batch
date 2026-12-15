@@ -2,10 +2,23 @@ import { test as base, expect, type APIRequestContext, type APIResponse } from '
 import { SEEDED_ACCOUNTS } from '../server/accounts';
 import type { Switches } from '../shared/switches';
 import type { Basket, CollectionOptions, Order, User } from '../shared/types';
+import { AccountPage } from './page-objects/account.page';
+import { AdminPage } from './page-objects/admin.page';
+import { BakeDetailPage } from './page-objects/bake-detail.page';
 import { BakesPage } from './page-objects/bakes.page';
 import { BasketPage } from './page-objects/basket.page';
+import { CheckoutPage } from './page-objects/checkout.page';
+import { CookieBanner } from './page-objects/components/cookie-banner';
+import { NewsletterPopup } from './page-objects/components/newsletter-popup';
+import { SiteFooter } from './page-objects/components/site-footer';
 import { SiteHeader } from './page-objects/components/site-header';
+import { TestToolbar } from './page-objects/components/test-toolbar';
 import { Toasts } from './page-objects/components/toasts';
+import { ControlPage } from './page-objects/control.page';
+import { HomePage } from './page-objects/home.page';
+import { InboxPage } from './page-objects/inbox.page';
+import { LoginPage } from './page-objects/login.page';
+import { OrderPage } from './page-objects/order.page';
 
 export const accounts = {
   customer: SEEDED_ACCOUNTS.find((a) => a.id === 'user-customer')!,
@@ -35,10 +48,24 @@ interface Fixtures {
 
 /** One page object per page, and one per piece of layout that every page shares. A test asks for the ones it needs. */
 interface PageObjects {
+  homePage: HomePage;
   bakesPage: BakesPage;
+  bakeDetailPage: BakeDetailPage;
   basketPage: BasketPage;
+  checkoutPage: CheckoutPage;
+  orderPage: OrderPage;
+  loginPage: LoginPage;
+  accountPage: AccountPage;
+  adminPage: AdminPage;
+  inboxPage: InboxPage;
+  controlPage: ControlPage;
+
+  testTools: TestToolbar;
   header: SiteHeader;
+  footer: SiteFooter;
   toasts: Toasts;
+  cookieBanner: CookieBanner;
+  newsletterPopup: NewsletterPopup;
 }
 
 async function ok(response: APIResponse): Promise<APIResponse> {
@@ -106,18 +133,25 @@ export const test = base.extend<Fixtures & PageObjects>({
     { auto: true },
   ],
 
-  bakesPage: async ({ page }, use) => {
-    await use(new BakesPage(page));
-  },
-  basketPage: async ({ page }, use) => {
-    await use(new BasketPage(page));
-  },
-  header: async ({ page }, use) => {
-    await use(new SiteHeader(page));
-  },
-  toasts: async ({ page }, use) => {
-    await use(new Toasts(page));
-  },
+  // Page objects. Each one is built only for a test that asks for it.
+  homePage: ({ page }, use) => use(new HomePage(page)),
+  bakesPage: ({ page }, use) => use(new BakesPage(page)),
+  bakeDetailPage: ({ page }, use) => use(new BakeDetailPage(page)),
+  basketPage: ({ page }, use) => use(new BasketPage(page)),
+  checkoutPage: ({ page }, use) => use(new CheckoutPage(page)),
+  orderPage: ({ page }, use) => use(new OrderPage(page)),
+  loginPage: ({ page }, use) => use(new LoginPage(page)),
+  accountPage: ({ page }, use) => use(new AccountPage(page)),
+  adminPage: ({ page }, use) => use(new AdminPage(page)),
+  inboxPage: ({ page }, use) => use(new InboxPage(page)),
+  controlPage: ({ page }, use) => use(new ControlPage(page)),
+
+  testTools: ({ page }, use) => use(new TestToolbar(page)),
+  header: ({ page }, use) => use(new SiteHeader(page)),
+  footer: ({ page }, use) => use(new SiteFooter(page)),
+  toasts: ({ page }, use) => use(new Toasts(page)),
+  cookieBanner: ({ page }, use) => use(new CookieBanner(page)),
+  newsletterPopup: ({ page }, use) => use(new NewsletterPopup(page)),
 });
 
 export { expect };
