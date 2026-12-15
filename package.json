@@ -19,6 +19,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "db:generate": "drizzle-kit generate",
     "test": "playwright test",
+    "test:examples": "playwright test --project=examples",
     "test:workers": "playwright test --config playwright.workers.config.ts"
   },
   "dependencies": {

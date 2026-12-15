@@ -98,11 +98,9 @@ Everything is off by default. Turn switches on at `/control`, or with `PUT /api/
 
 ## Examples
 
-`examples/` holds small, self-contained demonstrations of one Playwright feature each. They have their own config and are not part of `npm test`, because some of them fail on purpose.
+`examples/` holds small demonstrations of one Playwright feature each. Every test there can be read on its own: it imports only from `@playwright/test`, with no fixtures or helpers from `tests/`. The list, and how to run them, is in [examples/README.md](examples/README.md).
 
-| Example | Shows |
-|---|---|
-| [`examples/conditional-retries`](examples/conditional-retries) | Playwright 1.66 retry rules: a 500 from the environment is retried, a real bug is not. Also two rules at once, where the largest matching count applies |
+They run as part of `npm test`, except the few that fail on purpose. Those have their own config.
 
 ## API
 
@@ -116,7 +114,7 @@ Errors always look like `{ "error": { "code": "...", "message": "...", "fields":
 - `server/` is the API, written with Hono. `server/app.ts` is the whole API. `server/node.ts` runs it on Node with a SQLite file, and `server/worker.ts` runs the same code on Cloudflare Workers with D1. `server/pay.ts` is Crumb Pay, the pretend payment provider on the second origin.
 - `shared/` holds the types and the switch definitions used by both.
 - `tests/` is the reference Playwright suite.
-- `examples/` holds one-feature demonstrations with their own configs.
+- `examples/` holds one-feature demonstrations that import nothing from `tests/`.
 - `drizzle/` holds the database migrations, generated from `server/schema.ts` with `npm run db:generate`.
 
 `npm run test:workers` runs the same tests against the Cloudflare Workers runtime locally, to check the two runtimes behave the same.

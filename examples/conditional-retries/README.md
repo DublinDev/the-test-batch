@@ -73,7 +73,7 @@ The largest matching count applies. The 500 matches both rules, so that test get
 These were all checked on Playwright 1.66.0.
 
 - **A failure that matches no rule gets no retries.** If you want a safety net for everything else, add a rule without a condition, such as `{ count: 1 }`.
-- **The rule only sees the error message.** The first test is retried because the fixture in `tests/fixtures.ts` puts the status code into its error. The same outage seen only through the page fails as an ordinary assertion, such as "Expected: 6, Received: 0", and is not retried.
+- **The rule only sees the error message.** The first test is retried because `fixtures.ts`, next to the tests, puts the status code into its error. The same outage seen only through the page fails as an ordinary assertion, such as "Expected: 6, Received: 0", and is not retried.
 - **Keep the pattern narrow.** `/Timeout/` looks like an infrastructure pattern, but every failed locator assertion prints a `Timeout:` line, so it retries real bugs too.
 - **The latest attempt decides.** A test that fails with a 500 and then with a real assertion failure stops retrying there.
 - **`--retries` on the command line replaces the whole list.** `--retries=2` brings back blind retries, and `--retries=0` turns them all off.

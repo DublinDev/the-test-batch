@@ -1,4 +1,4 @@
-import { expect, test } from '../../tests/fixtures';
+import { expect, test } from './fixtures';
 
 /**
  * Two tests that fail for different reasons. Only one of them deserves a retry.
