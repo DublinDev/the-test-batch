@@ -509,6 +509,22 @@
   margin-bottom: 0.5rem;
 }
 
+/* Row headings read as part of the row, not as small capitals like the column headings. */
+.about th[scope='row'] {
+  font-size: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+  color: inherit;
+  white-space: nowrap;
+  vertical-align: top;
+}
+
+.stackWhy {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.92rem;
+}
+
 .profileRole {
   font-size: 1.15rem;
   font-weight: 600;

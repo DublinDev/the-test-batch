@@ -60,6 +60,17 @@ test.describe('navigation', () => {
     const switches = page.getByRole('region', { name: 'Breaking it on purpose' });
     await expect(switches.getByRole('listitem')).toHaveCount(13);
 
+    // What the site is built with, for anyone deciding whether to run their own copy.
+    await expect(page.getByRole('table', { name: 'Tech stack' }).getByRole('rowheader')).toHaveText([
+      'Pages',
+      'API',
+      'Data',
+      'Payment form',
+      'Hosting',
+      'Tests',
+      'Fonts',
+    ]);
+
     await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Running your own copy' }).click();
     await expect(page.getByRole('heading', { name: 'Running your own copy' })).toBeInViewport();
     await expect(page.getByRole('link', { name: 'View the code on GitHub' })).toHaveAttribute('href', 'https://github.com/DublinDev/the-test-batch');
