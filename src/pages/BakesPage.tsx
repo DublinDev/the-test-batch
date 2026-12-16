@@ -28,7 +28,7 @@ const SEARCH_DEBOUNCE_MS = 300;
 
 export function BakesPage() {
   usePageTitle('All bakes');
-  const { sandbox, switchesReady } = useApp();
+  const { sandbox, switchesReady, liveVersion } = useApp();
   const { id, testId, labelFor } = useMarkup();
   const outOfOrder = sandbox.switches['search-out-of-order'];
 
@@ -95,7 +95,7 @@ export function BakesPage() {
         setErrorMessage(err instanceof ApiFailure ? err.message : 'Something went wrong.');
         setStatus('error');
       });
-  }, [queryString, attempt, outOfOrder, switchesReady]);
+  }, [queryString, attempt, outOfOrder, switchesReady, liveVersion]);
 
   const filtersActive = Boolean(query || category || dietary.length);
 

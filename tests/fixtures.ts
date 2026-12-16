@@ -12,6 +12,7 @@ import { CookieBanner } from './page-objects/components/cookie-banner';
 import { NewsletterPopup } from './page-objects/components/newsletter-popup';
 import { SiteFooter } from './page-objects/components/site-footer';
 import { SiteHeader } from './page-objects/components/site-header';
+import { SwitchPanel } from './page-objects/components/switch-panel';
 import { TestToolbar } from './page-objects/components/test-toolbar';
 import { Toasts } from './page-objects/components/toasts';
 import { ControlPage } from './page-objects/control.page';
@@ -61,6 +62,7 @@ interface PageObjects {
   controlPage: ControlPage;
 
   testTools: TestToolbar;
+  switchPanel: SwitchPanel;
   header: SiteHeader;
   footer: SiteFooter;
   toasts: Toasts;
@@ -147,6 +149,7 @@ export const test = base.extend<Fixtures & PageObjects>({
   controlPage: ({ page }, use) => use(new ControlPage(page)),
 
   testTools: ({ page }, use) => use(new TestToolbar(page)),
+  switchPanel: ({ page }, use) => use(new SwitchPanel(page)),
   header: ({ page }, use) => use(new SiteHeader(page)),
   footer: ({ page }, use) => use(new SiteFooter(page)),
   toasts: ({ page }, use) => use(new Toasts(page)),

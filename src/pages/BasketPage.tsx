@@ -87,15 +87,16 @@ function Row({ line, onError }: { line: BasketLine; onError: (message: string) =
 
 export function BasketPage() {
   usePageTitle('Your basket');
-  const { ready, basket, setBasket } = useApp();
+  const { ready, basket, setBasket, liveVersion } = useApp();
   const { testId } = useMarkup();
   const [error, setError] = useState('');
 
   useEffect(() => {
+    setError('');
     api<Basket>('/api/basket')
       .then(setBasket)
       .catch((err) => setError(err instanceof ApiFailure ? `We could not load your basket. ${err.message}` : 'Something went wrong.'));
-  }, [setBasket]);
+  }, [setBasket, liveVersion]);
 
   return (
     <>
