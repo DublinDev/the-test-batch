@@ -73,7 +73,6 @@ function TestToolbar({ panelOpen, onTogglePanel, panelButtonRef }: { panelOpen: 
   const { testId } = useMarkup();
   const activeCount = SWITCH_DEFINITIONS.filter((def) => Boolean(sandbox.switches[def.id])).length;
   const labelId = useId();
-  const linkClass = ({ isActive }: { isActive: boolean }) => `${styles.toolLink} ${isActive ? styles.toolLinkActive : ''}`;
   return (
     <div className={styles.toolbar}>
       <nav className={styles.toolbarInner} aria-labelledby={labelId}>
@@ -107,16 +106,6 @@ function TestToolbar({ panelOpen, onTogglePanel, panelButtonRef }: { panelOpen: 
                 </span>
               )}
             </button>
-          </li>
-          <li>
-            <NavLink to="/control" className={linkClass}>
-              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                <path d="M2 4.5h7M13 4.5h1M2 11.5h1M7 11.5h7" />
-                <circle cx="11" cy="4.5" r="2" />
-                <circle cx="5" cy="11.5" r="2" />
-              </svg>
-              Control
-            </NavLink>
           </li>
           <li>
             <a href="https://github.com/DublinDev/the-test-batch" className={styles.toolLink} {...testId('repo-link')}>

@@ -1,6 +1,6 @@
 # Bug and chaos switches
 
-Every switch is off by default and stored per sandbox. Set them on the `/control` page, or through the API:
+Every switch is off by default and stored per sandbox. Set them in the "Live switches" panel, which opens beside any page from the Test tools strip, on the `/control` page, or through the API:
 
 ```ts
 await request.put('/api/sandbox/switches', { data: { 'basket-total-rounding': true } });

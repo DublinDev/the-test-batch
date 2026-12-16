@@ -22,17 +22,22 @@ test.describe('navigation', () => {
     await expect(page.getByRole('link', { name: /^Basket/ })).toHaveCount(1);
   });
 
-  test('the test tools sit apart from the shop menu', async ({ page, homePage, testTools, header }) => {
+  test('the test tools sit apart from the shop menu', async ({ homePage, testTools, header }) => {
     await homePage.goto();
-    await expect(testTools.links).toHaveText(['Control', 'Code on GitHub']);
+    await expect(testTools.switchesButton).toBeVisible();
+    await expect(testTools.links).toHaveText(['Code on GitHub']);
 
     // The shop menu holds only the shop.
-    await expect(header.link('Control')).toHaveCount(0);
     await expect(header.link('Code on GitHub')).toHaveCount(0);
+    await expect(header.mainNav.getByRole('button')).toHaveCount(0);
+  });
 
-    await testTools.openControl();
+  test('the control page is still there, one link away from the panel', async ({ page, homePage, switchPanel, controlPage }) => {
+    await homePage.goto();
+    await switchPanel.open();
+    await switchPanel.panel.getByRole('link', { name: 'Open the full Control page' }).click();
     await expect(page).toHaveURL('/control');
-    await expect(testTools.controlLink).toHaveAttribute('aria-current', 'page');
+    await expect(controlPage.summary).toHaveText('All switches are off.');
   });
 
   test('the test tools link to the public repository', async ({ homePage, testTools }) => {
@@ -99,7 +104,7 @@ test.describe('navigation', () => {
 
     test('the test tools stay on screen without opening the menu', async ({ homePage, testTools }) => {
       await homePage.goto();
-      await expect(testTools.controlLink).toBeVisible();
+      await expect(testTools.switchesButton).toBeVisible();
       await expect(testTools.repoLink).toBeVisible();
     });
   });
