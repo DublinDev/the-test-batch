@@ -1,8 +1,5 @@
-import { useState } from 'react';
-import { SWITCH_DEFINITIONS, SWITCH_GROUPS, type SwitchId } from '../../shared/switches';
-import type { SandboxState } from '../../shared/types';
-import { ApiFailure, api } from '../api';
-import { useApp } from '../state';
+import { SWITCH_DEFINITIONS, SWITCH_GROUPS } from '../../shared/switches';
+import { useApp, useSwitchControls } from '../state';
 import ui from '../styles/ui.module.css';
 import styles from './pages.module.css';
 import { usePageTitle } from './usePageTitle';
@@ -13,33 +10,8 @@ import { usePageTitle } from './usePageTitle';
  */
 export function ControlPage() {
   usePageTitle('Control');
-  const { ready, sandbox, setSandbox, refresh, showToast } = useApp();
-  const [error, setError] = useState('');
-  const activeCount = SWITCH_DEFINITIONS.filter((def) => Boolean(sandbox.switches[def.id])).length;
-
-  async function setSwitch(id: SwitchId, value: boolean | number) {
-    setError('');
-    const before = sandbox;
-    // Show the change straight away, then confirm it with the server.
-    setSandbox({ ...sandbox, switches: { ...sandbox.switches, [id]: value } });
-    try {
-      setSandbox(await api<SandboxState>('/api/sandbox/switches', { method: 'PUT', body: { [id]: value } }));
-    } catch (err) {
-      setSandbox(before);
-      setError(err instanceof ApiFailure ? err.message : 'Something went wrong.');
-    }
-  }
-
-  async function reset() {
-    setError('');
-    try {
-      await api('/api/sandbox', { method: 'DELETE' });
-      await refresh();
-      showToast('Your sandbox has been reset.');
-    } catch (err) {
-      setError(err instanceof ApiFailure ? err.message : 'Something went wrong.');
-    }
-  }
+  const { ready, sandbox } = useApp();
+  const { setSwitch, reset, error, activeCount } = useSwitchControls();
 
   return (
     <>

@@ -266,7 +266,7 @@
 .stickyBar {
   position: fixed;
   left: 0;
-  right: 0;
+  right: var(--dock);
   bottom: 0;
   z-index: 10;
   display: flex;

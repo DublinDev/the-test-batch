@@ -1,0 +1,258 @@
+/*
+ * The slide-out switch panel. It belongs to the test tools, not the bakery, so it wears the same
+ * dark colours as the test tools strip. On a wide screen it docks: the page narrows to make room
+ * (see --dock in global.css). On a narrow one it lies over the page instead.
+ */
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  width: min(21rem, calc(100vw - 2.5rem));
+  display: flex;
+  flex-direction: column;
+  background: #231812;
+  color: #eadfcf;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  box-shadow: -10px 0 30px rgb(43 29 22 / 22%);
+  animation: slideIn 0.22s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+.panel :focus-visible {
+  outline-color: var(--butter);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 0.6rem 1.15rem;
+}
+
+.head h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--butter);
+}
+
+.head h2:focus {
+  outline: none;
+}
+
+.close {
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #eadfcf;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0.15rem 0.55rem;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 1.15rem 0.85rem;
+  border-bottom: 1px solid rgb(234 223 207 / 16%);
+}
+
+.summary p {
+  margin: 0;
+  color: #fff;
+  font-weight: 600;
+}
+
+.reset {
+  border: 1px solid rgb(234 223 207 / 40%);
+  border-radius: 999px;
+  background: transparent;
+  color: #eadfcf;
+  font: inherit;
+  font-weight: 500;
+  padding: 0.2rem 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.reset:hover:not(:disabled) {
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+}
+
+.reset:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 0.75rem 1.15rem 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  background: #5a1a1a;
+  color: #fff;
+}
+
+.body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.25rem 1.15rem 1rem;
+}
+
+.body h3 {
+  margin: 1.1rem 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bfaf9e;
+}
+
+.row {
+  padding: 0.55rem 0.7rem;
+  margin: 0 -0.7rem;
+  border-radius: 12px;
+  border-left: 3px solid transparent;
+}
+
+/* A switch that is on is marked by more than its colour: a butter bar down its left edge. */
+.rowOn {
+  background: rgb(255 255 255 / 7%);
+  border-left-color: var(--butter);
+}
+
+.rowTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.row label {
+  color: #fff;
+  font-weight: 600;
+}
+
+.row p {
+  margin: 0.2rem 0 0;
+  color: #cbbdad;
+  font-size: 0.8rem;
+}
+
+.row select {
+  max-width: 9rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid rgb(234 223 207 / 40%);
+  border-radius: 8px;
+  background: #33241b;
+  color: #fff;
+  font: inherit;
+}
+
+.toggle {
+  flex-shrink: 0;
+  appearance: none;
+  width: 2.5rem;
+  height: 1.4rem;
+  margin: 0;
+  border-radius: 999px;
+  background: #6b5a4e;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.toggle:checked {
+  background: var(--butter);
+}
+
+.toggle:checked::after {
+  transform: translateX(1.1rem);
+  background: var(--espresso);
+}
+
+.foot {
+  margin: 0;
+  padding: 0.75rem 1.15rem 0.9rem;
+  border-top: 1px solid rgb(234 223 207 / 16%);
+  color: #bfaf9e;
+  font-size: 0.8rem;
+}
+
+.foot a {
+  color: #eadfcf;
+}
+
+.foot a:hover {
+  color: var(--butter);
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border-left: 2px solid CanvasText;
+  }
+
+  .rowOn {
+    border-left-color: Highlight;
+  }
+
+  .toggle {
+    forced-color-adjust: none;
+    background: Canvas;
+    border: 2px solid ButtonText;
+  }
+
+  .toggle::after {
+    top: calc(0.15rem - 2px);
+    left: calc(0.15rem - 2px);
+    background: ButtonText;
+  }
+
+  .toggle:checked {
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .toggle:checked::after {
+    background: HighlightText;
+  }
+}

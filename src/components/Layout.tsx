@@ -1,9 +1,11 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { SWITCH_DEFINITIONS } from '../../shared/switches';
 import { profile } from '../content/profile';
 import { useApp, useMarkup } from '../state';
 import ui from '../styles/ui.module.css';
 import styles from './Layout.module.css';
+import { SWITCH_PANEL_ID, SwitchPanel } from './SwitchPanel';
 
 /**
  * The same links are rendered twice: once in the desktop navigation and once in the mobile drawer.
@@ -66,8 +68,10 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
  * The site's own tools, kept apart from the shop: a dark strip above the header, like a developer toolbar.
  * It is a landmark of its own, "Test tools", and unlike the shop menu it is in the page only once, on every screen size.
  */
-function TestToolbar() {
+function TestToolbar({ panelOpen, onTogglePanel, panelButtonRef }: { panelOpen: boolean; onTogglePanel: () => void; panelButtonRef: React.RefObject<HTMLButtonElement | null> }) {
+  const { sandbox } = useApp();
   const { testId } = useMarkup();
+  const activeCount = SWITCH_DEFINITIONS.filter((def) => Boolean(sandbox.switches[def.id])).length;
   const labelId = useId();
   const linkClass = ({ isActive }: { isActive: boolean }) => `${styles.toolLink} ${isActive ? styles.toolLinkActive : ''}`;
   return (
@@ -80,6 +84,30 @@ function TestToolbar() {
           <span className={styles.toolbarLabelText}>Test tools</span>
         </span>
         <ul>
+          <li>
+            {/* Opens the switches beside the page. A button, not a link, because it goes nowhere. */}
+            <button
+              ref={panelButtonRef}
+              type="button"
+              className={`${styles.toolLink} ${styles.toolButton} ${panelOpen ? styles.toolLinkActive : ''}`}
+              aria-expanded={panelOpen}
+              aria-controls={SWITCH_PANEL_ID}
+              data-testid="switch-panel-toggle"
+              onClick={onTogglePanel}
+            >
+              <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="1.5" y="2.5" width="13" height="11" rx="2" />
+                <path d="M10 2.5v11" />
+              </svg>
+              Live switches
+              {activeCount > 0 && (
+                <span className={styles.toolCount}>
+                  {activeCount}
+                  <span className="visually-hidden"> on</span>
+                </span>
+              )}
+            </button>
+          </li>
           <li>
             <NavLink to="/control" className={linkClass}>
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -282,18 +310,34 @@ function Footer() {
   );
 }
 
+const PANEL_KEY = 'tb_switch_panel';
+
 export function Layout() {
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
+
+  // The panel stays open from page to page, and through a reload, until it is closed.
+  const [panelOpen, setPanelOpen] = useState(() => sessionStorage.getItem(PANEL_KEY) === 'open');
+  const panelButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (panelOpen) sessionStorage.setItem(PANEL_KEY, 'open');
+    else sessionStorage.removeItem(PANEL_KEY);
+    // global.css reads this to make room for the panel on a wide screen.
+    document.documentElement.toggleAttribute('data-switch-panel', panelOpen);
+  }, [panelOpen]);
+  const closePanel = useCallback(() => {
+    setPanelOpen(false);
+    panelButtonRef.current?.focus();
+  }, []);
   return (
     <>
       <a href="#main" className={styles.skip}>
         Skip to content
       </a>
-      <TestToolbar />
+      <TestToolbar panelOpen={panelOpen} onTogglePanel={() => setPanelOpen((value) => !value)} panelButtonRef={panelButtonRef} />
       <Header />
       <LateBanner />
       <main id="main" ref={mainRef} className={styles.main}>
@@ -303,6 +347,7 @@ export function Layout() {
       <Toasts />
       <NewsletterPopup />
       <CookieBanner />
+      {panelOpen && <SwitchPanel onClose={closePanel} />}
     </>
   );
 }

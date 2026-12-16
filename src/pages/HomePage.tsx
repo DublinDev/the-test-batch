@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import type { BakeListResponse, BakeSummary } from '../../shared/types';
 import { api } from '../api';
+import { useApp } from '../state';
 import { BakeCard, BakeCardSkeleton, bakeGridStyles } from '../components/BakeCard';
 import ui from '../styles/ui.module.css';
 import styles from './pages.module.css';
@@ -11,16 +12,18 @@ export function HomePage() {
   usePageTitle('Fresh bakes, ready to test');
   const [featured, setFeatured] = useState<BakeSummary[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const { liveVersion } = useApp();
 
   useEffect(() => {
     const controller = new AbortController();
+    setFailed(false);
     api<BakeListResponse>('/api/bakes?featured=true&pageSize=3', { signal: controller.signal })
       .then((data) => setFeatured(data.items))
       .catch((err) => {
         if (err.name !== 'AbortError') setFailed(true);
       });
     return () => controller.abort();
-  }, []);
+  }, [liveVersion]);
 
   return (
     <>

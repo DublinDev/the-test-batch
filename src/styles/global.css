@@ -17,6 +17,15 @@
   --font-body: 'Inter Variable', system-ui, sans-serif;
   --font-heading: 'Fraunces Variable', Georgia, serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* Room kept clear on the right for the switch panel. Things fixed to the screen's right edge stop here. */
+  --dock: 0px;
+}
+
+/* On a wide screen the open panel docks beside the page. On a narrower one it lies over it, and nothing moves. */
+@media (min-width: 1320px) {
+  :root[data-switch-panel] {
+    --dock: 21rem;
+  }
 }
 
 *,
@@ -31,6 +40,7 @@ html {
 
 body {
   margin: 0;
+  padding-right: var(--dock);
   background: var(--cream);
   color: var(--espresso);
   font-family: var(--font-body);

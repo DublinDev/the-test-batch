@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { DEFAULT_SWITCHES } from '../shared/switches';
+import { DEFAULT_SWITCHES, SWITCH_DEFINITIONS, type SwitchId } from '../shared/switches';
 import type { Basket, SandboxState, User } from '../shared/types';
-import { api } from './api';
+import { ApiFailure, api } from './api';
 
 export interface Toast {
   id: number;
@@ -17,11 +17,17 @@ interface AppState {
   user: User | null;
   basket: Basket;
   toasts: Toast[];
+  /**
+   * Goes up each time a switch the server acts on is changed from the browser. Pages that show
+   * server data list it as a dependency, so they load again and the change shows without a reload.
+   */
+  liveVersion: number;
   setSandbox: (sandbox: SandboxState) => void;
   setUser: (user: User | null) => void;
   setBasket: (basket: Basket) => void;
   refresh: () => Promise<void>;
   showToast: (message: string) => void;
+  bumpLiveVersion: () => void;
   dismissToast: (id: number) => void;
 }
 
@@ -38,6 +44,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [basket, setBasket] = useState<Basket>(EMPTY_BASKET);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [liveVersion, setLiveVersion] = useState(0);
   const nextToastId = useRef(1);
 
   const refresh = useCallback(async () => {
@@ -67,9 +74,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [dismissToast],
   );
 
+  const bumpLiveVersion = useCallback(() => setLiveVersion((n) => n + 1), []);
+
   const value = useMemo(
-    () => ({ ready, switchesReady, sandbox, user, basket, toasts, setSandbox, setUser, setBasket, refresh, showToast, dismissToast }),
-    [ready, switchesReady, sandbox, user, basket, toasts, refresh, showToast, dismissToast],
+    () => ({ ready, switchesReady, sandbox, user, basket, toasts, liveVersion, setSandbox, setUser, setBasket, refresh, showToast, dismissToast, bumpLiveVersion }),
+    [ready, switchesReady, sandbox, user, basket, toasts, liveVersion, refresh, showToast, dismissToast, bumpLiveVersion],
   );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }
@@ -78,6 +87,54 @@ export function useApp(): AppState {
   const state = useContext(AppContext);
   if (!state) throw new Error('useApp must be used inside AppProvider.');
   return state;
+}
+
+/** Switches the server acts on. Changing one means the data already on the page is out of date. */
+const SERVER_SWITCHES: SwitchId[] = [
+  'api-delay',
+  'api-failure-rate',
+  'api-fails-first-attempts',
+  'search-drops-first-letter',
+  'sort-does-not-sort',
+  'basket-total-rounding',
+];
+
+/**
+ * Changing switches from the browser, shared by the control page and the slide-out panel.
+ * Tests do not come through here: they set switches with PUT /api/sandbox/switches before the page loads.
+ */
+export function useSwitchControls() {
+  const { sandbox, setSandbox, refresh, showToast, bumpLiveVersion } = useApp();
+  const [error, setError] = useState('');
+  const activeCount = SWITCH_DEFINITIONS.filter((def) => Boolean(sandbox.switches[def.id])).length;
+
+  async function setSwitch(id: SwitchId, value: boolean | number) {
+    setError('');
+    const before = sandbox;
+    // Show the change straight away, then confirm it with the server.
+    setSandbox({ ...sandbox, switches: { ...sandbox.switches, [id]: value } });
+    try {
+      setSandbox(await api<SandboxState>('/api/sandbox/switches', { method: 'PUT', body: { [id]: value } }));
+      if (SERVER_SWITCHES.includes(id)) bumpLiveVersion();
+    } catch (err) {
+      setSandbox(before);
+      setError(err instanceof ApiFailure ? err.message : 'Something went wrong.');
+    }
+  }
+
+  async function reset() {
+    setError('');
+    try {
+      await api('/api/sandbox', { method: 'DELETE' });
+      await refresh();
+      bumpLiveVersion();
+      showToast('Your sandbox has been reset.');
+    } catch (err) {
+      setError(err instanceof ApiFailure ? err.message : 'Something went wrong.');
+    }
+  }
+
+  return { setSwitch, reset, error, activeCount };
 }
 
 // One random suffix per page load, used only when the "random-ids" switch is on.
