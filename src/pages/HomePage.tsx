@@ -84,7 +84,7 @@ export function HomePage() {
         <div>
           <h3>Bug and chaos switches</h3>
           <p>
-            Turn on late banners, pop-ups and shifting buttons from the <Link to="/control">Control</Link> page.
+            Turn on late banners, pop-ups and shifting buttons with the Live switches button at the top of any page.
           </p>
         </div>
         <div>

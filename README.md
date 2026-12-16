@@ -96,7 +96,7 @@ test('three knots in the basket', async ({ basketPage, sandbox }) => {
 
 ## Switches
 
-Everything is off by default. Turn switches on at `/control`, or with `PUT /api/sandbox/switches` and a JSON body such as `{ "api-delay": 2000 }`. They only affect your own sandbox. The full list with examples is in [docs/switches.md](docs/switches.md).
+Everything is off by default. Turn switches on in the "Live switches" panel beside any page, at `/control`, or with `PUT /api/sandbox/switches` and a JSON body such as `{ "api-delay": 2000 }`. They only affect your own sandbox. The full list with examples is in [docs/switches.md](docs/switches.md).
 
 ## Examples
 
