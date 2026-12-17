@@ -22,6 +22,20 @@ test.describe('API', () => {
     expect(await missing.json()).toEqual({ error: { code: 'not-found', message: 'We do not bake that one.' } });
   });
 
+  test('says how many of a bake are left, or a 404', async ({ request }) => {
+    const found = await request.get('/api/stock/seeded-rye');
+    expect(found.status()).toBe(200);
+    const stock = await found.json();
+    // The number moves every ten minutes, so the test checks its shape and range, not its value.
+    expect(stock).toEqual({ slug: 'seeded-rye', available: expect.any(Number), checkedAt: expect.any(String) });
+    expect(Number.isInteger(stock.available)).toBe(true);
+    expect(stock.available).toBeGreaterThanOrEqual(1);
+    expect(stock.available).toBeLessThanOrEqual(24);
+
+    const missing = await request.get('/api/stock/garlic-doughnut');
+    expect(missing.status()).toBe(404);
+  });
+
   test('browsing stores nothing', async ({ request }) => {
     const response = await request.get('/api/sandbox');
     expect(await response.json()).toMatchObject({ id: null, expiresAt: null });

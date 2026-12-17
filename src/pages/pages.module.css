@@ -263,6 +263,79 @@
   margin-bottom: 1rem;
 }
 
+.stock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin-bottom: 1rem;
+  min-height: 1.6rem;
+}
+
+.stockStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* The dot repeats what the words say, so the colour is never the only signal. */
+.stockStatus::before {
+  content: '';
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.stockStatus[data-state='checking'],
+.stockStatus[data-state='unknown'] {
+  color: var(--espresso-soft);
+  font-weight: 400;
+}
+
+.stockStatus[data-state='in-stock'] {
+  color: var(--pistachio-dark);
+}
+
+.stockStatus[data-state='in-stock']::before {
+  background: var(--pistachio);
+}
+
+.stockStatus[data-state='low'] {
+  color: var(--bronze);
+}
+
+.stockStatus[data-state='low']::before {
+  background: var(--butter);
+}
+
+.stockStatus[data-state='out'] {
+  color: var(--danger);
+}
+
+.stockStatus[data-state='out']::before {
+  background: var(--danger);
+}
+
+.stockStatus[data-state='unknown']::before {
+  background: transparent;
+  border: 1.5px solid var(--espresso-soft);
+}
+
+.stockRetry {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--raspberry-dark);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .stickyBar {
   position: fixed;
   left: 0;

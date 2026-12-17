@@ -21,12 +21,14 @@ import type {
   OrderStatus,
   SandboxState,
   SiteConfig,
+  StockLevel,
   User,
 } from '../shared/types';
 import { SEEDED_ACCOUNTS, publicUser } from './accounts';
 import { ALLERGENS, BAKES, CATEGORIES, DIETARY_TAGS } from './catalogue';
 import { docsPage, openApiDocument } from './openapi';
 import * as schema from './schema';
+import { stockFor } from './stock';
 
 // Both drivers are used through the async interface. better-sqlite3 answers synchronously, and awaiting that is harmless.
 export type Database = BaseSQLiteDatabase<'async', unknown, typeof schema>;
@@ -371,6 +373,14 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
   app.get('/api/bakes/:slug', (c) => {
     const bake = BAKES.find((b) => b.slug === c.req.param('slug'));
     return bake ? c.json(bake) : fail(c, 404, 'not-found', 'We do not bake that one.');
+  });
+
+  // ---------- Stock ----------
+
+  // Asked for separately from the bake, so the page can show the bake while the stock is still being checked.
+  app.get('/api/stock/:slug', (c) => {
+    const bake = BAKES.find((b) => b.slug === c.req.param('slug'));
+    return bake ? c.json<StockLevel>(stockFor(bake)) : fail(c, 404, 'not-found', 'We do not bake that one.');
   });
 
   // ---------- Basket ----------
