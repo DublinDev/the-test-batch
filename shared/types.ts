@@ -45,6 +45,14 @@ export interface BakeListResponse {
   query: string;
 }
 
+/** How many of one bake are on the shelf right now. Answered by GET /api/stock/:slug. */
+export interface StockLevel {
+  slug: string;
+  /** 0 means sold out. The page says "Only N left" from 5 down. */
+  available: number;
+  checkedAt: string;
+}
+
 export interface BasketLine {
   id: string;
   bakeId: number;

@@ -38,7 +38,7 @@ While changing the site, `npm run dev` gives you hot reloading on http://localho
 | `/` | Home page with featured bakes |
 | `/about` | What the site is and how to use it |
 | `/bakes` | Listing loaded through the API with skeletons, debounced search, filters, sort and pagination |
-| `/bakes/:slug` | Size and quantity, tabs whose hidden panels stay in the DOM |
+| `/bakes/:slug` | Size and quantity, tabs whose hidden panels stay in the DOM, and a stock level from its own API call that a test can only pin down by mocking it |
 | `/basket` | A table with the same "Remove" button on every row |
 | `/checkout` | Three steps with validation, required fields marked by an asterisk drawn in CSS, and a card form in an iframe from a second origin |
 | `/orders/:number` | Order confirmation and details |

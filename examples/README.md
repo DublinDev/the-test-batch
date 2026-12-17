@@ -6,6 +6,7 @@ For a complete suite, built with page objects, see [`tests/`](../tests).
 
 | Example | Since Playwright | Shows |
 |---|---|---|
+| [`mock-the-stock`](mock-the-stock) | any | `page.route()`: answering the stock request from the test, to see "Only 1 left", "Out of stock" and a failed check on demand |
 | [`break-it-with-a-switch`](break-it-with-a-switch) | any | Turning on a bug switch through the API so a test fails on purpose. Has its own config |
 | [`conditional-retries`](conditional-retries) | 1.66 | Retry rules: a 500 from the environment is retried, a real bug is not. Also two rules at once, where the largest matching count applies. Fails on purpose, so it has its own config |
 | [`locate-only-visible`](locate-only-visible) | 1.66 | `locateOnlyVisible`: hidden duplicates, like a sticky "Add to basket" bar, stop making locators ambiguous. Also where it still fails |

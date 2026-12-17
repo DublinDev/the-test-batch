@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link, useParams } from 'react-router';
-import type { Bake, Basket } from '../../shared/types';
+import type { Bake, Basket, StockLevel } from '../../shared/types';
 import { ApiFailure, api, formatPrice } from '../api';
 import { DIETARY_LABELS } from '../components/BakeCard';
 import { useApp, useMarkup } from '../state';
@@ -20,11 +20,34 @@ const ALL_ALLERGENS = [
 const TABS = ['Description', 'Allergens', 'Reviews'] as const;
 type Tab = (typeof TABS)[number];
 
+/** What the stock line can say. "unknown" is a failed check: the page still works, it just cannot promise anything. */
+type Stock = { state: 'checking' } | { state: 'unknown' } | { state: 'in-stock' | 'low' | 'out'; available: number };
+
+const LOW_STOCK = 5;
+
+function readStock(level: StockLevel): Stock {
+  const available = level?.available;
+  // An answer that is not a sensible number is treated like no answer at all.
+  if (typeof available !== 'number' || !Number.isInteger(available) || available < 0) return { state: 'unknown' };
+  return { state: available === 0 ? 'out' : available <= LOW_STOCK ? 'low' : 'in-stock', available };
+}
+
+const stockText = (stock: Stock) =>
+  stock.state === 'checking'
+    ? 'Checking stock…'
+    : stock.state === 'unknown'
+      ? 'We could not check the stock just now.'
+      : stock.state === 'out'
+        ? 'Out of stock'
+        : stock.state === 'low'
+          ? `Only ${stock.available} left`
+          : 'In stock';
+
 const stars = (rating: number) => '★'.repeat(Math.round(rating)) + '☆'.repeat(5 - Math.round(rating));
 
 export function BakeDetailPage() {
   const { slug } = useParams();
-  const { sandbox, setBasket, showToast } = useApp();
+  const { sandbox, setBasket, showToast, liveVersion } = useApp();
   const shifted = sandbox.switches['shifted-button'];
   const { id, testId, labelFor, ariaLabel } = useMarkup();
   const [bake, setBake] = useState<Bake | null>(null);
@@ -33,6 +56,8 @@ export function BakeDetailPage() {
   const [quantity, setQuantity] = useState(1);
   const [adding, setAdding] = useState(false);
   const [tab, setTab] = useState<Tab>('Description');
+  const [stock, setStock] = useState<Stock>({ state: 'checking' });
+  const [stockCheck, setStockCheck] = useState(0);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   // The sticky bar shows once the shopper has scrolled past the main "Add to basket" button.
   const mainButton = useRef<HTMLButtonElement | null>(null);
@@ -56,6 +81,18 @@ export function BakeDetailPage() {
       });
     return () => controller.abort();
   }, [slug]);
+
+  // Stock is a separate call from the bake. The page does not wait for it, and it carries on if the call fails.
+  useEffect(() => {
+    const controller = new AbortController();
+    setStock({ state: 'checking' });
+    api<StockLevel>(`/api/stock/${slug}`, { signal: controller.signal })
+      .then((level) => setStock(readStock(level)))
+      .catch((err) => {
+        if (err.name !== 'AbortError') setStock({ state: 'unknown' });
+      });
+    return () => controller.abort();
+  }, [slug, stockCheck, liveVersion]);
 
   useEffect(() => {
     const button = mainButton.current;
@@ -97,6 +134,7 @@ export function BakeDetailPage() {
   }
 
   const option = bake.options.find((o) => o.id === optionId) ?? bake.options[0];
+  const soldOut = stock.state === 'out';
   const clamp = (value: number) => Math.min(99, Math.max(1, Math.round(value) || 1));
 
   async function add() {
@@ -182,12 +220,22 @@ export function BakeDetailPage() {
           <p className={`${ui.price} ${styles.detailPrice}`} {...testId('detail-price')}>
             {formatPrice(option.priceCents * quantity)}
           </p>
+          <div className={styles.stock}>
+            <p role="status" className={styles.stockStatus} data-state={stock.state} {...testId('stock-status')}>
+              {stockText(stock)}
+            </p>
+            {stock.state === 'unknown' && (
+              <button type="button" className={styles.stockRetry} onClick={() => setStockCheck((n) => n + 1)}>
+                Check again
+              </button>
+            )}
+          </div>
           <button
             ref={mainButton}
             type="button"
             className={`${ui.button} ${shifted ? ui.shifted : ''}`}
             onClick={add}
-            disabled={adding}
+            disabled={adding || soldOut}
             {...testId('add-to-basket')}
           >
             Add to basket
@@ -202,7 +250,7 @@ export function BakeDetailPage() {
       <div className={styles.stickyBar} hidden={!showStickyBar} aria-label="Quick add" role="region">
         <span className={styles.stickyName}>{bake.name}</span>
         <span className={ui.price}>{formatPrice(option.priceCents * quantity)}</span>
-        <button type="button" className={ui.button} onClick={add} disabled={adding} {...testId('add-to-basket')}>
+        <button type="button" className={ui.button} onClick={add} disabled={adding || soldOut} {...testId('add-to-basket')}>
           Add to basket
         </button>
       </div>

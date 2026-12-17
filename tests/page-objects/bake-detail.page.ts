@@ -9,6 +9,8 @@ export class BakeDetailPage {
   readonly quantity: Locator;
   readonly increaseQuantityButton: Locator;
   readonly price: Locator;
+  readonly stock: Locator;
+  readonly checkStockAgainButton: Locator;
   readonly addToBasketButton: Locator;
   readonly quickAddBar: Locator;
   readonly quickAddButton: Locator;
@@ -25,6 +27,8 @@ export class BakeDetailPage {
     this.quantity = page.getByLabel('Quantity', { exact: true });
     this.increaseQuantityButton = page.getByRole('button', { name: 'Increase quantity' });
     this.price = page.getByTestId('detail-price');
+    this.stock = page.getByTestId('stock-status');
+    this.checkStockAgainButton = page.getByRole('button', { name: 'Check again' });
 
     // The page has this button twice. The main one, beside the price, comes first.
     // The second is in the "Quick add" bar, which shows only once a visitor has scrolled past the main one.
@@ -72,6 +76,23 @@ export class BakeDetailPage {
 
   async increaseQuantity() {
     await this.increaseQuantityButton.click();
+  }
+
+  /**
+   * Decides what the stock check answers, for this page only. Call it before goto().
+   * The real number changes every ten minutes, so a test that cares about stock sets it here.
+   */
+  async stockIs(slug: string, available: number) {
+    await this.page.route(`**/api/stock/${slug}`, (route) => route.fulfill({ json: { slug, available } }));
+  }
+
+  /** Makes the stock check fail with a server error. Call it before goto(). */
+  async stockCheckFails(slug: string, { times }: { times?: number } = {}) {
+    await this.page.route(`**/api/stock/${slug}`, (route) => route.fulfill({ status: 500, json: { error: { code: 'server-error', message: 'Mocked failure.' } } }), { times });
+  }
+
+  async checkStockAgain() {
+    await this.checkStockAgainButton.click();
   }
 
   async addToBasket() {
