@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The strangest aircraft ever flown</title>
+<meta name="description" content="Ten real aircraft that broke the rules, from a flying pancake to a pedal-powered plane.">
+<meta name="claude:search" content="A narrated animated film on ten of the most unusual aircraft that ever flew, from a lopsided 1938 spotter plane and a flying pancake to a nine-winged flying boat and a pedal-powered plane. Below, a person puts any two side by side at the same scale and turns a pivoting wing with a slider. Deep blue with bright pink and cream. Also: weird planes, experimental aircraft, strange flying machines.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#12406b;--deep:#0b2c4d;--ink:#fff;--soft:#d3e2f1;--p:#ff8cc6;--k:#0a2038;--cream:#f4e6b4;--c:#8cc4f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2c4d;--deep:#082038}}
+:root[data-theme=dark]{--bg:#0b2c4d;--deep:#082038}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,60px) max(4vw,16px)}.deep{background:var(--deep)}
+.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.08;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch;color:var(--soft)}
+a{color:var(--p)}
+header.band{padding-block:clamp(18px,2.4vw,32px)}
+canvas{display:block;width:100%}
+#film{cursor:pointer;background:#0b2c4d}
+.stage{position:relative}
+#big{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--p);border:4px solid var(--k);padding:0 0 0 8px;display:grid;place-items:center}
+#big[hidden]{display:none}#big svg{width:38px}@media(min-width:1000px){#big{left:68%;top:50%}}
+.bar{background:var(--deep);padding:10px max(4vw,16px) 14px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.row #seek{flex:1 1 140px;width:auto}
+button,select{font:600 16px/1.1 Overpass,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:none;border:2px solid #ffffff59;border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}
+select{background:var(--deep);width:100%}
+button:hover{border-color:#fff}
+button[aria-pressed=true],#play{background:var(--p);border-color:var(--p);color:var(--k)}
+#play{width:92px}#snd{width:112px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--p);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#time{font-variant-numeric:tabular-nums;font-size:15px}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+label{font-weight:600}
+label{font-weight:600}
+.pick{margin:0 0 18px}.pick h3{margin-bottom:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0 0 16px}select{margin-top:6px;height:48px}#cmp,#wing{border-radius:6px}.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.num b{display:block;font-size:22px;line-height:1.2;color:var(--cream)}
+.rate{font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px 11px 0;border-top:1px solid #ffffff33;vertical-align:top}thead th{border-top:0;font-size:20px;font-weight:800}tbody th{font-weight:600;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:18px}
+@media(max-width:640px){thead{display:none}tr{display:grid;padding:12px 0;border-top:1px solid #ffffff33}th,td{border:0;padding:2px 0}tbody th{font-size:21px;font-weight:800}}
+.src{font-size:15px;max-width:95ch}
+@media(max-width:820px){.try,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Site" style="background:#0a2038;padding:0 max(4vw,16px)"><a href="../index.html" style="display:inline-flex;align-items:center;min-height:44px;color:#fff;font:600 16px Overpass,Arial,sans-serif;text-decoration:none">← All topics</a></nav>
+<header class="band"><div class="in"><h1>The strangest aircraft ever flown</h1></div></header>
+<div class="stage"><canvas id="film" role="img" aria-label="Animated, narrated film. Ten unusual aircraft each break one rule of how a plane should look: the lopsided BV 141, the AD-1 with a wing that turned, the V-173 Flying Pancake, the Coléoptère with a ring for a wing, the nine-winged Caproni Ca.60, the tiny Goblin, the giant Roc, the Super Guppy, the Caspian Sea Monster and the pedal-powered Gossamer Albatross."></canvas><button id="big" aria-label="Play the film with sound"><svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z" fill="#0a2038"/></svg></button></div>
+<div class="bar"><div class="in">
+<div class="row"><button id="play">Play</button><input id="seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="Position in the film"><span id="time">0:00</span><button id="snd" aria-pressed="true">Sound on</button></div>
+<div class="chips" id="ch" style="margin-top:10px"></div>
+</div></div>
+
+<section class="band deep"><div class="in">
+<h2>Put two side by side</h2>
+<div class="two"><label for="a">First aircraft<select id="a"></select></label><label for="b">Second aircraft<select id="b"></select></label></div>
+<canvas id="cmp" role="img"></canvas>
+<div class="num" id="num" aria-live="polite"></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Turn the AD-1’s wing</h2>
+<div class="try"><canvas id="wing" role="img" aria-label="The AD-1 from above, with its wing at the chosen angle"></canvas>
+<div><label for="ang">Wing angle: <span id="av"></span></label><input id="ang" type="range" min="0" max="60" step="1" value="35">
+<div class="rate" id="span"></div><p>from tip to tip, measured straight across</p><p id="say" aria-live="polite"></p></div></div>
+</div></section>
+
+<section class="band deep"><div class="in">
+<h2>What became of them</h2>
+<div class="tw"><table><thead><tr><th>Aircraft</th><th>First flew</th><th>What it was for</th><th>How it ended</th><th>Where it is now</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sources and limits</h2>
+<p class="src">There is no official list of the strangest aircraft. These ten were picked because each breaks a different expectation, and because each one flew. Others could easily have made the list.</p>
+<p class="src">The drawings are simplified, but they use each aircraft’s published length and wingspan. The Super Guppy’s figures are for the later turbine version, the kind NASA has. The engine and wing positions are approximate. The colours are ours: pink marks the part that breaks the rule.</p>
+<p class="src">Sources disagree on some details. The Caproni’s first flight is given as 12 February or 2 March 1921. The Sea Monster’s working height is given as 5 to 10 metres or 4 to 14. The number of BV 141s built is usually put between 20 and 28.</p>
+<p class="src">Roc is the widest aircraft to have flown, by wingspan. The football pitch is 105 metres long, the standard international size. The Super Guppy was reported damaged by severe weather in July 2026, and we found no later report on its repair. The narration is a computer-generated voice.</p>
+<p class="src" id="src"></p>
+</div></section>
+
+<script>
+const INK='#fff',K='#0a2038',BG='#0b2c4d',SEA='#1d5c93',LANDC='#e6d9a4',P='#ff6fb5',PL='#ffb3d9',BL='#8cc4f5',CR='#f4e6b4',GR='#9fe0c4',FONT='Overpass,"Helvetica Neue",Arial,sans-serif',TAU=Math.PI*2,rad=d=>d*Math.PI/180;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ease=x=>x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;
+const ramp=(t,a,b)=>clamp((t-a)/(b-a)),glide=(t,a,b)=>ease(ramp(t,a,b)),show=(t,a,b,f=.4)=>Math.min(ramp(t,a,a+f),1-ramp(t,b-f,b));
+function txt(c,s,x,y,size,w=600,al='left',col=INK){c.font=`${w} ${size}px ${FONT}`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y+size*.07)}
+function wrap(c,s,w){const o=[];let l='';for(const k of s.split(' ')){const n=l?l+' '+k:k;if(c.measureText(n).width>w&&l){o.push(l);l=k}else l=n}o.push(l);return o}
+function tag(c,s,x,y,f,bg=K,col=INK,al='center'){c.font=`800 ${f}px ${FONT}`;const w=c.measureText(s).width+f*.9,X=al==='center'?x-w/2:al==='left'?x:x-w;c.fillStyle=bg;c.beginPath();c.roundRect(X,y-f*.78,w,f*1.56,f*.25);c.fill();txt(c,s,X+f*.45,y,f,800,'left',col)}
+/* Aircraft from above, nose up, in metres, centred on 0,0. The part that breaks the rule is pink. */
+const SK='#dbe6f0',S2='#b4c8da',GLS='#5fb0ee',NIGHT='#0a2038',PK='#ff6fb5',PK2='#e0529a',CRM='#f4e6b4';
+const PC={};const pt=d=>PC[d]||=new Path2D(d);
+/* draw(c,path,colour,sides): sides 1 as given, -1 mirrored, 0 both */
+const dr=(c,d,col,both)=>{const go=()=>{if(col){c.fillStyle=col;c.fill(pt(d))}c.stroke(pt(d))};go();if(both){c.save();c.scale(-1,1);go();c.restore()}};
+const ov=(c,x,y,rx,ry,col,line=1)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);if(col){c.fillStyle=col;c.fill()}if(line)c.stroke()};
+const rr=(c,x,y,w,h,r,col)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(col){c.fillStyle=col;c.fill()}c.stroke()};
+/* a propeller seen edge-on: a faint disc and a blade that seems to swing */
+const prop=(c,x,y,r,t,k=1)=>{c.save();c.globalAlpha*=.35;c.fillStyle='#fff';c.beginPath();c.ellipse(x,y,r,r*.07,0,0,TAU);c.fill();c.restore();const a=Math.cos(t*9*k);c.save();c.strokeStyle='#fff';c.lineWidth*=1.5;c.beginPath();c.moveTo(x-r*a,y);c.lineTo(x+r*a,y);c.stroke();c.restore()};
+const AIR={
+b737:{n:'Boeing 737-800',s:35.8,l:39.5,f(c){
+  dr(c,'M1.6-4.8L17.7 5.6V7.4L7 4.4L1.6 4.8Z',S2,1);[4.9].forEach(x=>{for(const m of[-1,1])rr(c,m*x-1,-6.2,2,4.6,.8,SK)});dr(c,'M.8 13.6L7.1 17.6V19.2L.6 18.2Z',S2,1);
+  dr(c,'M0-19.7C1.2-19 1.9-17 1.9-14.5V9C1.9 13 .8 18 0 19.7C-.8 18-1.9 13-1.9 9V-14.5C-1.9-17-1.2-19 0-19.7Z',SK);dr(c,'M-1.3-17C-.6-17.6 .6-17.6 1.3-17L1.5-16C.6-16.6-.6-16.6-1.5-16Z',NIGHT);dr(c,'M0 12.4L.22 19.4H-.22Z',S2)}},
+bv:{n:'BV 141',s:17.45,l:13.95,f(c,o){const t=o.t||0;
+  dr(c,'M-8.6-.4C-8.9.4-8.4.9-7.6 1L-2 1.6H3L7.6 1C8.4.9 8.9.4 8.6-.4L3-1.6H-2Z',S2);
+  dr(c,'M-1.6 5L-5.6 5.5C-6 5.7-6 6.3-5.6 6.5L-1.6 6.6Z',S2);
+  dr(c,'M-2.35-5.9C-2.35-6.5-.65-6.5-.65-5.9V-3L-1 1L-1.25 6.8C-1.4 7.1-1.6 7.1-1.75 6.8L-2 1L-2.35-3Z',SK);dr(c,'M-1.5 4.7L-1.35 7H-1.65Z',SK);prop(c,-1.5,-6.6,1.75,t);ov(c,-1.5,-6.6,.36,.5,NIGHT,0);
+  dr(c,'M.75-2.6C.75-4.6 2.55-4.6 2.55-2.6V1.6C2.55 3 1.95 4 1.65 4.2C1.35 4 .75 3 .75 1.6Z',PK);dr(c,'M.95-2.6C.95-4.2 2.35-4.2 2.35-2.6V-1.6H.95Z',GLS);dr(c,'M1.65-3.8V-1.6M.95-2.6H2.35',0);dr(c,'M1.05 1.9H2.25C2.2 2.9 1.9 3.5 1.65 3.7C1.4 3.5 1.1 2.9 1.05 1.9Z',GLS)}},
+ad1:{n:'AD-1',s:9.85,l:11.83,f(c,o){const a=o.ang??45;
+  dr(c,'M.2 4L1.6 5V5.7L.15 5.5Z',S2,1);for(const m of[-1,1])rr(c,m*.72-.22,-.4,.44,2.1,.2,S2);
+  dr(c,'M0-5.9C.25-5.4 .5-4 .5-2.6V1.6C.5 3 .25 5 .1 5.9H-.1C-.25 5-.5 3-.5 1.6V-2.6C-.5-4-.25-5.4 0-5.9Z',SK);dr(c,'M0-3.9C.3-3.6 .34-3 .3-2.2H-.3C-.34-3-.3-3.6 0-3.9Z',GLS);
+  c.save();c.translate(0,.2);c.rotate(-a*Math.PI/180);dr(c,'M-4.92.05C-4.6-.3-2-.72 0-.72C2-.72 4.6-.3 4.92.05C4.6.3 2 .55 0 .55C-2 .55-4.6.3-4.92.05Z',PK);ov(c,0,-.05,.26,.26,PK2);c.restore();dr(c,'M0 3.6L.09 5.8H-.09Z',S2)}},
+v173:{n:'V-173',s:7.1,l:8.13,f(c,o){const t=o.t||0;
+  dr(c,'M2.4 1.5L4.6 1.7C4.9 1.9 4.9 2.7 4.6 2.9L2 2.8Z',S2,1);
+  dr(c,'M0-3.3C1.4-3.2 2.8-2.9 3.5-2.4C3.7-.4 3 2.2 1.6 3.4C.9 3.9 .4 4 0 4C-.4 4-.9 3.9-1.6 3.4C-3 2.2-3.7-.4-3.5-2.4C-2.8-2.9-1.4-3.2 0-3.3Z',PK);
+  dr(c,'M2.2-2.9L2.35-4H2.95L3.1-2.8V-1.2L2.65.2L2.2-1.2Z',SK,1);for(const m of[-1,1]){prop(c,m*2.65,-4.05,2.5,t,m);ov(c,m*2.65,-4.05,.2,.28,NIGHT,0)}
+  dr(c,'M0-4.1C.5-3.8 .6-3 .5-1.6C.4-.8 .2-.4 0-.3C-.2-.4-.4-.8-.5-1.6C-.6-3-.5-3.8 0-4.1Z',GLS);dr(c,'M1.35 1.4L1.5 3.9H1.2Z',SK,1)}},
+col:{n:'Coléoptère',s:4.51,l:8.02,f(c,o){
+  if(o.fire)for(let i=0;i<3;i++){const h=o.fire*(2.6+Math.sin((o.t||0)*31+i*2)*.4)*(1-i*.28);c.fillStyle=['#ff9d4d','#ffd36b','#fff'][i];c.beginPath();c.moveTo(-.42+i*.12,3.9);c.quadraticCurveTo(-.3+i*.1,3.9+h*.6,0,3.9+h);c.quadraticCurveTo(.3-i*.1,3.9+h*.6,.42-i*.12,3.9);c.fill()}
+  dr(c,'M1.4 2.3L2.25 3.1V4H1.4Z',SK,1);dr(c,'M-.45 3L-.4 4H.4L.45 3Z',NIGHT);
+  dr(c,'M0-4C.35-3.4 .62-2.4 .7-1.4V3.2H-.7V-1.4C-.62-2.4-.35-3.4 0-4Z',SK);dr(c,'M0-3.1C.3-2.9 .42-2.2 .42-1.6H-.42C-.42-2.2-.3-2.9 0-3.1Z',GLS);dr(c,'M.66-1L1.05-.6V.1L.7.1Z',S2,1);
+  dr(c,'M-1.6.8C-1.55.55 1.55.55 1.6.8L1.45 3.7C1.2 3.9-1.2 3.9-1.45 3.7Z',PK);dr(c,'M-.55.63V3.83M.55.63V3.83',0);ov(c,0,.78,1.58,.16,PK2)}},
+ca60:{n:'Caproni Ca.60',s:30.5,l:23.45,f(c,o){const t=o.t||0;
+  dr(c,'M4.1-9.5H4.7V9.5H4.1Z',S2,1);
+  dr(c,'M0-11.7C1.6-11.5 1.8-10 1.8-8V8C1.8 10 1 11.6 0 11.7C-1 11.6-1.8 10-1.8 8V-8C-1.8-10-1.6-11.5 0-11.7Z',SK);
+  for(const y of[-8.4,0,8.4]){for(let k=2;k>=0;k--){c.fillStyle=k?PK2:PK;c.beginPath();c.roundRect(-15.2+k*.35,y-1.4+k*.55,30.4,2.6,.8);c.fill();c.stroke()}}
+  for(const y of[-9.9,9.9])for(const x of[-4.4,0,4.4]){rr(c,x-.4,y-.6,.8,2,.3,S2);prop(c,x,y+(y<0?-.7:1.5),1.6,t)}}},
+gob:{n:'XF-85 Goblin',s:6.43,l:4.52,f(c){
+  dr(c,'M.5-.6L3.2 1V1.6L.6 1Z',S2,1);dr(c,'M.3 1.2L1.5 2.2L1.3 2.5L.25 2Z',SK,1);
+  dr(c,'M-.42-2.1C-.75-1.6-.85-.8-.8 0C-.7 1.2-.4 2-.2 2.26H.2C.4 2 .7 1.2.8 0C.85-.8.75-1.6.42-2.1Z',PK);ov(c,0,-2.08,.42,.13,NIGHT);dr(c,'M0-1C.35-.9.4-.2.3.3C.2.6-.2.6-.3.3C-.4-.2-.35-.9 0-1Z',GLS);dr(c,'M-.05-1.75V-1.1H.05V-1.75Z',CRM);dr(c,'M0 .9L.07 2.2H-.07Z',SK)}},
+roc:{n:'Roc',s:117.3,l:72.5,f(c){
+  for(const x of[23.5,30.5,37.5])for(const m of[-1,1])rr(c,m*x-1.9,-13,3.8,9,1.6,SK);
+  dr(c,'M0-7H14L58.4-3.2C58.9-2.6 58.9-.8 58.4-.3L14 3.6H0Z',PK,1);
+  c.save();for(const m of[-1,1]){c.save();c.translate(m*14.5,0);dr(c,'M2 26.5L11.5 28.5V33L1 32.5Z',S2,1);dr(c,'M0-36.2C2-35 2.9-31 2.9-26V10C2.9 20 1.6 30 .8 36H-.8C-1.6 30-2.9 20-2.9 10V-26C-2.9-31-2-35 0-36.2Z',SK);dr(c,'M-1.9-31C-.8-32.2.8-32.2 1.9-31L2.2-29C.8-30-.8-30-2.2-29Z',m>0?NIGHT:S2);dr(c,'M0 22L.6 35H-.6Z',S2);c.restore()}c.restore()}},
+gup:{n:'Super Guppy',s:47.63,l:43.84,f(c,o){const t=o.t||0;
+  dr(c,'M2-6L23.4-2.8C23.9-2.4 23.9-.2 23.4.2L2 2Z',S2,1);for(const x of[7.5,14.5])for(const m of[-1,1]){rr(c,m*x-.8,-9.4,1.6,6,.7,SK);prop(c,m*x,-9.7,2.2,t)}
+  dr(c,'M.6 15L6.8 17V19.6L.4 19.8Z',S2,1);
+  dr(c,'M0-21.9C1.3-21.6 1.8-20.4 1.9-18.6C4-16.5 4.3-13.5 4.3-10V3C4.3 9 1.6 16 .5 21.9H-.5C-1.6 16-4.3 9-4.3 3V-10C-4.3-13.5-4-16.5-1.9-18.6C-1.8-20.4-1.3-21.6 0-21.9Z',PK);dr(c,'M-1.5-19.6C-.6-20.4.6-20.4 1.5-19.6L1.7-18.4H-1.7Z',NIGHT);dr(c,'M-4.3-7H4.3',0);dr(c,'M0 13L.35 21.5H-.35Z',SK)}},
+km:{n:'Caspian Sea Monster',s:37.6,l:92,f(c){
+  dr(c,'M1 33L18.4 41V45.6L.8 42Z',S2,1);
+  dr(c,'M3-9L18.4-3C18.8-2.8 18.8 11.6 18.4 12L3 13Z',PK,1);
+  for(let i=0;i<4;i++)for(const m of[-1,1])rr(c,m*(5.2+i*2.5)-1.1,-27+i*.7,2.2,8.6,1,SK);dr(c,'M2.6-23.6L14.4-21V-17.6L2.6-18Z',S2,1);
+  dr(c,'M0-46C2-44.5 3.4-40 3.5-34V14C3.5 26 2 38 .9 46H-.9C-2 38-3.5 26-3.5 14V-34C-3.4-40-2-44.5 0-46Z',SK);dr(c,'M-2-37.4C-1-38.6 1-38.6 2-37.4L2.3-35H-2.3Z',NIGHT);for(const m of[-1,1])rr(c,m*2.1-1,23,2,8,.9,SK);dr(c,'M0 20L.8 45H-.8Z',S2)}},
+alb:{n:'Gossamer Albatross',s:29.77,l:10.36,f(c,o){const t=o.t||0;
+  dr(c,'M-.06-5.6H.06V3.6H-.06Z',S2);c.save();c.globalAlpha*=.92;dr(c,'M-2.4-5.6C-2.5-5-2.4-4.7-2.2-4.6H2.2C2.4-4.7 2.5-5 2.4-5.6Z',CRM);
+  dr(c,'M0-1.1L14.8.1C15 .4 14.9.9 14.7 1L0 1.3Z',CRM,1);c.restore();dr(c,'M3-.85V1.22M6-.6V1.16M9-.37V1.1M12-.13V1.05',0,1);
+  dr(c,'M0-1.5C.32-1 .3.6 0 1.7C-.3.6-.32-1 0-1.5Z',PK);prop(c,0,3.6,1.9,t,.3)}}};
+/* w: outline width in the units of the canvas */
+function plane(c,k,x,y,s,o={}){c.save();c.translate(x,y);if(o.rot)c.rotate(o.rot);c.scale(s,s);c.lineJoin='round';c.strokeStyle=NIGHT;c.lineWidth=(o.w||2.4)/s;AIR[k].f(c,o);c.restore()}
+const {cue:Q,dur:DU,say:SAY,cap:CAP}={"cue": [0.5, 6.661, 12.895, 18.736, 27.787, 38.672, 49.254, 61.462, 70.064, 83.385, 91.513, 100.637, 113.154, 121.47, 132.202, 142.08, 158.13, 168.82, 177.82, 189.191, 201.888, 214.466, 223.868, 239.307], "dur": [5.461, 5.534, 4.741, 8.351, 9.785, 9.882, 11.108, 7.903, 12.221, 7.428, 8.024, 11.817, 7.216, 10.033, 8.778, 14.95, 9.99, 7.899, 10.671, 11.597, 11.878, 8.302, 11.939], "say": ["Picture an aeroplane. A long tube, a pair of wings, a tail at the back, and the same on both sides.", "It's a shape that works, so nearly every airliner uses it. But it isn't the only shape that flies.", "Here are ten aircraft that broke the rules. And every one of them really left the ground.", "Rule one. Both sides should match. In 1938, this German aircraft flew with its engine on one side, and its crew in a pod on the other.", "That gave the crew a clear view, with no engine in front of them. The pull of the propeller helped to balance the lopsided weight. It flew surprisingly well, but fewer than thirty were built.", "NASA's AD-1 matched on the ground, then broke the rule in the air. Its whole wing turned on a pivot, up to sixty degrees. One tip pointed forwards, and the other pointed back.", "Straight wings are better at low speed. Slanted wings are better at high speed. This was a way to have both. It flew seventy-nine times, but past forty-five degrees, it became hard to handle.", "Rule two. A plane needs a body and wings. On the Vought V-173, the body was the wing. People called it the Flying Pancake.", "Air normally swirls around the tip of a wing, and slows the plane down. Here, two huge propellers turned against that swirl. It made about one hundred and ninety flights, and people in Connecticut reported a UFO.", "France went further, and bent the wing into a ring. The Coléoptère stood on its tail, took off straight up, and came down the same way.", "On its ninth free flight, it began to tip over towards level flight, and the pilot lost control. He ejected, badly hurt, but alive.", "Rule three. One pair of wings is enough. In 1921, the Italian designer Gianni Caproni tried nine wings, and eight engines. It was meant to carry a hundred passengers across the Atlantic.", "It made one short flight over Lake Maggiore. On the next one, it reared up, and fell back into the water. The crew were unhurt.", "Rule four. Pick a sensible size. The Goblin was a jet fighter less than five metres long, designed to ride inside a bomber. It would drop out, fight, then hook back on in mid-air.", "Hooking back on was the hard part. In seven flights, it managed it only three times. And it was designed without wheels, so the other flights ended on its belly.", "At the other end of the scale is Roc. Two bodies, six jumbo jet engines, and wings wider than a football pitch is long. No aircraft that has flown has a wider wingspan. It was built to launch rockets from the air, and now it's used for hypersonic test flights.", "Rule five. Keep the body slim. The Super Guppy was made from an old Boeing transport, with a cargo hold more than seven metres across. To load it, the whole nose swings open.", "The Guppies carried rocket parts for the Moon landings. NASA still has one in its fleet, more than sixty years after the first Super Guppy flew.", "Rule six. Planes fly high. This Soviet giant, nicknamed the Caspian Sea Monster, was ninety-two metres long, and designed to fly just five to ten metres above the water.", "That low down, the air under the wings acts like a cushion. Ten engines got it going, and two kept it going. Fully loaded, it weighed five hundred and forty-four tonnes, not far off an Airbus A380.", "And the last rule. A plane needs an engine. In 1979, the Gossamer Albatross crossed the English Channel without one. The pilot was a cyclist, and he pedalled for two hours and forty-nine minutes.", "The whole aircraft weighed about thirty-two kilos. But its wings were nearly thirty metres across, almost as wide as a Boeing 737's.", "Here they all are, at the same scale. Most of these shapes never caught on. But each one was trying to solve a real problem. See better. Land slower. Carry more. Strange planes often start with a sensible question."], "cap": ["A tube, a pair of wings, a tail.", "It isn't the only shape that flies.", "Ten aircraft that broke the rules, and really flew.", "The engine on one side, the crew on the other.", "No engine in front of the crew, so a clear view.", "The whole wing turned, up to 60 degrees.", "Straight for low speed, slanted for high speed.", "The body was the wing.", "Two huge propellers turned against the swirl at the tips.", "The wing was a ring, and it took off straight up.", "The ninth free flight was the last.", "Nine wings, eight engines, 100 passengers.", "The second flight ended in the lake.", "A jet fighter designed to ride inside a bomber.", "Seven flights, three successful hook-ups.", "The widest wingspan ever flown: 117 metres.", "The whole nose swings open.", "Guppies carried rocket parts for the Moon landings.", "92 metres long, 5 to 10 metres above the water.", "A cushion of air helped to hold up 544 tonnes.", "No engine. The pilot pedalled across the Channel.", "32 kilos, with wings almost as wide as a 737's.", "Strange planes often start with a sensible question."]},LEN=Q.at(-1);
+const SOFT='#d3e2f1';
+const CHAP=[['The usual shape',0],['BV 141',3],['AD-1',5],['Flying Pancake',7],['Coléoptère',9],['Caproni Ca.60',11],['Goblin',13],['Roc',15],['Super Guppy',16],['Caspian Sea Monster',18],['Gossamer Albatross',20],['All ten to scale',22]];
+/* the moment a word is spoken, estimated from its place in the line */
+const at=(i,w,o=0)=>{const s=SAY[i],k=s.indexOf(w);if(k<0)throw Error(i+w);return Q[i]+.25+DU[i]*k/s.length+o};
+function layout(W,H){const tall=W/H<1,U=tall?Math.min(W/9,H/15.6):Math.min(W/16,H/9),m=tall?W*.07:U*.95,top=tall?U*.8:Math.max(U*.5,(H-U*9)/2+U*.5);
+  return{W,H,U,tall,cx:W/2,m,top,capY:tall?H-U*1.4:H-U*.8,f:tall?U*.42:U*.36,
+    /* where the aircraft goes */x:tall?W/2:W*.655,y:tall?top+U*6.6:top+U*4.05,w:tall?W-2*m:U*8.6,h:tall?U*6.4:U*5.3}}
+const fade=(c,a,fn)=>{if(a<=0)return;c.save();c.globalAlpha*=clamp(a);fn();c.restore()};
+const pop=(t,a)=>{const k=ramp(t,a,a+.45);return k<=0?0:1-Math.pow(1-k,3)};
+const fitf=(c,s,f,w,W)=>{c.font=`${w} ${f}px ${FONT}`;return f*Math.min(1,W/c.measureText(s).width)};
+function sky(c,L,t){c.fillStyle=BG;c.fillRect(0,0,L.W,L.H);const{U,W,H}=L;c.fillStyle='#103760';[[.1,.2,1.5],[.55,.12,1.1],[.85,.42,1.7],[.3,.66,1.9],[.7,.8,1.3]].forEach(([x,y,k])=>{const s=U*k,X=((x*W-t*U*.1*k)%(W+s*6)+W+s*6)%(W+s*6)-s*3,Y=y*H;c.beginPath();c.roundRect(X-s*1.6,Y,s*3.2,s*.5,s*.25);c.roundRect(X-s*.9,Y-s*.4,s*1.7,s*.8,s*.4);c.fill()})}
+/* the rule across the top, struck out when it is broken; then the name, and up to three facts */
+function rule(c,L,t,s,a,b){const{U,m,W,top}=L,f=fitf(c,s,U*.74,900,W-2*m),y=top+U*.4;fade(c,pop(t,a),()=>{txt(c,s,m,y,f,900);const k=glide(t,b,b+.5);if(k>0){c.font=`900 ${f}px ${FONT}`;c.fillStyle=P;c.beginPath();c.roundRect(m-f*.12,y-f*.05,(c.measureText(s).width+f*.24)*k,f*.13,f*.06);c.fill()}})}
+function name(c,L,t,n,sub,a){const{U,m,tall,W}=L,y=L.top+U*(tall?1.75:1.75),w=tall?W-2*m:U*5.1,f=fitf(c,n,U*.62,800,w);fade(c,pop(t,a),()=>{txt(c,n,m,y,f,800,'left',P);txt(c,sub,m,y+U*.62,fitf(c,sub,L.f*1.05,600,w),600,'left',SOFT)})}
+function facts(c,L,t,F){const{U,m,tall,W}=L,g=tall?(W-2*m)/F.length:0;F.forEach(([big,lab,a],i)=>fade(c,pop(t,a),()=>{const x=m+g*i,y=tall?L.top+U*10.55:L.top+U*(3.35+i*1.42),w=tall?g-U*.4:U*4.4;txt(c,big,x,y,fitf(c,big,U*(tall?.78:.72),900,w),900,'left',CRM);c.font=`600 ${L.f*.98}px ${FONT}`;wrap(c,lab,w).forEach((l,j)=>txt(c,l,x,y+U*.62+j*L.f*1.12,L.f*.98,600,'left',SOFT))}))}
+/* a measured line with ends */
+function meas(c,x0,y0,x1,y1,s,f,k=1,col=P,below=1){if(k<=0)return;const mx=(x0+x1)/2,my=(y0+y1)/2,X0=mix(mx,x0,k),X1=mix(mx,x1,k),Y0=mix(my,y0,k),Y1=mix(my,y1,k),v=Math.abs(x1-x0)<1,e=f*.4;c.save();c.strokeStyle=col;c.lineWidth=f*.13;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);if(v){c.moveTo(X0-e,Y0);c.lineTo(X0+e,Y0);c.moveTo(X1-e,Y1);c.lineTo(X1+e,Y1)}else{c.moveTo(X0,Y0-e);c.lineTo(X0,Y0+e);c.moveTo(X1,Y1-e);c.lineTo(X1,Y1+e)}c.stroke();if(s)v?txt(c,s,mx+f*.7,my,f,800,'left',col):txt(c,s,mx,my+f*.95*below,f,800,'center',col);c.restore()}
+function sea(c,L,y,t,u=L.U){const{W,H}=L;for(let j=0;j<3;j++){c.fillStyle=['#2b75b3','#1d5c93','#174d7d'][j];c.beginPath();c.moveTo(0,H);const Y=y+j*u*.55;for(let x=0;x<=W+20;x+=u*.12)c.lineTo(x,Y+Math.sin(x/u*(2.1-j*.4)+t*(1.3+j*.3))*u*.06);c.lineTo(W,H);c.fill()}}
+/* streaks that show which way the air goes; dir down (0,1) or left (-1,0) */
+function air(c,L,t,dx,dy,v,a=.4){const{x,y,w,h,U}=L;c.save();c.globalAlpha*=a;c.strokeStyle='#8cc4f5';c.lineWidth=U*.035;c.lineCap='round';for(let i=0;i<16;i++){const p=((i*.618+t*v*(.7+i%3*.2))%1),q=(i*.377+.1)%1,X=dx?x+w/2-p*w:x-w/2+q*w,Y=dy?y-h/2+p*h:y-h/2+q*h,l=U*.6;c.save();c.globalAlpha*=Math.sin(p*Math.PI);c.beginPath();c.moveTo(X,Y);c.lineTo(X+dx*l,Y+dy*l);c.stroke();c.restore()}c.restore()}
+
+/* ---- side views, nose to the right, in metres, up is negative ---- */
+const side=(c,x,y,s,rot,fn,lw=2.6)=>{c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.lineJoin='round';c.strokeStyle=NIGHT;c.lineWidth=lw/s;fn();c.restore()};
+const vprop=(c,x,y,r,t,k=1)=>{c.save();c.translate(x,y);c.rotate(Math.PI/2);prop(c,0,0,r,t,k);c.restore()};
+/* one plank of wing: near edge at x,z, chord ch, running back by ox,oz */
+const plank=(c,x,z,ch,ox,oz,col,edge)=>{c.beginPath();c.moveTo(x-ch/2,z);c.lineTo(x+ch/2,z);c.lineTo(x+ch/2+ox,z+oz);c.lineTo(x-ch/2+ox,z+oz);c.closePath();c.fillStyle=col;c.fill();c.stroke();c.beginPath();c.roundRect(x-ch/2,z,ch,.35,.15);c.fillStyle=edge;c.fill();c.stroke()};
+function caproni(c,t,count){dr(c,'M-10.5 5.2L-11.6 1.2H9.8C11.4 1.4 11.8 3 10.6 5.2Z',SK);c.fillStyle=NIGHT;for(let i=0;i<13;i++){c.beginPath();c.roundRect(-9.6+i*1.45,1.9,.8,1,.15);c.fill()}
+  c.save();c.lineWidth*=1.1;c.beginPath();for(const x of[-8.2,0,8.2])for(const[d,e]of[[0,0],[5.6,-1.6]]){c.moveTo(x-.8+d,1.2+e);c.lineTo(x-.8+d,-5.6+e);c.moveTo(x+.8+d,1.2+e);c.lineTo(x+.8+d,-5.6+e)}c.strokeStyle='#8fa9c0';c.stroke();c.restore();
+  let n=0;const lab=[];for(let k=0;k<3;k++)for(const x of[-8.2,0,8.2]){const z=.6-k*2.9+(x?0:.35);if(n<count)plank(c,x,z,2.7,5.6,-1.6,PK,PK2);lab.push([x+2.8,z-.8]);n++}
+  for(const x of[-8.2,8.2]){const s=Math.sign(x);rr(c,x+1.4,-1.7,2.6,.75,.3,S2);vprop(c,x+2.7+s*1.7,-1.3,1.5,t)}return lab}
+function goblin(c,o={}){dr(c,'M-1.1-.5L-2.2-1.5H-2.55L-1.95-.2Z',SK);dr(c,'M-1.2.2L-2.1 1H-2.45L-1.9.1Z',S2);
+  dr(c,'M2.2-.45C1.6-.85.9-.95.2-.92C-.9-.9-1.8-.5-2.26-.15V.2C-1.7.6-.8.85.3.85C1.2.85 1.9.7 2.2.45Z',PK);dr(c,'M2.2-.45C2.32-.2 2.32.2 2.2.45C2.05.2 2.05-.2 2.2-.45Z',NIGHT);dr(c,'M.95-.9C.8-1.25.4-1.42.05-1.4C-.35-1.38-.6-1.1-.7-.86Z',GLS);dr(c,'M.25-1.4V-.9',0);
+  dr(c,'M.7.05L-.55.12L-1.6.75H-1.05L.75.3Z',S2);c.save();c.lineWidth*=1.7;c.strokeStyle=CRM;c.beginPath();c.moveTo(1.3-(1-(o.hook??1))*.6,-.85);c.lineTo(1.3,-.85-(o.hook??1)*.62);c.arc(1.42,-.85-(o.hook??1)*.62,.12,Math.PI,TAU*.95);c.stroke();c.restore()}
+/* the big bomber above, only its belly; bay = open amount; arm = how far down the hook-on bar hangs */
+function bomber(c,arm){c.save();const q=c.createLinearGradient(-6.2,0,-4,0),z=c.createLinearGradient(-6.2,0,-4,0);q.addColorStop(0,'#b4c8da00');q.addColorStop(1,S2);z.addColorStop(0,'#0a203800');z.addColorStop(1,NIGHT);c.strokeStyle=z;dr(c,'M-17-3C-9-2.2-4-1.9 0-1.9H7C10.5-1.9 13-3.2 14-5.1H-17Z',q);c.restore();dr(c,'M-3.1-1.9H3.1V-4.4H-3.1Z',NIGHT);c.save();c.strokeStyle='#8fa9c0';c.lineWidth*=2.4;c.beginPath();c.moveTo(-1.6,-3.2);c.lineTo(1.42,-3+arm);c.moveTo(2.8,-3.2);c.lineTo(1.42,-3+arm);c.stroke();c.restore();ov(c,1.42,-3+arm,.13,.13,CRM);dr(c,'M10.6-3.4H12.6L13.3-4.8H10.6Z',GLS)}
+function guppy(c,t,open,stage){const body='M21.9 1.2C21.6-.3 20.4-1.4 18.8-2C17.6-5.6 14.8-7.2 11-7.2H-3C-10-7.2-13-3.2-20.5-1.6L-21.6-.8C-16 1.6-10 3.4-6 3.6H17.4C20.4 3.4 21.9 2.6 21.9 1.2Z',hx=9;
+  dr(c,'M-14-4L-18.6-11H-21.6L-21-1.4Z',SK);
+  c.save();c.beginPath();c.rect(-30,-20,30+hx,40);c.clip();dr(c,body,PK);c.restore();
+  if(open>0){ov(c,hx,-1.8,.9,5.4,NIGHT)}
+  if(stage>0){c.save();c.beginPath();c.rect(hx,-20,60,40);c.clip();const x=mix(hx+15,hx-13,stage);rr(c,x,-4.6,12,5.8,.5,'#fff');c.fillStyle=NIGHT;c.fillRect(x+2.4,-4.6,1.3,5.8);c.fillRect(x+9,-4.6,.8,2.9);rr(c,x-.0,2,12,.8,.3,'#8fa9c0');dr(c,`M${x+12}-3.2L${x+13.6}-4V.6L${x+12}-.2Z`,'#8fa9c0');c.restore()}
+  /* the nose turns on a hinge: from the side it narrows, then points away */
+  const k=Math.cos(open*1.92);c.save();c.translate(hx,0);c.transform(k,open*-.05,0,1,0,0);c.translate(-hx,0);c.beginPath();c.rect(hx,-20,30,40);c.clip();dr(c,body,k<0?PK2:PK);dr(c,'M18.8-1.9C20-1.4 20.6-.9 20.9-.2H18.2V-1.9Z',NIGHT);c.restore();if(open<=0)dr(c,'M9-7.2V3.6',0);
+  if(open<=0){dr(c,'M3.4 1.6L-3.2 1.9V1.1L3.2.7Z',S2)}else dr(c,'M3.4 1.6L-3.2 1.9V1.1L3.2.7Z',S2);for(const x of[5.6]){rr(c,x-3,.2,5,1.7,.8,SK);vprop(c,x+2.4,1,2.2,t)}dr(c,'M-15.6-1.4L-20.4-1.6V-.9L-16-.6Z',S2)}
+const wheels=(c,X,y,r)=>X.forEach(x=>{ov(c,x,y,r,r,NIGHT);ov(c,x,y,r*.4,r*.4,S2)});
+function monster(c,t,eight){dr(c,'M-24-6.4L-36-19.5H-43L-41-5Z',SK);dr(c,'M-35-17.6L-46.5-20.4V-18.6L-37-15.8Z',S2);
+  const glow=(x,y,h)=>{if(h>0){c.fillStyle='#ffb35c';c.beginPath();c.moveTo(x,y-1);c.quadraticCurveTo(x-h*(6+Math.sin(t*40+x)),y,x,y+1);c.fill()}};
+  glow(-31.4,-10,1);rr(c,-31.4,-11.3,9,2.6,1.2,SK);
+  dr(c,'M46-.6C45-4.6 40-6.8 34-7.2C31-9 26-9 24-7H-20L-40-6L-46-5.2L-45.4-3L-30 2.6H32C40 2.4 45 1.2 46-.6Z',SK);dr(c,'M36.6-6.8L31.5-8.2V-6.6L38-5Z',NIGHT);
+  dr(c,'M-44-2.6L-30 2.6H32C38 2.5 43 1.7 45.4.4L30 .6H-28Z','#c2574f');
+  for(let i=3;i>=0;i--){glow(13+i*.9,-9.2+i*1.3,eight);rr(c,13+i*.9,-10.4+i*1.3,8.6,2.4,1.1,i%2?S2:SK);c.fillStyle=NIGHT;c.beginPath();c.ellipse(21.4+i*.9,-9.2+i*1.3,.5,1,0,0,TAU);c.fill()}
+  dr(c,'M7-1L-13.5.6L-14 2.6H-12L8 .8Z',PK);dr(c,'M7-1.6L-13.6-.4V3.4H5.6Z',PK)}
+function albatross(c,t,mv=1){const a=t*7*mv,film='#f4e6b4';const w=(x,z,s)=>{c.beginPath();c.moveTo(-.1+x,z);c.lineTo(1.05+x,z);c.lineTo(.8+x+s*4.4,z-s*1.55);c.lineTo(.2+x+s*4.4,z-s*1.55);c.closePath();c.fillStyle=film;c.fill();c.stroke();for(let i=1;i<5;i++){const k=i/5;c.beginPath();c.moveTo(-.1+x+(.3+s*4.4)*k,z-s*1.55*k);c.lineTo(1.05+x+(-.25+s*4.4)*k,z-s*1.55*k);c.stroke()}};
+  c.save();c.globalAlpha*=.96;w(-.4,-1.35,1);c.restore();
+  c.save();c.lineWidth*=1.6;c.strokeStyle='#8fa9c0';c.beginPath();c.moveTo(-3.4,-1.2);c.lineTo(5.4,-1.2);c.stroke();c.restore();vprop(c,-3.45,-1.2,1.6,t,.35);c.beginPath();c.moveTo(4.8,-1.05);c.lineTo(5.7,-1.05);c.lineTo(6.6,-1.45);c.lineTo(5.9,-1.45);c.closePath();c.fillStyle=film;c.fill();c.stroke();c.beginPath();c.moveTo(4.8,-1.05);c.lineTo(5.7,-1.05);c.lineTo(4.8,-.6);c.lineTo(3.9,-.6);c.closePath();c.fill();c.stroke();
+  /* the pilot */
+  const hip=[-.35,.12],cr=[.42,.55],r=.17,leg=(ph,col)=>{const f=[cr[0]+Math.cos(a+ph)*r,cr[1]+Math.sin(a+ph)*r],dx=f[0]-hip[0],dy=f[1]-hip[1],d=Math.hypot(dx,dy),l=.52,h=Math.sqrt(Math.max(0,l*l-d*d/4)),k=[(hip[0]+f[0])/2+dy/d*h,(hip[1]+f[1])/2-dx/d*h];c.strokeStyle=col;c.lineWidth=.13;c.beginPath();c.moveTo(...hip);c.lineTo(...k);c.lineTo(...f);c.stroke();c.beginPath();c.moveTo(f[0]-.05,f[1]+.05);c.lineTo(f[0]+.14,f[1]+.05);c.stroke()};
+  c.save();c.lineCap='round';c.lineJoin='round';leg(Math.PI,PK2);c.strokeStyle='#8fa9c0';c.lineWidth=.05;c.beginPath();c.arc(...cr,.12,0,TAU);c.moveTo(-.5,.24);c.lineTo(...cr);c.lineTo(.75,-.2);c.stroke();leg(0,PK);
+  c.strokeStyle=PK;c.lineWidth=.22;c.beginPath();c.moveTo(-.33,.05);c.lineTo(-.02,-.42);c.stroke();c.lineWidth=.09;c.beginPath();c.moveTo(0,-.38);c.lineTo(.36,-.2);c.lineTo(.7,-.25);c.stroke();c.fillStyle='#e8b894';c.beginPath();c.arc(.12,-.66,.14,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(.1,-.7,.16,Math.PI*.95,TAU);c.fill();c.restore();
+  /* the clear shell */
+  c.save();c.fillStyle='#cfe6fa38';c.strokeStyle='#cfe6fa';c.beginPath();c.moveTo(.95,-1.2);c.quadraticCurveTo(1.5,-.2,.95,.75);c.quadraticCurveTo(.2,1.15,-.7,.8);c.quadraticCurveTo(-1.2,-.2,-1,-1.2);c.closePath();c.fill();c.stroke();c.restore();
+  c.save();c.globalAlpha*=.96;w(-.4,-1.35,-1);c.restore()}
+
+/* ---- scenes ---- */
+const TEN=['bv','ad1','v173','col','ca60','gob','roc','gup','km','alb'],SHORT={bv:'BV 141',ad1:'AD-1',v173:'Flying Pancake',col:'Coléoptère',ca60:'Caproni Ca.60',gob:'Goblin',roc:'Roc',gup:'Super Guppy',km:'Caspian Sea Monster',alb:'Gossamer Albatross',b737:'Boeing 737'};
+function sUsual(c,L,t){const{U,W,tall}=L,cy=L.top+(L.capY-L.top)*.47,q=glide(t,Q[1]+.1,Q[1]+1.5),s=(tall?U*7.4:U*6.3)/39.5*mix(1,tall?.33:.3,q),x=L.cx,y=cy+(1-ramp(t,0,1.4))**3*L.H;
+  if(q>0){const g=39.5*s*1.12,gy=g*1.02;for(let i=-5;i<=5;i++)for(let j=-3;j<=3;j++)if((i||j)&&y+j*gy+g*.5<L.capY-U*.4&&(tall||j>-2))fade(c,pop(t,Q[1]+.5+Math.hypot(i,j)*.22)*.9,()=>plane(c,'b737',x+i*g,y+j*gy,s,{t}))}
+  plane(c,'b737',x,y,s,{t});
+  const lab=(w,a,ax,ay,bx,by,al)=>fade(c,pop(t,a)*(1-ramp(t,Q[1]-.2,Q[1]+.2)),()=>{const X=x+ax*s,Y=y+ay*s,X2=x+bx*s,Y2=y+by*s;c.strokeStyle=CRM;c.lineWidth=U*.04;c.beginPath();c.moveTo(X,Y);c.lineTo(X2,Y2);c.stroke();ov(c,X,Y,U*.08,U*.08,CRM,0);txt(c,w,X2+(al=='left'?1:-1)*U*.12,Y2,U*.5,800,al,CRM)});
+  lab('a tube',at(0,'A long'),.8,-13,7,-15.5,'left');lab('wings',at(0,'a pair'),-10,1.6,-10.5,tall?-6.5:-6.5,tall?'right':'right');lab('a tail',at(0,'a tail'),4.4,17,9,tall?14.5:14,'left');
+  const m=pop(t,at(0,'and the same'))*(1-ramp(t,Q[1]-.2,Q[1]+.2));fade(c,m,()=>{c.strokeStyle=P;c.lineWidth=U*.05;c.setLineDash([U*.18,U*.14]);c.beginPath();c.moveTo(x,y-s*22);c.lineTo(x,y+s*22);c.stroke()})}
+function sTen(c,L,t){const{U,W,tall}=L,cols=tall?2:5,rows=10/cols,x0=L.m,y0=L.top,w=(W-2*x0)/cols,h=(L.capY-U*.9-y0)/rows;TEN.forEach((k,i)=>{const a=AIR[k],p=pop(t,Q[2]+.15+i*.2);fade(c,p,()=>plane(c,k,x0+(i%cols+.5)*w,y0+((i/cols|0)+.5)*h+(1-p)*U*.6,Math.min(w*.8/(k==='v173'?10.4:a.s),h*.8/a.l),{t,ang:45}))})}
+
+function sBV(c,L,t){const{U}=L;rule(c,L,t,'Both sides should match',at(3,'Both'),at(3,'on one side'));name(c,L,t,'Blohm & Voss BV 141','Germany, 1938',at(3,'this German'));
+  const s=Math.min(L.w/19,L.h/15.6),k=(1-ramp(t,at(3,'In 1938')-.2,at(3,'In 1938')+1.2))**3,x=L.x,y=L.y+k*L.H+Math.sin(t*.9)*U*.05;air(c,L,t,0,1,.45);
+  const v=pop(t,at(4,'a clear view'));if(v>0){c.save();c.globalAlpha*=.34*v;c.fillStyle=CRM;c.beginPath();c.moveTo(x+1.65*s,y-2.6*s);c.arc(x+1.65*s,y-2.6*s,s*5.6*v,-Math.PI*.6,-Math.PI*.02);c.closePath();c.fill();c.restore()}
+  if(t>Q[3]+3)plane(c,'bv',x,y,s,{t});
+  const lab=(w,a,px,py,qx,qy,al)=>fade(c,pop(t,a)*(1-ramp(t,at(4,'It flew')-.3,at(4,'It flew')+.2)),()=>{c.strokeStyle='#fff';c.lineWidth=U*.04;c.beginPath();c.moveTo(x+px*s,y+py*s);c.lineTo(x+qx*s,y+qy*s);c.stroke();txt(c,w,x+qx*s+(al==='left'?.1:-.1)*U,y+qy*s,U*.44,800,al)});
+  lab('engine',at(3,'engine'),-2.2,-5,-4,-5,'right');lab('crew',at(3,'crew'),2.2,3,4.2,3.9,'left');
+  facts(c,L,t,[['17 m','wingspan',at(3,'flew with')],['Under 30','were built',at(4,'fewer')],['None','survive today',at(4,'fewer')+1]].slice(0,3))}
+
+function sAD(c,L,t){const{U}=L;rule(c,L,t,'Both sides should match',Q[5],at(5,'broke'));name(c,L,t,'NASA AD-1','United States, 1979 to 1982',Q[5]+.2);
+  const a=60*(glide(t,at(5,'Its whole'),at(5,'One tip'))-glide(t,at(6,'Straight')-.9,at(6,'Straight')+.4)+glide(t,at(6,'Slanted')-.5,at(6,'Slanted')+1.1)),s=Math.min(L.w/12.5,L.h/12.9),jig=t>at(6,'but past')?Math.sin(t*11)*.03*ramp(t,at(6,'but past'),at(6,'but past')+.6):0,x=L.x,y=L.y;
+  air(c,L,t,0,1,.4,.35+a/150);plane(c,'ad1',x,y,s,{t,ang:a,rot:jig});
+  const A=a*Math.PI/180,sx=4.92*s*Math.cos(A),yy=y+(L.tall?5.4:5.3)*s;if(a>.5){c.save();c.strokeStyle='#ffffff66';c.lineWidth=U*.03;c.setLineDash([U*.12,U*.1]);c.beginPath();c.moveTo(x-5*s,y+.2*s);c.lineTo(x+5*s,y+.2*s);c.stroke();c.restore();txt(c,Math.round(a)+'°',x+3.7*s,y-1.35*s-(1-a/60)*0,U*.6,900,'left',P)}
+  for(const m of[-1,1]){c.save();c.strokeStyle='#ff6fb566';c.lineWidth=U*.03;c.beginPath();c.moveTo(x+m*sx,y+.2*s-m*4.92*s*Math.sin(A));c.lineTo(x+m*sx,yy);c.stroke();c.restore()}meas(c,x-sx,yy,x+sx,yy,'',U*.4,pop(t,Q[5]+.6));
+  facts(c,L,t,[['Low speed','wing straight',at(6,'Straight')],['High speed','wing slanted',at(6,'Slanted')],['79','flights',at(6,'It flew')]])}
+
+function sPan(c,L,t){const{U}=L;rule(c,L,t,'A plane needs a body and wings',at(7,'A plane'),at(7,'the body was'));name(c,L,t,'Vought V-173','United States, 1942',at(7,'On the'));const s=Math.min(L.w/11.2,L.h/10),x=L.x,y=L.y+s*.3+(1-ramp(t,at(7,'On the')-.4,at(7,'On the')+1))**3*L.H;air(c,L,t,0,1,.35);
+  /* swirl at the tips, and the propellers turning the other way */
+  const k=pop(t,at(8,'Air normally')),e=pop(t,at(8,'turned against'));if(k>0)for(const m of[-1,1]){c.save();c.translate(x+m*3.55*s,y);c.globalAlpha*=k*(1-e*.65);c.strokeStyle='#fff';c.lineWidth=U*.055;c.lineCap='round';c.beginPath();for(let i=0;i<=80;i++){const q=i/80,r=s*(.2+q*.62),X=m*Math.sin(q*22-t*7)*r,Y=s*(-1.6+q*5.8);c[i?'lineTo':'moveTo'](X,Y)}c.stroke();c.restore()}
+  if(t>at(7,'On the')-.5)plane(c,'v173',x,y,s,{t});
+  if(e>0)for(const m of[-1,1]){c.save();c.globalAlpha*=e;c.translate(x+m*2.65*s,y-4.35*s);c.strokeStyle=c.fillStyle=CRM;c.lineWidth=U*.075;const r=s*1.1;c.beginPath();c.ellipse(0,0,r,r*.32,0,Math.PI*1.08,Math.PI*1.92);c.stroke();const X=-m*r*Math.cos(Math.PI*.08),Y=-r*.32*Math.sin(Math.PI*.08);c.beginPath();c.moveTo(X,Y+U*.12);c.lineTo(X-U*.13,Y-U*.1);c.lineTo(X+U*.13,Y-U*.1);c.fill();c.restore()}
+  facts(c,L,t,[['7.1 m','from wing tip to wing tip',at(7,'body was')],['About 190','flights, up to 1947',at(8,'It made')],['A UFO?','said some locals',at(8,'reported')]])}
+
+function sCol(c,L,t){const{U}=L,s=Math.min(L.w/9,L.h/11.6),g=L.y+L.h/2;rule(c,L,t,'A plane needs a body and wings',Q[9],at(9,'bent'));name(c,L,t,'SNECMA Coléoptère','France, 1959',at(9,'The Col'));
+  const up=glide(t,at(9,'took off')-.1,at(9,'and came')),dn=glide(t,at(9,'and came')+.1,Q[10]-.1),u2=glide(t,Q[10]+.1,at(10,'it began')),tip=glide(t,at(10,'it began'),at(10,'and the pilot')+.4),fall=ramp(t,at(10,'lost control')-.2,at(10,'He ejected')+2),hgt=(up-dn+u2)*s*3.1,x=L.x+tip*s*1.6+fall*s*2.6,y=g-4.7*s-hgt+fall*fall*s*3,rot=tip*.62+fall*1.5+(t>at(10,'and the pilot')?Math.sin(t*9)*.09*(1-fall):0),fire=clamp((up>0&&dn<1?1:0)+(t>Q[10]&&fall<.8?1:0));
+  c.fillStyle='#103760';c.fillRect(L.tall?0:L.x-L.w/2,g,L.tall?L.W:L.w,U*.5);c.fillStyle='#7fa3c4';c.fillRect(L.tall?0:L.x-L.w/2,g,L.tall?L.W:L.w,U*.07);
+  if(fall<1){if(hgt<s*.3&&fall===0){c.strokeStyle='#8fa9c0';c.lineWidth=U*.06;for(const m of[-1,1]){c.beginPath();c.moveTo(x+m*1.4*s,y+3.6*s);c.lineTo(x+m*1.75*s,g);c.stroke()}}fade(c,1-ramp(fall,.75,1),()=>plane(c,'col',x,y,s,{t,fire:fire*(hgt>0||fall?1:0),rot}))}
+  const ej=ramp(t,at(10,'He ejected'),at(10,'He ejected')+3);if(ej>0){const X=L.x-s*(1.7+ej*2.4),Y=g-s*(6.4-ej*4.2+Math.sin(Math.min(1,ej*4)*Math.PI/2)*1.4);fade(c,ramp(ej,0,.05),()=>{c.fillStyle=CRM;c.beginPath();c.arc(X,Y,s*1,Math.PI,TAU);c.fill();c.strokeStyle=CRM;c.lineWidth=U*.02;for(const m of[-1,-.4,.4,1]){c.beginPath();c.moveTo(X+m*s,Y);c.lineTo(X,Y+s*1.3);c.stroke()}ov(c,X,Y+s*1.38,s*.13,s*.13,'#fff',0);c.fillStyle='#fff';c.fillRect(X-s*.09,Y+s*1.48,s*.18,s*.4)})}
+  fade(c,pop(t,at(9,'a ring'))*(1-ramp(t,at(9,'took off')-.3,at(9,'took off'))),()=>{c.strokeStyle='#fff';c.lineWidth=U*.04;const X=x+1.5*s,Y=y+2.2*s;c.beginPath();c.moveTo(X,Y);c.lineTo(X+s*1.3,Y-s*.7);c.stroke();txt(c,'the wing',X+s*1.4,Y-s*.7,U*.44,800)});
+  facts(c,L,t,[['8 m','tall, standing on its tail',at(9,'stood')],['9','free flights',at(10,'ninth')]])}
+
+function sCap(c,L,t){const{U}=L,s=Math.min(L.w/28,L.h/16),wy=L.y+L.h*.27;rule(c,L,t,'One pair of wings is enough',at(11,'One pair'),at(11,'nine wings'));name(c,L,t,'Caproni Ca.60','Italy, 1921',at(11,'the Italian'));
+  const f1=glide(t,at(12,'It made'),at(12,'It made')+1.1)-glide(t,at(12,'flight over')+.2,at(12,'On the next')),r=glide(t,at(12,'On the next')+.2,at(12,'and fell')),f=glide(t,at(12,'and fell'),at(12,'and fell')+.9),bob=Math.sin(t*1.7)*.02;
+  const x=L.x-s*2.2,y=wy-4.2*s-f1*s*2.2-r*s*(L.tall?3:1.4)+f*s*(L.tall?4.6:3);sea(c,L,wy-U*.12,t+1);
+  const n=clamp(Math.floor((t-at(11,'nine wings')+.5)/.13),0,9);side(c,x,y,s,-r*(L.tall?.55:.38)+f*(L.tall?.3:.16)+bob*(1-f1),()=>{const lab=caproni(c,t*(1-f),n);if(t<at(11,'It was')+1.5&&n)lab.slice(0,n).forEach((p,i)=>{ov(c,p[0],p[1],.95,.95,'#fff');txt(c,String(i+1),p[0],p[1],1.4,900,'center',NIGHT)})});
+  if(f>.4)for(let i=0;i<14;i++){const p=ramp(t,at(12,'and fell')+.4,at(12,'and fell')+1.9),a=Math.PI*(1.1+i/13*.8);if(p<1){c.fillStyle='#cfe6fa';c.beginPath();c.arc(x-s*7+Math.cos(a)*p*U*2,wy+Math.sin(a)*p*U*2.2+p*p*U*2,U*.11*(1-p*.6),0,TAU);c.fill()}}
+  sea2(c,L,wy+U*.12,t);
+  facts(c,L,t,[['9 wings','in three stacks',at(11,'nine wings')],['8','engines',at(11,'eight')],['100','passengers planned',at(11,'a hundred')]])}
+/* the near water, drawn over the hull */
+function sea2(c,L,y,t){c.save();c.globalAlpha*=.93;sea(c,L,y,t);c.restore()}
+
+function sGob(c,L,t){const{U}=L,s=L.tall?U*.86:U*.69,x=L.x-(L.tall?0:U*.1);rule(c,L,t,'Pick a sensible size',at(13,'Pick'),at(13,'less than'));name(c,L,t,'McDonnell XF-85 Goblin','United States, 1948',at(13,'The Goblin'));air(c,L,t,-1,0,.6);
+  const by=L.top+U*(L.tall?2.85:1.25)+s*5.1,aIn=at(13,'It would'),dn=glide(t,at(13,'designed to ride')-3.4,at(13,'designed to ride')-3.3),d1=glide(t,aIn-.5,aIn+.7),d2=glide(t,aIn+.7,aIn+2),bk=glide(t,at(13,'then hook')-.2,at(13,'then hook')+1.6),T=at(14,'In seven');
+  /* 1 hung in the bay, 2 lowered on the bar, 3 free, 4 back up to the bar */
+  const big=glide(t,Q[13]+.3,Q[13]+1),arm=mix(.9,2.6,d1);let gx=1.42-1.3,gy=-3+arm+1.52,rot=0;const fx=mix(0,-2.4,d2-bk),fy=mix(0,L.tall?2:1.6,d2-bk);gx+=fx;gy+=fy+Math.sin(t*2)*.06*(d2-bk);
+  if(t>Q[14]){const w=t-Q[14],m=ramp(t,Q[14],Q[14]+.8)*(1-ramp(t,at(14,'And it was'),at(14,'And it was')+.1));gx+=(-1.1+Math.sin(w*2.3)*.95)*m;gy+=(1+Math.sin(w*3.1)*.75)*m;rot=Math.sin(w*4)*.09*m}
+  const off=glide(t,at(14,'And it was'),at(14,'so the')+1);gx-=off*1.2;gy+=off*(L.tall?.5:.75)+Math.sin(t*2)*.05*off;
+  c.save();c.beginPath();c.rect(L.tall?0:L.x-L.w/2-U*.2,0,L.W,L.H);c.clip();fade(c,big*(1-off*.6),()=>side(c,x,by,s,0,()=>bomber(c,arm)));side(c,x+gx*s,by+gy*s,s,rot,()=>goblin(c,{}),3);c.restore();
+  if(off>0)fade(c,pop(t,at(14,'without wheels')),()=>{const Y=by+(gy+1.35)*s;c.strokeStyle=CRM;c.lineWidth=U*.05;c.setLineDash([U*.14,U*.12]);for(const q of[-.9,.9]){c.beginPath();c.arc(x+(gx+q)*s,Y,s*.3,0,TAU);c.stroke()}c.setLineDash([]);txt(c,'no wheels',x+(gx+1.6)*s,Y,U*.42,800,'left',CRM)});
+  meas(c,x+(gx-2.3)*s,by+(gy+1.35)*s,x+(gx+2.25)*s,by+(gy+1.35)*s,'4.5 m',U*.44,pop(t,at(13,'less than'))*(1-ramp(t,aIn-.6,aIn-.3)),CRM);
+  facts(c,L,t,[['7','test flights',at(14,'In seven')],['3','successful hook-ups',at(14,'only three')],['0','wheels',at(14,'without wheels')]])}
+
+function sRoc(c,L,t){const{U}=L,s=Math.min(L.w/121,L.h/92);rule(c,L,t,'Pick a sensible size',Q[15],at(15,'Two bodies'));name(c,L,t,'Stratolaunch Roc','United States, 2019',at(15,'is Roc'));air(c,L,t,0,1,.3);
+  const x=L.x,y=L.y-s*4,k=pop(t,at(15,'football')-.5)*(1-ramp(t,at(15,'It was built')-.3,at(15,'It was built')+.2));
+  fade(c,k,()=>{const w=105*s,h=68*s;c.fillStyle='#2f7d55';c.strokeStyle='#d7f0e0';c.lineWidth=U*.03;c.fillRect(x-w/2,y-h/2,w,h);c.strokeRect(x-w/2,y-h/2,w,h);c.beginPath();c.moveTo(x,y-h/2);c.lineTo(x,y+h/2);c.moveTo(x+9.15*s,y);c.arc(x,y,9.15*s,0,TAU);for(const m of[-1,1])c.rect(m<0?x-w/2:x+w/2-16.5*s,y-20.15*s,16.5*s,40.3*s);c.stroke()});
+  plane(c,'roc',x,y-(ramp(t,Q[15],Q[15]+.1)-1)*0+(1-ramp(t,at(15,'is Roc')-.6,at(15,'is Roc')+.8))**3*L.H,s,{t});
+  const lp=pop(t,at(15,'It was built')),dp=ramp(t,at(15,'and now')+.4,at(15,'and now')+3.2);if(lp>0){const Y=y-s*3-dp*dp*L.H*.75;c.save();c.globalAlpha*=lp;c.translate(x,Y);c.scale(s,s);c.strokeStyle=NIGHT;c.lineWidth=2.4/s;if(dp>0){c.fillStyle='#ffd36b';c.beginPath();c.moveTo(-1,4);c.lineTo(0,4+10*Math.min(1,dp*5)+Math.sin(t*40));c.lineTo(1,4);c.fill()}dr(c,'M0-6L1.3 0L4 3.6V4.4H-4V3.6L-1.3 0Z',CRM);c.restore()}
+  meas(c,x-58.6*s,y+41*s,x+58.6*s,y+41*s,'117 metres',U*.5,pop(t,at(15,'and wings')));
+  facts(c,L,t,[['6','Boeing 747 engines',at(15,'six')],['105 m','a football pitch',at(15,'football')],['Mach 5+','test craft it drops',at(15,'hypersonic')]])}
+
+function sGup(c,L,t){const{U}=L,s=Math.min(L.w/46,L.h/22),g=L.y+L.h*.27;rule(c,L,t,'Keep the body slim',at(16,'Keep'),at(16,'with a cargo'));name(c,L,t,'Super Guppy','United States, 1965',at(16,'The Super'));
+  const o=glide(t,at(16,'the whole nose')-.3,at(16,'the whole nose')+2)-glide(t,at(17,'NASA')-.9,at(17,'NASA')+.4),st=glide(t,Q[17]+.1,at(17,'for the Moon')+1.1),fly=glide(t,at(17,'more than'),Q[18]+.3);
+  c.fillStyle='#103760';c.fillRect(L.tall?0:L.x-L.w/2-U*.2,g,L.tall?L.W:L.W,U*.5);c.fillStyle='#7fa3c4';c.fillRect(L.tall?0:L.x-L.w/2-U*.2,g,L.W,U*.07);const roll=(1-ramp(t,at(16,'The Super')-.5,at(16,'The Super')+.9))**3;
+  const x=L.x-s*1.2-roll*L.W+fly*s*4,y=g-5.7*s-fly*s*7,cl=t>=Q[17]&&o>.02?st:0;c.save();if(!L.tall){c.beginPath();c.rect(L.x-L.w/2-U*.2,L.top+U*1.2,L.W,L.H);c.clip()}side(c,x,y,s,-fly*.13,()=>{c.save();c.globalAlpha*=1;const nw=9+7*Math.cos(o*1.92);for(const q of[-1.5,nw]){dr(c,`M${q-.25} 3H${q+.25}V4.8H${q-.25}Z`,S2)}wheels(c,[-2.6,-.6,nw],4.8,.95);c.restore();guppy(c,t*(o>.02?0:1),o,cl>0&&cl<1?cl:0);
+    fade(c,pop(t,at(16,'more than seven'))*(1-ramp(t,at(16,'To load')-.3,at(16,'To load'))),()=>{meas(c,-1,-6.6,-1,1,'7.6 m',2,1,NIGHT)})});c.restore();
+  facts(c,L,t,[['7.6 m','across the hold',at(16,'more than seven')],['1965','first Super Guppy flight',at(17,'more than')],['1','still in NASA’s fleet',at(17,'NASA still')]])}
+
+function sKM(c,L,t){const{U}=L,s=L.w/(L.tall?95:96),wy=L.y+L.h*.22;rule(c,L,t,'Planes fly high',at(18,'Planes'),at(18,'nicknamed'));name(c,L,t,'Caspian Sea Monster','Soviet Union, 1966',at(18,'This Soviet'));
+  const k=(1-ramp(t,at(18,'This Soviet')-.4,at(18,'This Soviet')+1.6))**3,gap=7.5*s,x=L.x-k*L.W*1.1,y=wy-gap-2.6*s+Math.sin(t*1.2)*s*.4,e=1-ramp(t,at(19,'and two'),at(19,'and two')+.6);
+  air(c,L,t,-1,0,.9,.35);sea(c,L,wy,t*2);c.save();if(!L.tall){c.beginPath();c.rect(L.x-L.w/2-U*.4,0,L.W,L.H);c.clip()}
+  const q=pop(t,at(19,'the air under'));if(q>0){c.save();c.globalAlpha*=q;c.fillStyle='#8cc4f566';c.beginPath();c.ellipse(x-4*s,wy-gap*.42,17*s,gap*.62,0,0,TAU);c.fill();c.strokeStyle=c.fillStyle='#fff';for(let i=0;i<5;i++){const X=x+(-15+i*5.4)*s,p=(t*1.4+i*.2)%1,Y=wy-gap*(.05+p*.45);c.globalAlpha=q*Math.sin(p*Math.PI);c.beginPath();c.moveTo(X,Y-U*.18);c.lineTo(X-U*.14,Y);c.lineTo(X+U*.14,Y);c.fill()}c.restore()}
+  side(c,x,y,s,0,()=>monster(c,t,e*(t>Q[19]?1:.8)));c.restore();
+  meas(c,x-46*s,y-24*s,x+46*s,y-24*s,'92 metres',U*.46,pop(t,at(18,'ninety-two')),P,-1);const hh=pop(t,at(18,'five to ten'))*(1-q);if(hh>0)meas(c,x+33*s,y+2.8*s,x+33*s,wy,'',U*.4,hh);fade(c,hh,()=>txt(c,'5 to 10 m',x+(L.tall?31:35)*s,wy-gap*.45,U*.44,900,L.tall?'right':'left',P));
+  facts(c,L,t,[['10 → 2','engines, once moving',at(19,'Ten')],['544 t','fully loaded',at(19,'five hundred')],['575 t','an Airbus A380',at(19,'not far')]])}
+
+function sAlb(c,L,t){const{U}=L,s=Math.min(L.w/11.6,L.h/6.6),wy=L.y+L.h*.33,x=L.x-s*.6-(1-ramp(t,at(20,'the Gossamer')-.8,at(20,'the Gossamer')+1))**3*L.W,y=wy-s*2.05+Math.sin(t*1.1)*s*.12;rule(c,L,t,'A plane needs an engine',at(20,'A plane'),at(20,'without one'));name(c,L,t,'Gossamer Albatross','United States, 1979',at(20,'the Gossamer'));sea(c,L,wy,t);c.save();if(!L.tall){c.beginPath();c.rect(L.x-L.w/2-U*.5,0,L.W,L.H);c.clip()}side(c,x,y,s,Math.sin(t*.8)*.02,()=>albatross(c,t),2.4);c.restore();
+  facts(c,L,t,[['0','engines',at(20,'without one')],['1','cyclist',at(20,'a cyclist')],['2 h 49','of pedalling',at(20,'two hours')]])}
+function sWide(c,L,t){const{U}=L,s=Math.min(L.w/38,L.h/(L.tall?64:58)),x=L.x,a=pop(t,at(21,'But its')),b=pop(t,at(21,'almost as'));rule(c,L,t,'A plane needs an engine',Q[21]-1,Q[21]-1);name(c,L,t,'Gossamer Albatross','United States, 1979',Q[21]-1);air(c,L,t,0,1,.12);
+  const y1=mix(L.y,L.y-19*s,b);plane(c,'alb',x,y1,s*mix(1.18,1,b),{t});const h=14.9*s*mix(1.18,1,b);meas(c,x-h,y1-s*7,x+h,y1-s*7,'29.8 metres',U*.44,a,P,-1);
+  fade(c,b,()=>{plane(c,'b737',x,L.y+9*s,s,{t});meas(c,x-17.9*s,L.y+31*s,x+17.9*s,L.y+31*s,L.tall?'35.8 metres':'',U*.44,b,CRM);if(!L.tall)txt(c,'35.8 metres',x+19.5*s,L.y+31*s,U*.44,800,'left',CRM)});
+  facts(c,L,t,[['32 kg','the empty aircraft',at(21,'thirty-two')]])}
+
+/* every aircraft at one scale. columns of rows; each cell [key] */
+const cells=tall=>tall?{w:126,h:204,c:[['roc',63,37,75],['km',20,130,177],['gup',68,108,131],['b737',68,157,178],['ca60',109,100,114],['alb',109,133,142],['bv',109,163,173],['v173',14,191,197],['ad1',46,191,198],['gob',78,192,197],['col',110,192,198]]}:
+  {w:250,h:106,c:[['roc',59,37,73],['km',142,48,97],['gup',188,23,48],['b737',188,75,98],['ca60',232,22,38],['alb',232,58,68],['bv',232,84,95],['v173',10,90,99],['ad1',38,90,99],['gob',66,90,99],['col',98,90,99]]};
+function lineup(c,x,y,w,h,t,p,tall,f){const G=cells(tall),s=Math.min(w/G.w,h/G.h),X=x+(w-G.w*s)/2,Y=y+(h-G.h*s)/2;G.c.forEach(([k,a,b,l],i)=>fade(c,p(i),()=>{plane(c,k,X+a*s,Y+b*s,s,{t,w:1.8,ang:45});let n=SHORT[k];if(tall&&k==='alb')n='Albatross';if(k==='ca60')n='Caproni';if(k==='v173')n='Pancake';if(!tall&&k==='alb')n='Albatross';if(k==='km')n=tall?'Sea Monster':'Sea Monster';txt(c,n,X+a*s,Y+l*s+f*.35,f,k==='b737'?600:800,'center',k==='b737'?SOFT:'#fff')}))}
+function sAll(c,L,t){const{U,tall}=L,q=pop(t,Q[22]+.1);const d=ramp(t,at(22,'Strange')-.2,at(22,'Strange')+.3)*.0;lineup(c,L.m*.6,L.top-U*(tall?.1:.2),L.W-L.m*1.2,L.capY-L.top-U*(tall?1.9:1.5),t,i=>pop(t,Q[22]+.1+i*.16),tall,U*(tall?.33:.27));
+  [['See better.','See better'],['Land slower.','Land slower'],['Carry more.','Carry more']].forEach(([w,k],i)=>fade(c,pop(t,at(22,k)),()=>txt(c,w,L.cx+(i-1)*U*(tall?2.85:4),L.capY-U*(tall?1.15:.95),U*(tall?.46:.56),900,'center',CRM)))}
+
+const SC=[[0,2,sUsual],[2,3,sTen],[3,5,sBV],[5,7,sAD],[7,9,sPan],[9,11,sCol],[11,13,sCap],[13,15,sGob],[15,16,sRoc],[16,18,sGup],[18,20,sKM],[20,21,sAlb],[21,22,sWide],[22,23,sAll]];
+let layer=null;
+function drawFilm(c,W,H,t){t=clamp(t,0,LEN-.01);const L=layout(W,H);c.save();c.globalAlpha=1;sky(c,L,t);
+  for(const[a,b,fn]of SC){const x=Q[a],y=Q[b],k=Math.min(a?ramp(t,x,x+.3):1,b<SC.at(-1)[1]?1-ramp(t,y-.3,y):1);if(a&&t<x||t>=y||k<=0)continue;if(k>=1){c.save();fn(c,L,t);c.restore()}
+    else{const m=c.getTransform(),q=Math.hypot(m.a,m.b)||1;layer||=document.createElement('canvas');layer.width=Math.round(W*q);layer.height=Math.round(H*q);const l=layer.getContext('2d');l.setTransform(q,0,0,q,0,0);fn(l,L,t);c.globalAlpha=k;c.drawImage(layer,0,0,W,H);c.globalAlpha=1}}
+  CAP.forEach((s,i)=>fade(c,show(t,Q[i]+(i?.1:-1),Q[i+1]+.1,.25),()=>{const f=L.tall?L.U*.5:L.U*.46;c.font=`600 ${f}px ${FONT}`;const w=wrap(c,s,L.W*.88);w.forEach((l,j)=>txt(c,l,L.cx,L.capY+(j-(w.length-1)/2)*f*1.25,f,600,'center'))}));c.restore()}
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),film=$('film');
+function fit(cv,h){const w=cv.clientWidth,H=h(w),d=Math.min(devicePixelRatio||1,2);cv.style.height=H+'px';cv.width=Math.round(w*d);cv.height=Math.round(H*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,H]}
+
+const POSTER=Q[8]-.6;let F,t=0,on=false,last=0;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$('seek').max=LEN;$('ch').innerHTML=CHAP.map((c,i)=>`<button id="c${i}">${c[0]}</button>`).join('');
+const btns=CHAP.map((c,i)=>$('c'+i)),cues=CHAP.map(c=>c[1]?Q[c[1]]:0),voice=new Audio();let sound=true,heard=false;voice.preload='auto';
+fetch('narration.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>voice.src=URL.createObjectURL(b)).catch(()=>voice.src='narration.mp3');
+voice.addEventListener('error',()=>{heard=false;$('snd').textContent='No sound';$('snd').disabled=true});
+function ui(){$('play').textContent=on?'Pause':t>=LEN?'Replay':'Play';$('big').hidden=on||t>0;$('seek').value=t;$('time').textContent=mmss(t)+' / '+mmss(LEN);let k=0;cues.forEach((c,i)=>{if(t>=c-.01)k=i});btns.forEach((b,i)=>{const v=String(i===k);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)})}
+function paint(){drawFilm(F[0],F[1],F[2],t===0&&!on?POSTER:t);ui()}
+/* the narration is the clock while it plays; without it the film runs on its own */
+function tick(n){if(!on)return;if(last)t=Math.min(LEN,t+Math.min(.1,(n-last)/1000));last=n;if(heard&&!voice.ended&&Math.abs(voice.currentTime-t)>.12)t=Math.min(LEN,voice.currentTime);if(t>=LEN)on=false;paint();if(on)requestAnimationFrame(tick);else voice.pause()}
+function seek(x){t=x;try{voice.currentTime=x}catch{}}
+function go(v){on=v;last=0;heard=false;if(on){if(t>=LEN)t=0;seek(t);voice.muted=!sound;voice.play().then(()=>{heard=on;if(!on)voice.pause()}).catch(()=>{});requestAnimationFrame(tick)}else voice.pause();ui()}
+$('play').addEventListener('click',()=>go(!on));$('big').addEventListener('click',()=>go(true));film.addEventListener('click',()=>go(!on));
+$('snd').addEventListener('click',()=>{sound=!sound;voice.muted=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',String(sound))});
+
+$('seek').addEventListener('input',e=>{const x=+e.target.value;go(false);seek(x);paint()});
+btns.forEach((b,i)=>b.addEventListener('click',()=>{const was=on;seek(cues[i]);paint();if(!was)go(true)}));
+
+
+
+
+/* two aircraft at one scale */
+const KEYS=[...TEN,'b737'],FULL={bv:'Blohm & Voss BV 141',ad1:'NASA AD-1',v173:'Vought V-173 Flying Pancake',col:'SNECMA Coléoptère',ca60:'Caproni Ca.60',gob:'McDonnell XF-85 Goblin',roc:'Stratolaunch Roc',gup:'Super Guppy',km:'Caspian Sea Monster',alb:'Gossamer Albatross',b737:'Boeing 737-800, for comparison'};
+let C,G;for(const id of['a','b']){$(id).innerHTML=KEYS.map(k=>`<option value="${k}">${FULL[k]}</option>`).join('');$(id).addEventListener('change',compare)}$('a').value='gup';$('b').value='alb';
+const m1=x=>x.toFixed(1)+' m';
+function compare(){if(!C)return;const[c,W,H]=C,k=[$('a').value,$('b').value],A=k.map(x=>AIR[x]),p=W*.04,wd=A.map(a=>a===AIR.v173?10.4:a.s),s=Math.min((W-3*p)/(wd[0]+wd[1]),(H-2*p)/Math.max(A[0].l,A[1].l)),free=(W-(wd[0]+wd[1])*s)/3;c.fillStyle='#103760';c.fillRect(0,0,W,H);let x=free;k.forEach((q,i)=>{plane(c,q,x+wd[i]*s/2,H/2,s,{t:.05,ang:45,w:Math.min(2,Math.max(.7,A[i].s*s/60))});x+=wd[i]*s+free});
+  $('cmp').setAttribute('aria-label',`${FULL[k[0]]} and ${FULL[k[1]]} from above, at the same scale`);$('num').innerHTML=k.map(q=>`<div><b>${FULL[q].split(',')[0]}</b>${m1(AIR[q].s)} wide<br>${m1(AIR[q].l)} long</div>`).join('')}
+function wing(){if(!G)return;const[c,W,H]=G,a=+$('ang').value,s=Math.min(W/12,H/13.6),x=W/2,y=H*.47,w=9.85*Math.cos(a*Math.PI/180);c.fillStyle='#0b2c4d';c.fillRect(0,0,W,H);plane(c,'ad1',x,y,s,{ang:a});meas(c,x-w/2*s,H-s*.6,x+w/2*s,H-s*.6,'',16);$('av').textContent=a+'°';$('span').textContent=w.toFixed(1)+' metres';$('say').textContent=a<10?'Straight across: the best position for take-off, landing and slow flight.':a<=45?'Slanted: this cuts drag at high speed, close to the speed of sound. The AD-1 itself was a slow test aircraft, at under 320 km/h.':'Past 45°, the AD-1 handled poorly. Its wing flexed, and moving the nose up or down also made it roll.'}
+$('ang').addEventListener('input',wing);
+
+const TB=[['BV 141','1938','Spotting for the German air force','Another aircraft was chosen, and its engines were needed elsewhere','None left'],['AD-1','1979','Testing a wing that turns in flight','Finished its 79 flights in 1982','Hiller Aviation Museum, California'],['V-173','1942','Flying slowly and using very short runways','Last flew in 1947, as jets took over','Frontiers of Flight Museum, Dallas'],['Coléoptère','1959','Taking off without a runway','Crashed on its ninth free flight','Destroyed'],['Ca.60','1921','Carrying 100 people across the Atlantic','Crashed on its second flight','Parts in the Caproni Museum, Trento'],['XF-85 Goblin','1948','Protecting bombers on long trips','Cancelled in 1949. Refuelling fighters in the air looked better','US Air Force museum, Ohio, and SAC museum, Nebraska'],['Roc','2019','Launching rockets from the air','Now used for hypersonic test flights','Mojave, California'],['Super Guppy','1965','Carrying very large cargo, such as rocket stages','Five were built. Airbus used them before its Beluga','One with NASA, based at El Paso, Texas'],['Caspian Sea Monster','1966','Testing fast, heavy craft that skim the sea','Crashed in 1980, with no deaths','Lost'],['Gossamer Albatross','1979','Winning a £100,000 prize for crossing the Channel by human power','Won it, on 12 June 1979','Smithsonian, near Washington DC']];
+$('tb').innerHTML=TB.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+const w='https://en.wikipedia.org/wiki/';
+$('src').innerHTML='Sources: '+[['BV 141',w+'Blohm_%26_Voss_BV_141'],['BV 141 handling','https://www.historyofwar.org/articles/weapons_blohm_und_voss_bv_141.html'],['AD-1',w+'NASA_AD-1'],['V-173',w+'Vought_V-173'],['V-173 restoration, Smithsonian','https://www.smithsonianmag.com/air-space-magazine/restoration-vought-v-173-7990846/'],['Coléoptère',w+'SNECMA_Col%C3%A9opt%C3%A8re'],['Coléoptère, Smithsonian','https://www.smithsonianmag.com/air-space-magazine/cancelled-vertical-flyer-94957695/'],['Caproni Ca.60',w+'Caproni_Ca.60'],['XF-85',w+'McDonnell_XF-85_Goblin'],['XF-85, US Air Force museum','https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/195800/mcdonnell-xf-85-goblin'],['Roc',w+'Scaled_Composites_Stratolaunch'],['Talon-A flights, August 2026','https://www.aerospacetestinginternational.com/news/stratolaunch-completes-more-than-10-talon-a-hypersonic-flights.html'],['Super Guppy',w+'Aero_Spacelines_Super_Guppy'],['Super Guppy damage, July 2026','https://www.yahoo.com/news/weather-news/articles/nasas-super-guppy-miss-airventure-160000652.html'],['Caspian Sea Monster',w+'Caspian_Sea_Monster'],['Gossamer Albatross',w+'MacCready_Gossamer_Albatross']].map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(', ')+'.';
+function size(){F=fit(film,w=>w>=900?Math.min(w*.5625,Math.max(420,innerHeight*.8)):w>560?w*.86:w*1.55);C=fit($('cmp'),w=>w<520?w*.9:Math.min(w*.5,560));G=fit($('wing'),w=>Math.min(w*.95,480));paint();compare();wing()}
+let lw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;size()}});ro.observe(document.body);
+Promise.all(['600','800','900'].map(w=>document.fonts.load(w+' 20px Overpass'))).then(size).catch(()=>{});
+}
+</script>
+</body>
+</html>

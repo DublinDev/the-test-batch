@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How airspace works</title>
+<meta name="claude:search" content="An illustrated guide to how airspace works, using Ireland and its neighbours as the example. A person drags an aircraft through a side-on slice of the sky to see the airspace class, the rules and who sends a bill, then reads a map of the boundaries, a table of classes A to G and a calculator for en-route charges. Aeronautical chart colours: magenta, blue and pale paper. Also: controlled airspace, flight information regions, overflight fees, aviation explainer.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a2b);--ink:light-dark(#14213a,#eef2f8);--soft:light-dark(#46536b,#b4c0d4);--line:light-dark(#c9d2df,#33435f);
+--g:light-dark(#f6efcf,#4a4527);--c:light-dark(#a9cdf0,#23568c);--a:light-dark(#efb3d4,#86265f);--d:light-dark(#7db1e4,#2f6fb0);
+--mag:light-dark(#b3126f,#ff8cc8);--blue:light-dark(#0b4f9c,#8cc4ff);--field:light-dark(#b3126f,#7a1450);--land:light-dark(#d9d2a6,#5a5633);--sea:light-dark(#e3eef8,#16263f);--free:light-dark(#fff,#1a2740)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(30px,4.5vw,64px) max(4vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.1;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--blue)}
+.soft,figcaption{color:var(--soft)}
+figure{margin:0}figcaption{font-size:15px;margin-top:10px;max-width:80ch}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Overpass,"Helvetica Neue",Arial,sans-serif;fill:var(--ink)}
+header.band{padding-bottom:18px}
+button,select{font:600 16px/1.1 Overpass,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--mag);cursor:pointer}
+#slice{touch-action:none;cursor:crosshair}
+.read{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:8px 32px;padding-top:16px;min-height:150px}
+.read b{display:block;font-size:15px;color:var(--soft);font-weight:600}
+.read strong{font-size:22px;line-height:1.2;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:start}
+.sea{background:var(--sea)}
+.field{background:var(--field);color:#fff}
+.field p{font-size:19px;margin:0}
+dl{margin:0;display:grid;gap:14px}dt{font-weight:700}dd{margin:0;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;font-size:15px;color:var(--soft);font-weight:600}
+td,th{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.k{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:4px;font-weight:800;font-size:20px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+.big{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1.1;display:block;color:var(--mag)}
+label{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-top:14px}
+output{font-variant-numeric:tabular-nums}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:12px;align-items:center;margin:9px 0}
+.bar i{display:block;height:24px;background:var(--c)}.bar.ie i{background:var(--mag)}
+.bar span:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+ul{margin:0;padding-left:1.15em;max-width:68ch}li{margin-bottom:8px}
+.src{font-size:15px}
+@media(max-width:820px){.two,.three{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{grid-template-columns:7.2em minmax(0,1fr) 4.6em;font-size:15px;gap:8px}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-inline-start:-8em;color:var(--soft)}}
+</style>
+</head>
+<body>
+<nav aria-label="Site" style="background:#0a2038;padding:0 max(4vw,16px)"><a href="../index.html" style="display:inline-flex;align-items:center;min-height:44px;color:#fff;font:600 16px Overpass,Arial,sans-serif;text-decoration:none">← All topics</a></nav>
+<header class="band"><div class="in">
+<h1>The class sets the rules. The map decides the bill.</h1>
+<p>Airspace is divided twice over. One set of lines, by height and place, decides what a pilot may do. A separate set, drawn on the map, decides who charges for the flight. Drag the aircraft to see both.</p>
+</div></header>
+
+<section style="padding:0 max(4vw,16px) 34px"><div class="in">
+<div class="chips" role="group" aria-label="Colour the picture by" style="margin-bottom:12px"><button id="mR" aria-pressed="true">Colour by rules</button><button id="mB" aria-pressed="false">Colour by who bills</button></div>
+<figure>
+<svg id="slice" tabindex="0" role="application" aria-label="Side-on slice of the sky from the Atlantic, across Ireland through Dublin, to the Irish Sea. Drag, or use the arrow keys, to move the aircraft."></svg>
+<div class="read" id="read" aria-live="polite"></div>
+<figcaption>A slice looking north along Dublin's latitude. Heights and distances are stretched so the low layers can be seen. The Dublin steps are simplified: the real ones differ by direction. "FL" means flight level, or hundreds of feet on a standard altimeter setting, so FL245 is about 24,500 ft.</figcaption>
+</figure>
+</div></section>
+
+<section class="band sea"><div class="in two">
+<figure>
+<svg id="map" viewBox="0 0 748 714" role="img" aria-label="Map of the airspace Ireland manages. It covers Ireland and reaches west to 15 degrees west, with two extra oceanic areas to the north-west and south. It is far larger than Ireland's sovereign airspace, which ends about 12 nautical miles offshore."></svg>
+<figcaption>Boundaries plotted from the coordinates in Ireland's official flight information publication. The 12-mile line is approximate.</figcaption>
+</figure>
+<div>
+<h2>Sideways, the sky is split into regions</h2>
+<p>A country owns the air above its land and up to 12 nautical miles offshore. Beyond that is international airspace, which nobody owns.</p>
+<p>Someone still has to manage it. By international agreement the world is divided into flight information regions, and each is assigned to a country to run. Ireland's reaches far into the Atlantic, so it provides control, and charges for it, well beyond the air it owns.</p>
+<dl>
+<div><dt>Shannon region</dt><dd>Over Ireland and west to 15° W. Run by AirNav Ireland.</dd></div>
+<div><dt>NOTA and SOTA</dt><dd>Two transition areas, north and south, where Shannon controls flights from FL55 up. They are part of Ireland's charging zone.</dd></div>
+<div><dt>Shanwick</dt><dd>The ocean beyond. The UK's NATS provides the control from Prestwick, and Ireland runs the radio station. Each has its own flat fee.</dd></div>
+<div><dt>Exceptions by agreement</dt><dd>Lines can be swapped for convenience. Above FL245, Scottish controllers handle a corner over Donegal.</dd></div>
+</dl>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Upwards, it is split into classes</h2>
+<p>Seven classes, A to G, are agreed worldwide. A is the strictest and G is the freest. A to E are "controlled". Each country picks which ones to use and where: Ireland uses only A, C and G, while the UK uses A, C, D, E and G.</p>
+<p class="soft">IFR means flying on instruments under a filed plan, as airliners do. VFR means flying by looking outside, as most light aircraft do.</p>
+<table class="stack"><thead><tr><th>Class</th><th>Who may enter</th><th>Clearance needed</th><th>Who controllers keep apart</th><th>Where you meet it</th></tr></thead><tbody id="cls"></tbody></table>
+</div></section>
+
+<section class="band sea"><div class="in">
+<h2>Around airports, the layers stack like an upside-down wedding cake</h2>
+<p>Aircraft need protecting to the ground near the runway, but only higher up further out. So controlled airspace starts at the surface in the middle and rises in steps, leaving free space underneath for everyone else.</p>
+<div class="three" style="margin-top:22px" id="blocks"></div>
+</div></section>
+
+<section class="band field"><div class="in two">
+<h2>There is no "free" class and no "paid" class</h2>
+<p>Charges depend on which country's zone you fly through, how far you go and how heavy you are. Low Class G often costs nothing because the light aircraft there are usually exempt, not because it is Class G.</p>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>A flight can meet three kinds of charge</h2>
+<div class="three" style="margin-top:20px">
+<div><span class="big">€167.75</span><h3>Terminal, at departure</h3><p class="soft">Pays for control around the airport. Based on weight only. This is the 2026 unit rate for Dublin, Shannon and Cork, charged on departures. It is separate from the airport's own landing and passenger fees.</p></div>
+<div><span class="big">€32.90</span><h3>En route, per country crossed</h3><p class="soft">Based on distance and weight. This is Ireland's unit rate from 1 January 2027, down from €34.70 in 2026. EUROCONTROL in Brussels collects for its member states, so the airline deals with one biller.</p></div>
+<div><span class="big">£99.77 + €46</span><h3>Oceanic, flat per crossing</h3><p class="soft">For Shanwick, whatever the size of aircraft. The UK takes £60.07 for control and £39.70 for satellite tracking (2026 rates). Ireland takes €46 for radio from 1 January 2027.</p></div>
+</div>
+</div></section>
+
+<section class="band sea"><div class="in two">
+<div>
+<h2>Same aircraft, same distance, very different bills</h2>
+<p>En-route charge = (km ÷ 100) × √(tonnes ÷ 50) × the country's unit rate.</p>
+<p class="soft">Weight is the aircraft's certified maximum, not what it weighs that day. Distance is the straight line between the points where it enters and leaves the zone, less 20 km for a take-off or landing there. Doubling the weight adds only about 41%.</p>
+<label for="ac">Aircraft</label>
+<select id="ac" style="width:100%;margin-top:6px"></select>
+<label for="km">Distance flown in the zone<output id="okm"></output></label>
+<input type="range" id="km" min="50" max="1200" step="10" value="500">
+<p id="term" style="margin-top:10px"></p>
+</div>
+<div><div id="bars"></div><p class="soft" style="font-size:15px;margin-top:14px">Overflight with no take-off or landing in the zone. Rates from 1 January 2027, including EUROCONTROL's administration charge. Rates outside the euro area are adjusted monthly.</p></div>
+</div></section>
+
+<section class="band"><div class="in two">
+<div>
+<h2>Who does not pay</h2>
+<ul>
+<li><b>Always exempt en route:</b> aircraft under 2 tonnes, and authorised search and rescue flights.</li>
+<li><b>Each country may choose to exempt:</b> flights made only under VFR, military, training, humanitarian, police and customs flights, round trips back to the same airfield, and official state flights.</li>
+<li><b>In the UK,</b> the VFR exemption stops at 5.7 tonnes.</li>
+<li><b>Paying for permission is not allowed.</b> The Chicago Convention bars charges made solely for the right to cross a country. The fee has to be for a service.</li>
+</ul>
+</div>
+<div>
+<h2>Elsewhere it works differently</h2>
+<p>The United States bills only flights that cross its airspace without taking off or landing there: $61.75 per 100 nautical miles over land and $26.51 over ocean. Weight does not matter.</p>
+<p>Its classes differ too. Class A generally starts at 18,000 ft, and it uses A, B, C, D, E and G.</p>
+</div>
+</div></section>
+
+<section class="band sea"><div class="in two">
+<div>
+<h2>What to treat with care</h2>
+<ul>
+<li>The top of airspace has no agreed legal limit. 100 km is a common convention for where space begins.</li>
+<li>Ireland lists its region between FL75 and FL245 as "Class C/A". The slice shows it as C, and shows A only in the oceanic areas where the publication is specific.</li>
+<li>I could not confirm from the current exemptions table whether Ireland exempts VFR flights over 2 tonnes. Its 1989 rules did.</li>
+<li>This is for understanding, not for flight planning.</li>
+</ul>
+</div>
+<div class="src">
+<h2>Sources</h2>
+<ul id="src"></ul>
+<p class="soft">Checked 23 December 2026.</p>
+</div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),GEO={"ie": "M330.4 335.2L330.2 336.9L327.5 334.8L326.2 332.4L318.8 331.3L321.9 329.0L323.4 329.7L328.6 329.8L330.1 330.8L330.4 335.2ZM430.0 264.5L424.2 268.3L423.3 269.8L421.7 275.7L421.5 277.4L419.7 280.5L417.9 283.9L415.9 285.3L412.8 286.3L411.1 287.4L408.9 286.8L406.1 286.9L404.8 288.1L404.8 289.0L405.7 290.0L408.1 291.6L410.8 293.1L410.5 294.3L409.0 295.7L399.9 299.3L397.2 301.4L396.2 302.8L397.2 305.1L404.5 312.2L405.7 313.0L406.8 317.1L413.2 318.8L415.9 321.4L418.1 322.0L423.1 321.8L425.0 322.7L426.2 322.0L426.8 320.6L431.0 317.2L432.3 315.6L431.5 313.5L430.6 311.9L433.1 308.7L436.2 305.5L437.7 305.6L440.3 307.5L442.5 310.3L442.8 312.4L443.2 313.9L445.2 317.1L446.5 318.3L450.1 318.9L450.9 320.2L450.3 324.9L450.8 326.5L454.5 326.6L458.4 326.2L459.8 326.4L461.2 325.4L463.4 324.3L466.5 324.7L468.1 326.8L468.8 329.0L466.1 329.8L463.3 329.3L461.9 330.8L461.8 333.5L462.8 337.1L464.6 339.6L466.1 345.3L467.4 351.5L469.3 355.3L469.7 360.1L469.4 362.4L469.8 366.5L469.0 368.0L469.6 371.9L471.9 380.0L472.9 384.5L473.5 394.4L471.9 398.1L469.7 401.6L468.3 405.7L467.2 410.2L466.6 417.4L461.9 425.9L459.9 428.0L457.6 429.3L462.6 435.2L458.5 437.8L454.0 438.7L449.0 437.2L445.9 437.4L443.1 439.3L442.0 440.4L441.1 439.9L439.2 435.0L437.9 440.0L435.0 441.6L430.1 441.3L421.9 442.6L418.8 444.1L417.4 446.3L416.5 448.9L415.2 450.4L413.7 451.2L407.4 453.1L406.2 453.9L403.2 458.1L399.4 460.5L396.2 461.2L393.4 458.8L392.2 457.3L390.9 456.6L386.6 456.7L387.9 457.4L388.8 459.1L389.3 462.4L388.8 465.6L386.6 467.3L384.1 467.6L380.0 470.9L374.7 471.8L371.8 474.9L354.2 480.1L353.2 480.2L350.7 478.8L348.1 478.3L345.5 478.7L338.1 481.6L334.5 481.0L339.1 473.8L345.2 470.1L345.8 469.1L343.8 468.6L332.2 471.2L328.1 473.3L324.1 474.0L326.0 470.7L331.2 466.2L334.0 464.0L335.7 463.2L337.6 460.5L343.1 457.5L325.4 463.7L320.8 463.0L319.7 461.3L316.1 462.1L314.7 457.9L320.0 451.5L323.2 448.8L326.9 447.3L330.5 445.2L331.8 442.6L330.1 441.8L319.4 442.5L314.3 441.9L314.5 439.9L315.5 437.6L320.8 433.7L323.7 433.1L326.2 433.4L328.8 434.4L330.8 435.7L336.8 435.0L334.3 432.5L333.9 427.5L331.9 425.8L334.4 423.4L337.2 422.0L341.9 417.2L343.6 416.4L352.9 415.3L363.0 412.7L372.9 409.2L367.8 407.3L365.4 404.7L361.4 409.9L358.6 411.9L350.6 413.0L348.1 412.4L344.5 410.8L343.4 411.4L342.4 412.6L337.1 415.2L331.5 415.8L338.0 411.1L346.2 403.1L348.0 400.6L350.6 396.2L349.8 394.3L348.1 393.2L354.1 384.1L356.2 382.5L360.0 382.2L362.8 380.8L364.0 380.8L365.1 380.3L367.6 377.6L363.8 375.9L359.9 375.0L347.8 375.9L346.2 375.7L344.7 374.9L343.8 373.7L343.0 370.6L342.2 369.9L339.4 369.9L336.7 370.9L334.9 370.8L333.0 369.4L336.0 366.3L332.2 365.6L328.4 366.2L325.2 365.2L325.1 363.3L326.5 361.3L324.6 359.4L324.2 357.1L326.2 355.9L328.5 356.3L332.9 354.6L338.7 353.7L333.8 352.0L331.8 350.5L331.7 348.3L332.1 346.4L337.8 343.1L343.9 341.7L343.4 339.5L343.9 337.2L337.7 336.5L331.6 338.2L332.3 333.7L333.7 329.7L334.0 327.1L333.7 324.3L330.9 325.5L330.6 321.5L329.3 318.8L325.1 320.7L325.2 317.1L326.4 314.5L328.6 313.4L330.8 313.9L334.9 313.9L338.8 312.0L344.5 311.5L353.5 312.1L359.7 317.4L361.3 316.5L363.7 313.1L364.9 312.7L374.2 314.2L380.0 316.1L381.6 315.5L380.8 311.8L378.8 309.2L381.3 305.8L384.3 303.5L386.3 302.3L391.0 300.9L393.1 299.6L394.5 295.2L396.6 291.6L384.8 293.4L373.6 289.1L375.4 286.1L377.8 284.3L381.9 283.0L382.2 281.4L384.3 280.1L387.7 276.6L386.5 272.1L387.1 268.8L389.6 266.6L390.4 263.5L391.5 261.2L396.5 260.4L401.3 258.3L403.0 258.5L408.7 258.0L410.6 258.9L410.2 255.1L413.7 254.6L415.0 255.4L415.6 258.0L417.2 259.7L417.7 262.7L416.6 264.9L414.8 266.7L416.5 268.5L414.0 271.7L416.7 270.4L420.5 267.2L420.3 264.6L419.7 261.3L418.6 258.4L419.1 255.1L421.3 253.1L427.0 252.1L424.6 248.4L426.7 248.1L429.0 248.8L432.3 251.7L435.8 253.9L439.4 255.7L435.9 259.3L431.7 261.8L430.0 264.5Z", "uk": "M596.1 472.6L593.4 475.1L584.8 477.7L581.1 480.3L574.6 486.1L573.3 486.6L563.5 485.2L556.2 477.6L551.5 474.5L549.6 474.1L547.6 475.1L543.3 476.0L538.9 475.9L541.2 472.4L544.2 470.4L537.4 469.0L535.5 468.0L533.4 465.5L528.1 465.1L525.6 465.7L521.3 469.0L514.6 472.4L506.4 467.6L504.9 465.6L504.9 461.5L503.7 458.3L501.4 457.2L504.3 453.0L507.8 450.2L515.4 447.5L527.0 440.9L533.5 438.2L539.6 433.4L542.0 430.4L543.9 426.4L545.7 421.5L548.2 417.5L545.7 416.5L544.6 413.5L544.9 410.5L546.1 407.8L545.0 404.4L543.2 400.8L543.3 398.0L543.8 395.1L539.1 395.2L534.5 396.2L530.3 398.3L526.2 401.1L522.6 401.6L522.6 399.4L524.2 396.5L528.3 392.5L532.7 389.2L534.3 386.6L535.5 383.7L537.7 381.3L543.4 376.9L554.5 371.8L556.1 371.5L560.4 372.1L564.7 371.4L568.4 369.6L572.1 369.2L580.4 374.4L578.0 366.3L581.6 364.4L587.0 371.7L589.0 372.4L593.1 371.4L591.5 370.2L589.6 370.1L587.2 369.0L585.1 366.6L581.6 359.2L581.8 354.8L584.2 350.2L586.7 346.0L584.6 345.2L582.8 343.6L582.3 339.4L583.0 335.6L587.7 332.4L589.0 327.4L589.6 321.9L588.8 319.4L584.2 319.8L582.0 320.8L580.0 322.4L577.9 322.3L572.3 316.3L569.0 311.7L563.2 301.9L562.4 296.1L567.0 283.6L574.2 275.6L582.7 272.8L581.0 272.3L568.2 272.2L563.9 273.2L560.0 276.4L557.7 277.4L555.4 277.8L553.3 279.4L551.2 281.7L549.0 283.1L544.7 282.8L542.6 283.2L541.1 281.9L539.9 279.8L538.3 279.2L536.4 279.9L532.5 282.8L528.6 284.5L523.9 282.7L517.6 279.2L516.4 280.5L515.0 283.7L514.2 288.6L509.8 284.3L506.1 278.5L504.8 274.9L504.7 270.8L506.7 269.3L509.0 270.7L512.3 261.0L518.9 248.4L521.2 244.7L522.8 239.9L522.5 236.8L521.1 234.1L514.9 228.1L515.0 223.1L515.7 217.6L517.3 214.2L518.1 213.6L526.2 213.7L523.0 212.0L516.7 206.9L516.8 205.1L518.3 200.5L517.6 201.0L516.2 203.1L513.7 208.3L512.1 209.5L507.6 210.8L506.8 213.3L506.1 214.0L503.9 214.3L503.2 216.7L502.7 216.8L502.0 214.2L502.0 210.0L502.9 206.1L504.6 203.0L511.1 196.0L507.9 198.2L500.7 204.6L497.0 208.8L496.0 210.3L495.7 211.5L495.7 212.9L497.4 220.3L496.9 223.8L490.7 246.6L489.5 248.9L488.4 250.1L487.4 250.4L484.3 250.0L483.0 248.2L483.0 246.3L483.5 243.4L486.1 232.6L487.3 229.6L488.9 226.8L492.6 221.9L492.5 221.5L490.1 222.5L489.0 222.2L488.3 221.2L488.8 206.7L490.7 201.9L491.5 195.0L493.2 189.0L495.2 184.7L496.7 179.1L499.0 176.6L499.6 172.9L502.1 168.8L504.1 164.5L503.1 164.9L490.4 176.1L487.2 178.1L482.8 177.5L479.4 176.3L476.8 173.7L475.6 168.6L472.4 168.5L469.6 167.6L469.7 166.9L473.2 164.2L479.0 163.2L484.3 158.8L479.6 155.8L480.0 154.9L484.1 152.4L489.4 143.9L490.5 136.0L488.0 132.4L487.0 130.0L482.0 127.3L481.1 123.8L481.7 121.9L483.4 120.0L485.9 118.6L489.8 117.2L486.2 115.7L484.9 113.9L483.9 111.4L483.8 109.9L485.6 103.3L486.7 100.6L488.8 97.1L498.3 97.3L499.3 95.8L500.4 95.7L505.3 97.1L504.5 95.6L496.6 87.4L495.9 85.8L498.2 81.4L498.3 79.4L498.0 77.3L498.7 75.7L501.2 74.9L508.8 75.0L510.7 74.2L509.8 72.1L508.1 69.3L507.7 66.9L508.1 64.8L508.2 60.6L508.6 58.8L510.4 56.0L511.9 55.2L513.7 54.7L517.9 55.6L519.5 56.7L521.4 59.4L522.7 59.2L528.0 56.3L529.5 55.9L531.7 59.2L540.6 56.6L552.6 55.4L559.8 53.6L567.4 53.0L574.5 51.0L582.1 51.9L582.3 53.1L581.9 54.7L580.0 59.1L580.3 64.0L579.9 65.5L579.0 67.3L576.2 70.7L569.0 75.6L555.7 86.9L547.9 92.5L546.8 95.1L546.2 98.9L550.9 99.6L552.7 100.9L551.6 102.8L544.6 109.4L542.6 115.3L547.9 115.1L552.3 114.0L561.1 110.3L569.3 107.5L573.2 107.4L580.9 109.6L582.7 109.7L585.9 108.6L589.2 108.5L611.6 109.1L617.8 107.9L621.9 109.4L625.3 113.3L628.6 120.4L628.5 121.6L626.5 124.8L622.9 128.9L619.8 134.5L618.8 137.5L618.2 140.8L617.2 143.8L611.0 158.2L604.9 166.2L602.2 171.8L598.9 176.3L595.6 179.1L592.2 181.0L582.3 183.0L579.5 184.5L576.2 187.0L572.7 188.2L576.8 188.0L580.8 186.7L588.2 186.1L596.7 190.9L595.9 194.8L592.5 197.9L584.7 198.4L577.5 205.2L574.2 207.3L570.8 208.3L566.5 208.0L558.6 206.2L555.2 204.3L558.3 207.4L561.8 209.0L582.2 212.9L583.4 212.5L590.0 208.4L598.6 208.4L615.1 215.8L619.9 221.5L626.7 229.7L630.4 232.9L633.1 235.8L634.7 240.1L637.9 254.4L641.6 268.4L646.4 283.6L648.5 287.8L651.4 290.7L665.8 297.5L669.0 299.8L674.6 306.3L680.0 313.2L685.0 318.6L690.4 322.9L687.8 325.2L686.0 328.7L687.3 333.5L689.5 338.1L693.9 345.4L697.7 353.4L696.3 352.2L694.8 351.6L692.8 351.8L690.8 351.4L687.2 348.9L683.6 345.8L676.7 347.0L672.8 346.5L669.4 346.6L675.8 348.3L682.8 348.5L698.2 361.9L703.4 369.9L706.5 380.4L704.4 385.1L701.1 388.2L698.0 391.7L695.2 395.7L703.7 401.5L705.6 401.3L707.4 400.5L709.3 398.5L712.3 393.7L713.9 392.0L719.2 391.4L723.7 391.7L728.1 392.8L732.0 392.5L739.9 394.5L743.9 396.4L748.2 400.0L748.2 447.0L745.1 450.3L741.6 452.6L740.1 451.6L738.5 451.7L738.3 453.1L740.0 455.9L740.0 459.3L736.9 461.8L733.7 462.9L728.4 461.5L721.0 466.2L726.3 468.6L727.4 471.2L726.0 475.7L722.7 477.7L719.0 478.6L715.2 478.8L712.0 479.9L709.0 482.1L712.8 480.9L715.4 481.9L717.1 485.7L718.6 486.8L726.0 488.4L730.5 488.4L739.4 487.5L743.6 487.5L745.1 488.2L745.2 491.3L744.5 499.1L743.3 500.7L731.6 507.2L729.2 511.7L728.5 514.4L721.7 514.0L718.5 516.9L712.9 518.8L708.6 520.8L704.4 523.4L701.0 524.2L686.1 521.1L677.0 521.4L664.8 524.1L661.7 523.6L657.0 521.1L652.2 519.3L646.6 518.6L641.8 516.2L644.8 520.8L638.1 525.2L635.1 526.0L631.9 525.9L625.4 527.1L619.4 526.5L620.3 529.6L621.9 532.3L620.6 533.5L619.2 533.8L607.7 531.8L606.1 532.1L604.7 534.0L600.5 533.0L596.5 529.8L592.1 527.7L587.6 526.7L584.0 527.0L569.2 532.1L566.3 537.1L564.8 544.3L562.7 550.7L559.2 555.6L555.0 556.2L551.1 552.8L543.7 549.1L541.2 546.6L540.4 546.4L539.6 547.3L536.7 548.5L533.6 548.5L529.0 549.5L520.9 552.6L517.7 554.6L510.7 560.4L509.2 561.9L506.7 567.7L502.8 568.7L499.2 565.0L495.2 563.7L490.9 565.0L488.3 567.0L487.1 565.4L487.0 562.1L490.2 558.2L498.5 555.2L505.8 547.6L509.4 542.9L510.8 540.3L512.6 538.6L514.9 538.0L516.1 535.1L526.2 523.4L527.1 520.7L527.6 516.0L528.4 511.4L536.7 508.4L540.6 498.7L541.7 497.9L553.3 496.1L561.8 496.3L570.3 498.2L574.7 498.4L579.0 497.7L582.5 495.1L588.3 485.7L591.6 481.5L595.4 477.8L599.0 473.5L604.7 465.6L600.8 468.3L596.1 472.6ZM540.3 370.7L541.8 371.8L545.7 371.7L544.4 374.1L540.2 376.9L537.3 379.7L533.9 381.9L532.2 379.3L530.3 379.4L527.3 374.4L526.8 366.8L530.6 364.8L536.0 365.0L540.3 370.7ZM600.5 16.1L596.3 16.2L598.5 12.6L600.9 11.8L605.6 12.1L604.8 13.7L600.5 16.1ZM578.0 42.3L575.9 43.1L573.8 43.1L570.6 39.6L569.4 37.1L569.6 35.4L571.0 34.9L574.1 35.7L575.7 38.6L575.9 40.4L576.3 41.2L578.2 41.9L578.0 42.3ZM586.6 45.5L586.2 45.7L584.9 44.6L582.7 40.6L586.1 39.9L587.8 40.3L587.2 42.0L586.6 45.5ZM581.9 28.2L581.4 29.7L584.2 29.7L588.2 30.9L590.6 31.1L592.7 32.7L591.6 35.6L590.3 36.4L589.0 36.6L584.2 33.6L577.9 34.9L576.7 34.5L575.8 33.7L575.5 32.7L575.5 30.6L575.2 30.0L572.9 32.0L571.9 31.7L571.3 30.8L571.1 28.9L571.3 26.1L572.7 22.2L574.9 21.4L578.3 21.8L582.1 24.1L583.3 25.4L583.3 26.5L581.9 28.2ZM593.9 18.8L590.7 20.3L589.4 19.1L589.1 15.2L585.3 13.5L583.5 12.5L582.1 10.6L582.5 10.0L584.9 9.2L589.1 12.7L590.8 15.6L593.8 16.4L594.2 16.8L593.9 18.8ZM452.3 174.9L450.2 175.2L450.1 174.4L453.7 170.3L456.0 169.7L456.8 170.1L455.2 172.4L452.3 174.9ZM507.2 243.1L502.6 243.1L500.9 242.6L498.9 241.1L496.7 232.9L497.5 230.0L498.4 228.6L499.4 227.4L501.8 227.0L504.2 228.5L505.1 230.0L507.2 235.6L507.5 240.3L507.2 243.1ZM482.6 189.3L468.1 192.7L463.1 192.4L462.6 190.7L463.6 189.7L467.8 188.6L469.4 180.6L463.2 176.9L462.8 175.8L463.3 174.1L464.0 173.3L467.9 171.4L469.5 171.0L470.8 171.3L473.4 173.4L476.4 177.9L480.5 178.6L483.2 180.6L482.6 189.3ZM469.8 214.2L471.1 221.9L472.4 226.6L472.5 228.3L471.3 230.5L465.3 233.6L463.4 233.6L463.3 232.9L464.6 229.8L463.5 226.3L464.0 223.6L463.5 223.2L462.3 223.5L458.0 227.7L456.6 228.2L456.4 227.3L457.5 223.9L457.6 221.5L458.2 220.1L459.4 218.7L460.8 217.7L461.9 217.6L463.1 218.6L466.6 215.7L469.8 214.2ZM475.6 221.1L474.8 221.8L473.0 221.6L472.3 220.6L471.9 219.1L471.9 216.4L473.0 214.5L477.7 211.5L475.6 210.5L475.5 209.7L476.7 207.3L481.8 203.5L483.2 202.8L484.5 202.9L481.9 209.7L475.6 221.1ZM467.2 68.2L462.6 78.7L460.8 78.9L459.2 81.5L454.3 84.4L458.6 84.5L459.8 85.4L459.8 87.5L459.0 88.7L453.4 93.5L449.6 95.3L445.4 100.3L443.3 100.4L441.3 103.6L439.6 105.0L438.6 105.0L437.5 104.3L435.0 101.2L439.6 98.1L440.0 96.4L443.2 94.6L443.0 94.0L437.9 91.5L435.9 89.8L436.1 88.9L438.5 87.0L437.4 86.7L436.6 85.7L435.2 85.3L434.8 84.3L434.5 81.7L434.9 79.1L436.4 77.9L437.0 76.7L437.6 76.3L439.8 76.9L442.2 79.0L444.9 78.2L448.0 78.6L448.0 78.1L445.7 73.0L446.2 71.9L447.4 70.7L454.6 67.0L463.7 60.8L465.8 59.8L466.5 60.7L467.4 63.9L467.2 68.2ZM464.3 152.1L463.2 152.9L461.9 152.7L460.5 151.7L458.7 148.9L462.7 147.0L464.3 148.1L465.0 149.4L465.0 150.9L464.3 152.1ZM469.2 119.7L469.2 122.4L468.5 125.5L469.4 128.8L469.6 131.1L471.1 131.9L472.0 133.0L478.9 134.2L485.2 133.9L486.5 134.8L486.6 136.4L485.6 138.1L482.0 141.2L477.6 146.2L476.4 147.3L475.0 147.3L474.0 146.9L473.2 137.9L468.6 139.1L464.8 138.9L462.7 137.9L461.3 135.8L458.4 130.4L449.8 128.2L447.4 125.3L446.7 123.5L447.0 122.5L448.8 120.3L451.0 121.0L452.4 120.6L453.2 119.6L453.2 118.8L452.0 116.8L452.0 116.2L460.7 113.8L461.4 110.0L463.3 109.7L465.5 110.9L468.4 114.9L469.2 119.7ZM430.5 109.0L434.6 112.4L431.3 118.0L426.3 118.0L419.2 113.9L419.2 113.0L419.8 111.8L420.8 110.8L421.9 110.6L423.7 111.3L426.1 110.2L428.1 110.6L430.5 109.0ZM428.9 143.1L427.3 143.4L425.3 143.1L424.1 142.2L422.8 138.5L422.6 136.2L423.1 132.1L423.0 127.1L427.2 127.0L428.2 127.7L429.0 142.4L428.9 143.1ZM422.8 152.1L419.6 152.9L418.4 152.4L418.2 151.7L418.9 149.6L421.4 148.9L423.2 150.0L423.4 151.0L422.8 152.1ZM466.5 324.7L463.4 324.3L461.2 325.4L459.8 326.4L458.4 326.2L454.5 326.6L450.8 326.5L450.3 324.9L450.9 320.2L450.1 318.9L446.5 318.3L445.2 317.1L443.2 313.9L442.8 312.4L442.5 310.3L440.3 307.5L437.7 305.6L436.2 305.5L433.1 308.7L430.6 311.9L431.5 313.5L432.3 315.6L431.0 317.2L426.8 320.6L426.2 322.0L425.0 322.7L423.1 321.8L418.1 322.0L415.9 321.4L413.2 318.8L406.8 317.1L405.7 313.0L404.5 312.2L397.2 305.1L396.2 302.8L397.2 301.4L399.9 299.3L409.0 295.7L410.5 294.3L410.8 293.1L408.1 291.6L405.7 290.0L404.8 289.0L404.8 288.1L406.1 286.9L408.9 286.8L411.1 287.4L412.8 286.3L415.9 285.3L417.9 283.9L419.7 280.5L421.5 277.4L421.7 275.7L423.3 269.8L424.2 268.3L430.0 264.5L431.5 266.6L434.3 267.1L436.9 265.2L439.9 259.0L442.1 258.7L444.4 259.2L449.0 258.4L457.2 255.5L460.8 255.5L466.0 257.0L469.8 257.0L473.2 261.3L475.0 268.2L479.3 275.0L484.8 281.0L485.1 284.6L483.1 286.5L478.9 288.9L478.9 291.5L481.7 290.2L484.0 289.6L489.7 290.2L491.7 292.8L493.1 296.8L493.8 300.0L493.3 303.5L491.8 302.4L490.2 299.2L488.5 297.8L486.5 297.0L487.4 301.3L487.1 307.1L487.9 307.6L490.6 307.7L488.9 313.6L485.2 315.2L480.8 315.8L479.8 317.9L479.0 320.6L476.8 324.7L473.8 326.9L470.1 326.5L466.5 324.7ZM654.6 528.6L651.5 530.7L650.6 533.1L649.8 534.0L647.8 534.7L645.8 534.7L638.2 529.8L636.4 530.0L638.2 527.8L642.9 526.0L645.6 523.6L651.7 525.9L654.6 528.6ZM532.5 318.9L525.1 326.5L522.1 325.1L519.5 325.8L518.8 325.6L520.3 322.9L522.0 316.5L525.1 314.0L528.9 307.4L532.0 305.6L533.1 305.8L533.7 306.4L535.2 313.9L533.2 316.5L532.5 318.9Z", "fr": "M748.2 714.0L593.7 714.0L593.7 713.9L591.8 712.5L589.1 713.1L585.3 713.9L581.7 712.7L578.2 708.3L575.9 708.4L574.3 708.9L572.0 707.2L569.5 706.8L567.8 707.3L565.5 704.8L551.1 699.7L544.9 699.1L539.2 701.4L536.1 700.6L533.8 697.4L531.9 691.9L522.7 687.6L524.5 684.9L528.8 684.2L533.7 682.3L535.5 679.8L531.6 676.9L528.8 676.2L527.6 675.2L526.4 672.6L528.1 671.4L529.3 672.0L532.8 672.4L538.7 671.8L536.5 669.2L534.2 668.6L533.1 667.9L528.3 667.7L526.2 668.5L521.2 668.2L520.2 665.4L519.7 663.0L521.2 657.6L528.1 652.8L545.4 647.5L552.8 648.3L557.9 647.4L564.1 644.1L566.8 641.2L575.6 639.6L583.9 642.6L591.6 653.9L595.2 657.8L604.2 651.1L617.6 651.3L620.4 655.1L621.5 651.9L623.9 648.2L625.9 649.9L626.9 652.2L641.0 651.5L643.3 650.8L639.5 648.1L636.4 641.7L635.7 617.9L631.8 611.2L627.3 600.6L625.2 594.3L625.0 592.1L625.7 589.0L631.3 589.1L635.5 589.9L643.7 587.6L647.6 589.2L647.3 594.1L648.5 600.3L649.9 603.3L651.9 606.7L658.5 606.4L665.6 608.4L674.5 608.7L687.5 612.2L693.1 610.2L698.5 605.9L708.7 603.1L709.5 601.6L703.6 602.2L698.2 599.5L697.5 596.5L698.1 593.9L700.3 587.8L716.0 578.2L727.2 575.4L739.0 570.1L744.9 564.7L748.2 558.6Z"};
+// ---- slice ----
+// x: 0..1000 stretched. Ocean 0-190 | Shannon 190-900 | UK 900-1000. Dublin at 700.
+// heights in feet mapped piecewise so the low layers are legible
+const H=[[0,0],[1500,.09],[2500,.15],[5000,.25],[7500,.35],[24500,.62],[66000,.88],[80000,1]];
+const lerp=(t,v,i,o)=>{for(let k=1;k<t.length;k++)if(v<=t[k][i]){const a=t[k-1],b=t[k];return a[o]+(v-a[i])/(b[i]-a[i])*(b[o]-a[o])}return t[t.length-1][o]};
+const VB={w:1000,h:560},top=14,gnd=506,Y=f=>gnd-lerp(H,f,0,1)*(gnd-top),F=y=>lerp(H,(gnd-y)/(gnd-top),1,0);
+const DUB=700;
+// zones: x0,x1,floor,ceiling,class,name,biller
+const Z=[
+ [0,190,0,5500,'G','Below Shanwick','sh'],[0,190,5500,80000,'A','Shanwick oceanic','sh'],
+ [190,900,0,7500,'G','Open airspace','ie'],[190,900,7500,24500,'C','Shannon region, lower','ie'],[190,900,24500,66000,'C','Shannon region, upper','ie'],[190,900,66000,80000,'G','Above FL660','ie'],
+ [900,1000,0,80000,'?','UK airspace','uk'],
+ [560,840,5000,7500,'C','Dublin control area','ie'],[605,795,2500,5000,'C','Dublin control area','ie'],[645,755,1500,2500,'C','Dublin control area','ie'],[645,755,2500,5000,'C','Dublin control area','ie'],[668,732,0,5000,'C','Dublin control zone','ie']];
+const at=(x,f)=>{let r=Z[0];for(const z of Z)if(x>=z[0]&&x<=z[1]&&f>=z[2]&&f<=z[3])r=z;return r};
+const col={G:'var(--g)',C:'var(--c)',A:'var(--a)','?':'var(--free)'},bcol={ie:'var(--c)',sh:'var(--a)',uk:'var(--g)'};
+let mode='rules',px=520,pf=36000;
+const T=(x,y,s,o='')=>`<text x="${x}" y="${y}" font-size="${small?26:15}" ${o}>${s}</text>`;
+let small=false;
+function draw(){
+ small=$('slice').clientWidth<620;
+ const L=small?92:76;
+ const vw=VB.w+L;$('slice').setAttribute('viewBox',`${-L} 0 ${vw} ${VB.h}`);
+ const fill=z=>mode==='rules'?col[z[4]]:bcol[z[6]];
+ let s='<defs><pattern id="ht" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V12" stroke="var(--line)" stroke-width="2"/></pattern></defs>';
+ for(const z of Z){const y=Y(z[3]),h=Y(z[2])-y;s+=`<rect x="${z[0]}" y="${y}" width="${z[1]-z[0]+.5}" height="${h+.5}" fill="${fill(z)}"/>`;if(z[4]==='?'&&mode==='rules')s+=`<rect x="${z[0]}" y="${y}" width="${z[1]-z[0]}" height="${h}" fill="url(#ht)"/>`}
+ // Dublin stepped outline
+ const st=`M560 ${Y(7500)}V${Y(5000)}H605V${Y(2500)}H645V${Y(1500)}H668V${gnd}M732 ${gnd}V${Y(1500)}H755V${Y(2500)}H795V${Y(5000)}H840V${Y(7500)}`;
+ s+=`<path d="${st}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
+ for(const f of[7500,24500,66000])s+=`<path d="M190 ${Y(f)}H${f===7500?560:900}${f===7500?`M840 ${Y(f)}H900`:''}" stroke="var(--blue)" stroke-width="${f===24500?1.2:2}" ${f===24500?'stroke-dasharray="7 6"':''} fill="none"/>`;
+ s+=`<path d="M0 ${Y(5500)}H190" stroke="var(--mag)" stroke-width="2"/><path d="M190 ${top}V${gnd}M900 ${top}V${gnd}" stroke="var(--ink)" stroke-width="2.5"/>`;
+ // ground
+ s+=`<rect x="0" y="${gnd}" width="1000" height="54" fill="var(--sea)"/><path d="M330 ${gnd}C350 ${gnd-20} 372 ${gnd-14} 392 ${gnd-4}S470 ${gnd-9} 520 ${gnd-3}S600 ${gnd-6} 640 ${gnd}H745V560H330Z" fill="var(--land)"/><path d="M684 ${gnd-1}h32" stroke="var(--ink)" stroke-width="5"/>`;
+ const fs=small?24:15;
+ const t=(x,y,m,a='middle',w=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" font-weight="${w}">${m}</text>`;
+ s+=t(95,540,'Atlantic')+t(small?480:480,540,'Ireland')+t(700,540,'Dublin')+t(small?915:900,540,'Irish Sea');
+ // left axis
+ for(const[f,m]of(small?[[7500,'FL75'],[24500,'FL245'],[66000,'FL660']]:[[1500,'1,500 ft'],[2500,'2,500 ft'],[5000,'5,000 ft'],[7500,'FL75'],[24500,'FL245'],[66000,'FL660']]))s+=t(-8,Y(f)+5,m,'end',400);
+ s+=t(-8,gnd+5,small?'0':'Ground','end',400);
+ // labels
+ const mid=(a,b)=>(Y(a)+Y(b))/2+5;
+ if(mode==='rules'){
+  s+=t(95,mid(24500,66000),'Class A','middle',800)+t(95,mid(24500,66000)+fs*1.25,'Shanwick')+t(95,mid(0,5500),'Class G');
+  s+=t(375,mid(24500,66000)+30,'Class C, upper','middle',800)+t(375,mid(7500,24500),'Class C, lower','middle',800)+t(375,mid(0,7500),'Class G','middle',800)+t(small?545:545,mid(66000,80000),'Class G');
+  if(!small)s+=t(700,mid(2500,5000),'Dublin','middle',700)+t(700,mid(5000,7500),'Class C steps','middle',700);
+ }else{
+  s+=t(95,mid(24500,66000),'Flat fees','middle',800)+t(95,mid(24500,66000)+fs*1.25,'UK + Ireland');
+  s+=t(375,mid(7500,24500)-8,'Ireland bills','middle',800)+t(375,mid(7500,24500)-8+fs*1.25,'at every height');
+ }
+ s+=t(950,mid(24500,66000),mode==='rules'?'UK':'UK','middle',800)+(mode==='rules'?t(950,mid(24500,66000)+fs*1.25,'own'):t(950,mid(24500,66000)+fs*1.25,'bills'))+(mode==='rules'?t(950,mid(24500,66000)+fs*2.5,'classes'):'');
+ // aircraft
+ const y=Y(pf),k=small?1.7:1.15;
+ s+=`<path d="M${px} ${y}V${gnd}" stroke="var(--mag)" stroke-width="1.5" stroke-dasharray="3 5"/><g transform="translate(${px} ${y}) scale(${k})"><circle r="25" fill="var(--bg)" stroke="var(--mag)" stroke-width="2.5"/><path d="M-17 -8L-12 -2H-2L-8 -13H-4L6 -2H12C17 -2 19 0 19 1.5S17 5 12 5H-11C-15 5 -17 2 -17 -1ZM-3 5H4L-4 13H-8Z" fill="var(--mag)"/></g>`;
+ $('slice').innerHTML=s;read();
+}
+const RULE={A:['IFR only. No visual flying.','Needed by everyone','Everyone from everyone'],C:['IFR and VFR','Needed by everyone','Airliners from everyone. Visual flights only from airliners'],G:['IFR and VFR','Not needed','Nobody. Pilots look out for themselves']};
+const BILL={ie:['Ireland','Distance × weight, whatever the height, plus a terminal charge on departure from Dublin. Light aircraft under 2 tonnes are exempt.'],sh:['UK and Ireland','Flat fees per crossing for control, tracking and radio.'],uk:['United Kingdom','Distance × weight, at nearly three times Ireland\'s rate.']};
+const esc=s=>s;
+function read(){
+ const z=at(px,pf),c=z[4],r=RULE[c]||['Varies: A, C, D, E or G','Depends on the class','Depends on the class'],b=BILL[z[6]];
+ const ht=pf<7500?(Math.round(pf/100)*100).toLocaleString('en')+' ft':'FL'+Math.round(pf/100);
+ $('read').innerHTML=[['You are at '+ht,z[5],c==='?'?'Classes not drawn here':'Class '+c],['Who may fly here',r[0],''],['Clearance and separation',r[1],r[2]+'.'],['Who bills',b[0],b[1]]].map(a=>`<div><b>${a[0]}</b><strong>${a[1]}</strong>${a[2]}</div>`).join('');
+}
+const sv=$('slice');let dn=false;
+const mv=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());px=Math.max(24,Math.min(976,p.x));pf=Math.max(300,Math.min(78000,F(p.y)));draw()};
+sv.addEventListener('pointerdown',e=>{dn=true;sv.setPointerCapture(e.pointerId);mv(e)});
+sv.addEventListener('pointermove',e=>dn&&mv(e));
+for(const n of['pointerup','pointercancel'])sv.addEventListener(n,()=>dn=false);
+sv.addEventListener('keydown',e=>{const d={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[e.key];if(!d)return;e.preventDefault();px=Math.max(24,Math.min(976,px+d[0]));pf=Math.max(300,Math.min(78000,F(Math.min(gnd-2,Y(pf)+d[1]))));draw()});
+const setM=m=>{mode=m;$('mR').setAttribute('aria-pressed',m==='rules');$('mB').setAttribute('aria-pressed',m==='bills');draw()};
+$('mR').onclick=()=>setM('rules');$('mB').onclick=()=>setM('bills');
+const ro=new ResizeObserver(()=>draw());ro.observe(sv.parentElement);draw();
+
+// ---- map ----
+const P=a=>'M'+a.map(([la,lo])=>((lo+19)*36.5).toFixed(1)+' '+((59.5-la)*60).toFixed(1)).join('L')+'Z';
+const fir=[[55.333,-6.917],[54.417,-8.167],[53.917,-5.5],[52.333,-5.5],[51,-8],[51,-15],[54,-15],[54.567,-10],[54.75,-9],[55.333,-8.25],[55.417,-7.333]];
+const nota=[[57,-15],[57,-10],[54.567,-10],[54,-15]],sota=[[51,-15],[51,-8],[48.5,-8],[49,-15]];
+const mt=(x,y,m,w=700,a='middle',f=19)=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="${f}" font-weight="${w}">${m}</text>`;
+$('map').innerHTML=`<defs><clipPath id="mc"><rect width="748" height="714"/></clipPath></defs><g clip-path="url(#mc)"><rect width="748" height="714" fill="var(--bg)"/>
+<path d="${P(fir)}" fill="var(--c)"/><path d="${P(nota)}" fill="var(--a)"/><path d="${P(sota)}" fill="var(--a)"/>
+<path d="${GEO.uk}${GEO.fr}" fill="var(--land)" opacity=".55"/>
+<path d="${GEO.ie}" fill="none" stroke="var(--blue)" stroke-width="24" stroke-linejoin="round" opacity=".35"/><path d="${GEO.uk}" fill="var(--land)"/><path d="${GEO.ie}" fill="var(--land)" stroke="var(--ink)" stroke-width="1"/>
+<path d="${P(fir)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><path d="${P(nota)}${P(sota)}" fill="none" stroke="var(--mag)" stroke-width="2.5"/>
+<circle cx="466" cy="364" r="6" fill="var(--ink)"/>${mt(458,356,'Dublin',700,'end',17)}
+${mt(238,238,'NOTA')}${mt(238,260,'Class A from FL55',400,'middle',16)}${mt(262,578,'SOTA')}${mt(262,600,'Class A from FL55',400,'middle',16)}
+${mt(225,400,'Shannon region')}${mt(225,422,'Classes G and C',400,'middle',16)}
+${mt(72,330,'Shanwick')}${mt(72,352,'Atlantic',400,'middle',16)}${mt(655,420,'UK')}${mt(700,690,'France',700)}
+<path d="M425 543L436 474" stroke="var(--ink)" stroke-width="1.5"/>${mt(425,560,"Ireland's own air",700,"start",17)}${mt(425,581,"ends 12 nm offshore",400,"start",16)}</g>`;
+
+// ---- classes ----
+$('cls').innerHTML=[
+['A','IFR only','Yes, everyone','Everyone from everyone','North Atlantic, many UK airways, US from 18,000 ft'],
+['B','IFR and VFR','Yes, everyone','Everyone from everyone','Busiest US airports. Not used in Ireland or the UK'],
+['C','IFR and VFR','Yes, everyone','IFR from everyone. VFR only from IFR','Ireland: Dublin, Shannon, Cork, and all high airspace'],
+['D','IFR and VFR','Yes, everyone','IFR from IFR. Others get traffic information','Most UK airport zones'],
+['E','IFR and VFR','IFR only','IFR from IFR','Much of the US, some UK airways'],
+['F','IFR and VFR','No','Nobody, but advice for IFR flights that ask','Rare'],
+['G','IFR and VFR','No','Nobody. Information on request','Ireland below FL75 away from airports']
+].map(r=>`<tr>${r.map((c,i)=>`<td data-l="${['Class','Who','Clearance','Kept apart','Where'][i]}">${i?c:`<span class="k" style="background:${'A'===c?'var(--a)':'FG'.includes(c)?'var(--g)':'var(--c)'}">${c}</span>`}</td>`).join('')}</tr>`).join('');
+$('blocks').innerHTML=[
+['Control zone (CTR)','From the ground up, around an airport. Dublin\'s is built from arcs of 5 to 15 nautical miles and tops out at 5,000 ft.'],
+['Control area (CTA)','Starts above the ground. Dublin\'s has floors at 1,500, 2,500, 3,000, 3,500, 4,500 and 5,000 ft and FL75, reaching out to 34 nautical miles.'],
+['Terminal area (TMA)','A control area shared by several busy airports close together, such as London\'s.'],
+['Airway','A corridor linking those areas, typically 10 nautical miles wide in the UK. Think of a motorway in the sky.'],
+['Prohibited and restricted areas','Blocks of any height that cut across the classes. Phoenix Park in Dublin is closed from the ground to 1,000 ft.'],
+['Danger areas','Used for hazards such as firing ranges, usually active only when announced. Gormanston\'s goes up to 40,000 ft.']
+].map(b=>`<div><h3>${b[0]}</h3><p class="soft">${b[1]}</p></div>`).join('');
+
+// ---- charges ----
+const AC=[['ATR 72-600 turboprop',22.8],['Boeing 737-800',79],['Boeing 777-300ER',351.8]];
+$('ac').innerHTML=AC.map((a,i)=>`<option value="${i}"${i===1?' selected':''}>${a[0]}, ${a[1]} tonnes</option>`).join('');
+const R=[['Ireland',32.90],['Portugal (Lisbon)',43.08],['Spain (mainland)',68.46],['France',76.11],['Germany',84.95],['UK',92.56],['Belgium and Lux.',113.16],['Netherlands',134.88],['Switzerland',165.71]];
+const eur=n=>'€'+Math.round(n).toLocaleString('en');
+function calc(){const w=AC[$('ac').value][1],km=+$('km').value,p=Math.round(Math.sqrt(w/50)*100)/100,tp=Math.round(Math.pow(w/50,.7)*100)/100;
+ $('okm').textContent=km+' km';
+ $('bars').innerHTML=R.map(r=>`<div class="bar${r[0]==='Ireland'?' ie':''}"><span>${r[0]}</span><i style="width:${r[1]/165.71*100}%"></i><span>${eur(km/100*p*r[1])}</span></div>`).join('');
+ $('term').innerHTML=`Taking off from Dublin, Shannon or Cork would add a terminal charge of <b>${eur(tp*167.75)}</b> at the 2026 rate.`}
+$('ac').onchange=calc;$('km').oninput=calc;calc();
+
+$('src').innerHTML=[
+['AirNav Ireland: airspace regions and limits','https://www.airnav.ie/AIRAC_OCT_2026/2026-10-01-AIRAC/html/eAIP/EI-ENR-2.1-en-IE.html'],
+['AirNav Ireland: NOTA and SOTA','https://www.airnav.ie/AIRAC_MAY_2026/2026-05-14-AIRAC/html/eAIP/EI-ENR-2.2-en-IE.html'],
+['AirNav Ireland: airspace classes','https://www.airnav.ie/AIRAC_MAY_2026/2026-05-14-AIRAC/html/eAIP/EI-ENR-1.4-en-IE.html'],
+['AirNav Ireland: Dublin Airport','https://www.airnav.ie/AIRAC_OCT_2026_2/2026-10-29-AIRAC/html/eAIP/EI-AD-2.EIDW-en-IE.html'],
+['AirNav Ireland: prohibited, restricted and danger areas','https://www.airnav.ie/AIRAC_MAY_2026/2026-05-14-AIRAC/html/eAIP/EI-ENR-5.1-en-IE.html'],
+['EASA: classes A to G','https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-standardised-european?page=14'],
+['SKYbrary: North Atlantic airspace','https://skybrary.aero/articles/north-atlantic-operations-airspace'],['FAA: US airspace classes','https://www.faa.gov/air_traffic/publications/atpubs/aim_html/chap3_section_2.html'],['UK CAA: controlled airspace','https://infringements.caa.co.uk/tutorial/controlled-airspace/'],
+['EUROCONTROL: conditions, zones and exemptions','https://www.eurocontrol.int/sites/default/files/2021-10/doc-21-60-02-eurocontrol-conditions-application-november-2021-en.pdf'],
+['EUROCONTROL: 2027 en-route rates','https://www.eurocontrol.int/sites/default/files/2026-12/circ-2027-01-eurocontrol-route-charges-system.pdf'],
+['EUROCONTROL: 2026 terminal rates','https://www.eurocontrol.int/ServiceUnits/Dashboard/Downloads/Terminal%202026%20Unit%20Rates.pdf'],
+['EUROCONTROL: Shanwick radio charge 2027','https://www.eurocontrol.int/sites/default/files/2026-12/cei-2027-01.pdf'],
+['UK CAA: Shanwick charges 2026','https://www.caa.co.uk/publication/download/26617'],
+['UK CAA: UK en-route charges 2026','https://www.caa.co.uk/publication/download/26616'],
+['ICAO: policies on charges','https://www.icao.int/sites/default/files/Meetings/2026/ATconf7/Doc9082_ICAO-Policies-on-Charges_en.pdf'],
+['US rules: overflight fees','https://www.ecfr.gov/current/title-14/chapter-I/subchapter-K/part-187/section-187.53']
+].map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+}
+</script>
+</body></html>
