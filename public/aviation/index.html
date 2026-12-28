@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How flying works</title>
+<meta name="claude:search" content="A dashboard of picture tiles on how aviation works. Each tile opens a short narrated animated film with something to try below it, on topics such as runway numbers, airspace, airport slots, aircraft leases and fuel. Tiles are grouped into the airport, the sky, the aircraft, and rules and money. Deep blue with pink and cream. Also: aviation explainers, topic hub, learning library.">
+<meta name="description" content="Short narrated films on how aviation works, with more to explore below each one.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0b2c4d;--tile:#12406b;--ink:#fff;--soft:#d3e2f1;--p:#ff8cc6;--cream:#f4e6b4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Overpass,"Helvetica Neue",Arial,sans-serif}
+header,main,footer{max-width:1304px;margin:auto;padding-inline:max(2.5vw,16px)}
+header{padding-block:clamp(28px,4vw,52px) 8px}
+h1{font-size:clamp(36px,5vw,56px);line-height:1.05;font-weight:800;margin:0 0 10px}
+header p{margin:0 0 18px;color:var(--soft);font-size:19px;max-width:80ch}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px}
+nav a{color:var(--p);font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+h2{font-size:clamp(25px,2.8vw,34px);line-height:1.1;font-weight:800;margin:clamp(24px,3.4vw,44px) 0 16px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(14px,1.7vw,22px);grid-template-columns:repeat(3,minmax(0,1fr))}
+li a{display:flex;flex-direction:column;height:100%;background:var(--tile);border-radius:8px;overflow:hidden;box-shadow:0 0 0 2px var(--tile);color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:70% 50%}
+li div{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+h3{font-size:23px;line-height:1.15;font-weight:800;margin:0 0 6px}
+li p{margin:0;color:var(--soft)}
+li .try{margin-top:auto;padding-top:12px;color:var(--cream);font-size:16px}
+li a:hover{background:#1a5288}li a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--p);outline-offset:3px}
+/* rows always come out full: when the count doesn't divide by three, one or two tiles go double width */
+@media(min-width:1000px){.r2 li:first-child,.r1 li:first-child:not(:only-child),.r1 li:last-child:not(:only-child){grid-column:span 2}
+.r2 li:first-child a,.r1 li:first-child:not(:only-child) a,.r1 li:last-child:not(:only-child) a{flex-direction:row}
+.r2 li:first-child img,.r1 li:first-child:not(:only-child) img,.r1 li:last-child:not(:only-child) img{width:62%;height:100%}
+.r2 li:first-child h3,.r1 li:first-child:not(:only-child) h3,.r1 li:last-child:not(:only-child) h3{font-size:30px}}
+@media(max-width:999px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}.odd li:first-child{grid-column:1/-1}}
+@media(min-width:620px) and (max-width:999px){.odd li:first-child a{flex-direction:row}.odd li:first-child img{width:56%;height:100%}}
+@media(max-width:619px){ul{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:clamp(28px,4vw,48px);color:var(--soft);font-size:16px}
+footer p{margin:0;max-width:80ch}
+</style>
+</head>
+<body>
+<header>
+<h1>How flying works</h1>
+<p>24 short films about aviation. Pick a tile to watch one, then explore the topic on the same page.</p>
+<nav aria-label="Topic groups"><a href="#at-the-airport">At the airport</a><a href="#in-the-sky">In the sky</a><a href="#the-aircraft">The aircraft</a><a href="#rules-and-money">Rules and money</a></nav>
+</header>
+<main>
+<section id="at-the-airport" aria-labelledby="at-the-airport-h"><h2 id="at-the-airport-h">At the airport</h2><ul class="r0 "><li><a href="runway-numbers/index.html"><img src="assets/runway-numbers.jpg" alt="" width="800" height="500"><div><h3>Runway numbers</h3><p>What the big painted numbers mean, and why they sometimes change.</p><p class="try">2 min film, then: turn a runway and drag the years</p></div></a></li>
+<li><a href="airport-slots/index.html"><img src="assets/airport-slots.jpg" alt="" width="800" height="500"><div><h3>Airport slots</h3><p>Why one landing and one take-off a day at Heathrow can sell for millions.</p><p class="try">3 min film, then: cancel weeks and see if the airline keeps its slot</p></div></a></li>
+<li><a href="fast-turnarounds/index.html"><img src="assets/fast-turnarounds.jpg" alt="" width="800" height="500"><div><h3>Fast turnarounds</h3><p>How low-cost airlines empty, refill and send off a plane in about 25 minutes.</p><p class="try">3 min film</p></div></a></li>
+<li><a href="baggage-systems/index.html"><img src="assets/baggage-systems.jpg" alt="" width="800" height="500"><div><h3>Baggage systems</h3><p>How an airport sorts hundreds of thousands of bags a day, one turn at a time.</p><p class="try">3 min film, then: follow a bag and read your own bag tag</p></div></a></li>
+<li><a href="de-icing/index.html"><img src="assets/de-icing.jpg" alt="" width="800" height="500"><div><h3>De-icing</h3><p>Why a little frost keeps a plane on the ground, and what clearing it costs.</p><p class="try">3 min film, then: see if the fluid lasts until take-off</p></div></a></li>
+<li><a href="holding-patterns/index.html"><img src="assets/holding-patterns.jpg" alt="" width="800" height="500"><div><h3>Holding patterns</h3><p>Why your plane passes the same town twice before it lands.</p><p class="try">3 min film, then: blow wind across a hold and fill a stack</p></div></a></li></ul></section>
+<section id="in-the-sky" aria-labelledby="in-the-sky-h"><h2 id="in-the-sky-h">In the sky</h2><ul class="r1 odd"><li><a href="airspace/index.html"><img src="assets/airspace.jpg" alt="" width="800" height="500"><div><h3>Airspace</h3><p>How the sky is divided by height and by country, and who charges for crossing it.</p><p class="try">3 min film, then: turn a 3D model of Ireland’s airspace</p></div></a></li>
+<li><a href="flight-routes/index.html"><img src="assets/flight-routes.jpg" alt="" width="800" height="500"><div><h3>Why planes don’t fly straight</h3><p>The round Earth, the wind, closed skies and price all bend a route.</p><p class="try">3 min film, then: paste a flight plan route and decode it</p></div></a></li>
+<li><a href="flight-plans/index.html"><img src="assets/flight-plans.jpg" alt="" width="800" height="500"><div><h3>Flight plans</h3><p>The coded message every airline flight sends before it leaves, and how one of them stopped Britain’s system.</p><p class="try">3 min film</p></div></a></li>
+<li><a href="notams/index.html"><img src="assets/notams.jpg" alt="" width="800" height="500"><div><h3>NOTAMs and closed skies</h3><p>The short coded notices that can close a country’s airspace.</p><p class="try">3 min film, then: draw a closed area and write its notice</p></div></a></li>
+<li><a href="plane-data/index.html"><img src="assets/plane-data.jpg" alt="" width="800" height="500"><div><h3>A plane’s data</h3><p>What an aircraft broadcasts in flight, who is listening and what they do with it.</p><p class="try">3 min film, then: build a real tracking message</p></div></a></li>
+<li><a href="public-flight-information/index.html"><img src="assets/public-flight-information.jpg" alt="" width="800" height="500"><div><h3>What’s public about a flight</h3><p>Where anyone can look up a plane’s position, weather, owner, history and charges.</p><p class="try">3 min film, then: visit the sites it names</p></div></a></li>
+<li><a href="wake-categories/index.html"><img src="assets/wake-categories.jpg" alt="" width="800" height="500" style="object-position:left"><div><h3>Wake categories</h3><p>Why big planes need more room, and the business jet that was rolled by an A380’s wake.</p><p class="try">3 min film, then: pick two aircraft and see the gap</p></div></a></li></ul></section>
+<section id="the-aircraft" aria-labelledby="the-aircraft-h"><h2 id="the-aircraft-h">The aircraft</h2><ul class="r1 "><li><a href="aircraft-codes/index.html"><img src="assets/aircraft-codes.jpg" alt="" width="800" height="500"><div><h3>Aircraft codes</h3><p>How one Boeing 737 can be B738, 73H and C12Y162 at the same time.</p><p class="try">3 min film, then: type a code and decode it</p></div></a></li>
+<li><a href="aircraft-weight/index.html"><img src="assets/aircraft-weight.jpg" alt="" width="800" height="500"><div><h3>Aircraft weight</h3><p>How a plane is weighed and balanced, and why its maximum weight sets the bill.</p><p class="try">3 min film, then: load a plane and watch it balance</p></div></a></li>
+<li><a href="cargo-under-your-seat/index.html"><img src="assets/cargo-under-your-seat.jpg" alt="" width="800" height="500"><div><h3>Cargo under your seat</h3><p>What travels below the passengers, and how one bag gets found and taken off.</p><p class="try">4 min film, then: find the bag of a passenger who got off</p></div></a></li>
+<li><a href="strangest-aircraft/index.html"><img src="assets/strangest-aircraft.jpg" alt="" width="800" height="500"><div><h3>The strangest aircraft</h3><p>Ten real aircraft that broke the rules, from a flying pancake to a pedal-powered plane.</p><p class="try">4 min film, then: compare any two at the same scale</p></div></a></li></ul></section>
+<section id="rules-and-money" aria-labelledby="rules-and-money-h"><h2 id="rules-and-money-h">Rules and money</h2><ul class="r1 odd"><li><a href="who-owns-the-sky/index.html"><img src="assets/who-owns-the-sky.jpg" alt="" width="800" height="500"><div><h3>Who owns the sky</h3><p>The nine freedoms that decide which airline may fly where.</p><p class="try">3 min film, then: build a flight and see the rights it needs</p></div></a></li>
+<li><a href="regulators/index.html"><img src="assets/regulators.jpg" alt="" width="800" height="500"><div><h3>Who runs the sky</h3><p>ICAO, EASA, EUROCONTROL and the rest: who sets the rules and who sends the bill.</p><p class="try">3 min film, then: pick a question and follow who decides</p></div></a></li>
+<li><a href="codeshares/index.html"><img src="assets/codeshares.jpg" alt="" width="800" height="500"><div><h3>Codeshares and alliances</h3><p>Why one flight can have five flight numbers, and which airline is really flying it.</p><p class="try">3 min film, then: pick a flight number and see who flies you</p></div></a></li>
+<li><a href="crew-duty/index.html"><img src="assets/crew-duty.jpg" alt="" width="800" height="500"><div><h3>Crew rosters</h3><p>How long a crew may work, and why a delay can leave a plane without one.</p><p class="try">3 min film, then: delay a day and see if the crew can finish</p></div></a></li>
+<li><a href="aircraft-leases/index.html"><img src="assets/aircraft-leases.jpg" alt="" width="800" height="500"><div><h3>Aircraft leases</h3><p>Dry, wet or damp: who brings what, and who pays when the plane is rented.</p><p class="try">3 min film, then: pick a lease and see who gets the invoice</p></div></a></li>
+<li><a href="fuel-tankering/index.html"><img src="assets/fuel-tankering.jpg" alt="" width="800" height="500"><div><h3>Fuel tankering</h3><p>Why airlines sometimes carry fuel they don’t need for the trip.</p><p class="try">3 min film, then: set the prices and see if it pays</p></div></a></li>
+<li><a href="airline-carbon/index.html"><img src="assets/airline-carbon.jpg" alt="" width="800" height="500"><div><h3>Paying for carbon</h3><p>How Europe’s, the UK’s and the world’s carbon schemes charge airlines.</p><p class="try">3 min film, then: pick a flight and work out what it owes</p></div></a></li></ul></section>
+</main>
+<footer><p>These are general explanations, not operational, legal or billing advice. The narration is a computer-generated voice. Each page lists its own sources and limits.</p></footer>
+</body>
+</html>

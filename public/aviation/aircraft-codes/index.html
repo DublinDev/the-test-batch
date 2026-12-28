@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aircraft codes explained</title>
+<meta name="description" content="How one Boeing 737 can be B738, 73H and C12Y162 at the same time.">
+<meta name="claude:search" content="A narrated animated film on aircraft codes: why one Boeing 737-800 can be B738 to air traffic control, 73H in a schedule and C12Y162 in a cabin plan, and why none of those sets an overflight charge alone. Below, a person types a code to decode it, and moves a weight slider to see the charge change. Deep blue with pink, cream and green. Also: ICAO type designator, IATA type code, seat configuration, MTOW.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#12406b;--deep:#0b2c4d;--ink:#fff;--soft:#d3e2f1;--p:#ff8cc6;--k:#0a2038;--cream:#f4e6b4;--c:#8cc4f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2c4d;--deep:#082038}}
+:root[data-theme=dark]{--bg:#0b2c4d;--deep:#082038}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,60px) max(4vw,16px)}.deep{background:var(--deep)}
+.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.08;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch;color:var(--soft)}
+a{color:var(--p)}
+header.band{padding-block:clamp(18px,2.4vw,32px)}
+canvas{display:block;width:100%}
+#film{cursor:pointer;background:#0b2c4d}
+.stage{position:relative}
+#big{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--p);border:4px solid var(--k);padding:0 0 0 8px;display:grid;place-items:center}
+#big[hidden]{display:none}#big svg{width:38px}@media(min-width:1000px){#big{left:68%;top:50%}}
+.bar{background:var(--deep);padding:10px max(4vw,16px) 14px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.row #seek{flex:1 1 140px;width:auto}
+button,select{font:600 16px/1.1 Overpass,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:none;border:2px solid #ffffff59;border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}
+select{background:var(--deep);width:100%}
+button:hover{border-color:#fff}
+button[aria-pressed=true],#play{background:var(--p);border-color:var(--p);color:var(--k)}
+#play{width:92px}#snd{width:112px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--p);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#time{font-variant-numeric:tabular-nums;font-size:15px}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+label{font-weight:600}
+label{font-weight:600}
+.pick{margin:0 0 18px}.pick h3{margin-bottom:8px}
+#q{font:800 28px/1 Overpass,"Helvetica Neue",Arial,sans-serif;width:100%;height:60px;padding:4px 16px;border:2px solid #ffffff80;border-radius:4px;background:var(--bg);color:var(--ink);text-transform:uppercase;margin:8px 0 14px}
+#q::placeholder{color:#d3e2f1b0;text-transform:none;font-weight:600;font-size:20px}
+.ans{border-top:2px solid #ffffff40;padding:12px 0}.ans h3{font-size:16px;font-weight:600;color:var(--soft);margin:0 0 2px}.ans b{display:block;font-size:24px;line-height:1.2;font-weight:800;margin-bottom:4px}.ans p{margin:0}
+.i{color:var(--p)}.a{color:var(--cream)}.s{color:#9fe0c4}.g{color:var(--c)}
+#map{border-radius:6px;margin-top:16px}
+.rate{font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.bar2{height:34px;background:#ffffff1f;border-radius:4px;overflow:hidden;margin:12px 0 14px;display:flex}.bar2 i{display:block;height:100%;background:#c8d6e4}.bar2 i+i{background:var(--p)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px 14px 11px 0;border-top:1px solid #ffffff33;vertical-align:top}thead th{border-top:0;font-size:20px;font-weight:800}tbody th{font-weight:600;color:var(--soft)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:18px}
+@media(max-width:640px){thead{display:none}tr{display:grid;padding:12px 0;border-top:1px solid #ffffff33}th,td{border:0;padding:2px 0}tbody th{font-size:21px;font-weight:800}}
+.src{font-size:15px;max-width:95ch}
+@media(max-width:820px){.try,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Site" style="background:#0a2038;padding:0 max(4vw,16px)"><a href="../index.html" style="display:inline-flex;align-items:center;min-height:44px;color:#fff;font:600 16px Overpass,Arial,sans-serif;text-decoration:none">← All topics</a></nav>
+<header class="band"><div class="in"><h1>Aircraft codes explained</h1></div></header>
+<div class="stage"><canvas id="film" role="img" aria-label="Animated, narrated film. One Boeing 737-800 is shown with three codes: B738 from ICAO for air traffic control, 73H from IATA for schedules, and C12Y162 for its cabin. The film explains what each code is for, why the lists do not match one to one, how a seat configuration is read, and why overflight charges in Europe and Canada rest on the weight of the individual aircraft."></canvas><button id="big" aria-label="Play the film with sound"><svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z" fill="#0a2038"/></svg></button></div>
+<div class="bar"><div class="in">
+<div class="row"><button id="play">Play</button><input id="seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="Position in the film"><span id="time">0:00</span><button id="snd" aria-pressed="true">Sound on</button></div>
+<div class="chips" id="ch" style="margin-top:10px"></div>
+</div></div>
+
+<section class="band deep"><div class="in">
+<h2>Decode a code</h2>
+<div class="try"><div>
+<label for="q">Type an ICAO code, an IATA code or a seat configuration</label>
+<input id="q" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" value="B738" placeholder="B738, 73H or C12Y162">
+<div class="chips" id="ex"></div>
+<canvas id="map" role="img"></canvas></div>
+<div id="out" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>One type code, different bills</h2>
+<p>Every weight on this slider is a B738. The example crosses Irish airspace at Ireland’s 2027 en-route rate of €32.90.</p>
+<div class="try"><div>
+<div class="pick"><label for="wt">Maximum take-off weight: <span id="wv"></span></label><input id="wt" type="range" min="70.5" max="79" step="0.1" value="74.9"></div>
+<div class="pick"><label for="km">Distance: <span id="kv"></span></label><input id="km" type="range" min="100" max="1000" step="10" value="500"></div></div>
+<div aria-live="polite"><div class="rate" id="eur"></div><div class="bar2"><i id="b1"></i><i id="b2"></i></div><p id="why"></p></div></div>
+</div></section>
+
+<section class="band deep"><div class="in">
+<h2>Who uses which</h2>
+<div class="tw"><table><thead><tr><th>Name</th><th>Example</th><th>Set by</th><th>Used in</th><th>What it can’t tell you</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>How this affects charges</h2>
+<div class="three">
+<div><h3>Weight comes from the aircraft</h3><p>EUROCONTROL uses the highest certified take-off weight declared for each aircraft. With no declaration, it uses the heaviest aircraft known of that type. NAV CANADA has a similar fallback, but can also average the weight of an airline’s aircraft of one type.</p></div>
+<div><h3>Some places ignore weight</h3><p>The US overflight fee uses distance only. Neither the type code nor the weight changes it.</p></div>
+<div><h3>Names that look alike</h3><p>“737-8” is the 737 MAX 8, code B38M. “737-800” is the older aircraft, code B738. And “ICAO designator” can also mean the three-letter airline code in a call sign, which is a different list.</p></div>
+</div>
+</div></section>
+
+<section class="band deep"><div class="in">
+<h2>Sources and limits</h2>
+<p class="src">ICAO’s official list is Doc 8643 and IATA’s is in its Standard Schedules Information Manual, which is a paid publication. The ICAO-to-IATA pairs in the decoder come from Wikipedia’s combined list, spot-checked against other lists. The decoder covers common airliners, not every type. Check the official lists before you use a pairing in a billing system.</p>
+<p class="src">IATA codes for winglets and freighters are not always used: an airline may publish the plain or family code instead. The rule that ICAO splits a type only for a significant performance difference has one other exception, when no shared code can be given.</p>
+<p class="src">The 6% compares weight factors of 1.19 for 70.5 tonnes and 1.26 for 79.0 tonnes, using EUROCONTROL’s formula. Boeing’s weights are the lowest and highest in its airport planning document. The climb paths in the film are illustrations, “XX-ABC” is a made-up registration, 74.9 tonnes is an example weight, and the departures board is invented. The euro figure is an estimate, not an invoice.</p>
+<p class="src">Seat counts can change. The moving divider in the film is an example cabin of 30 rows, not one airline’s. The narration is a computer-generated voice.</p>
+<p class="src" id="src"></p>
+<p class="src">For how the charges themselves work, see <a href="../airspace/index.html">Airspace explained</a>. For who gets the bill, see <a href="../aircraft-leases/index.html">Who pays when a plane is leased</a>.</p>
+</div></section>
+
+<script>
+const INK='#fff',K='#0a2038',BG='#0b2c4d',SEA='#1d5c93',LANDC='#e6d9a4',P='#ff6fb5',PL='#ffb3d9',BL='#8cc4f5',CR='#f4e6b4',GR='#9fe0c4',FONT='Overpass,"Helvetica Neue",Arial,sans-serif',TAU=Math.PI*2,rad=d=>d*Math.PI/180;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ease=x=>x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;
+const ramp=(t,a,b)=>clamp((t-a)/(b-a)),glide=(t,a,b)=>ease(ramp(t,a,b)),show=(t,a,b,f=.4)=>Math.min(ramp(t,a,a+f),1-ramp(t,b-f,b));
+function txt(c,s,x,y,size,w=600,al='left',col=INK){c.font=`${w} ${size}px ${FONT}`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y+size*.07)}
+function wrap(c,s,w){const o=[];let l='';for(const k of s.split(' ')){const n=l?l+' '+k:k;if(c.measureText(n).width>w&&l){o.push(l);l=k}else l=n}o.push(l);return o}
+function tag(c,s,x,y,f,bg=K,col=INK,al='center'){c.font=`800 ${f}px ${FONT}`;const w=c.measureText(s).width+f*.9,X=al==='center'?x-w/2:al==='left'?x:x-w;c.fillStyle=bg;c.beginPath();c.roundRect(X,y-f*.78,w,f*1.56,f*.25);c.fill();txt(c,s,X+f*.45,y,f,800,'left',col)}
+const {cue:Q,dur:DU,say:SAY,cap:CAP}={"cue": [0.5, 7.886, 17.784, 22.127, 32.754, 39.668, 51.986, 62.659, 74.44, 85.624, 95.458, 110.177, 117.872, 126.079, 137.175, 152.112, 163.297, 177.484], "dur": [6.636, 9.147, 3.244, 9.876, 6.164, 11.218, 9.923, 11.031, 10.084, 9.084, 13.969, 6.945, 7.107, 10.346, 14.187, 10.085, 11.036], "say": ["This is one aircraft. A Boeing 737-800. But depending on who you ask, it has a different name.", "An air traffic controller sees B seven three eight. The airline's schedule says seven three H. And the cabin plan says C twelve, Y one hundred and sixty-two.", "None of them is wrong. Each one answers a different question.", "The four-character code comes from ICAO, the United Nations aviation agency. It goes in the flight plan, and it answers one question. How does this aircraft fly?", "ICAO gives a new version its own code only when it performs differently enough to matter to air traffic control.", "So a passenger 737-800, and one converted to carry cargo, are both B seven three eight. The newer 737 MAX 8 gets its own code. B three eight M.", "The three-character code comes from IATA, the airlines' trade association. It goes in schedules and bookings, and it answers a different question. What is the airline offering?", "So it splits what ICAO groups together. Seven three eight is the standard aircraft. Seven three H has winglets, the upturned wing tips. Seven three K is a freighter with winglets.", "That means the two lists don't match one to one. From seven three H, you can work out B seven three eight. But from B seven three eight alone, you can't tell which version it was.", "Now, the seats. The type is the aircraft that flies. The configuration is how the airline has fitted out the inside. Neither type code tells you that.", "It's written with a letter for each cabin. C is business class. Y is economy. So C twelve, Y one hundred and sixty-two, means twelve business seats and one hundred and sixty-two economy. That's a Qantas 737-800.", "Ryanair fits one hundred and eighty-nine economy seats. Y one eight nine. A different cabin, but still the same type.", "It can even change between flights. On many European airlines, moving a divider turns economy rows into business class.", "So which code sets the overflight charge? In Europe and Canada, none of them does it alone. The charge depends on distance and on weight. And weight belongs to the individual aircraft.", "Boeing lists the 737-800 with maximum take-off weights from about seventy and a half tonnes, up to seventy-nine. Every one of them is a B seven three eight. But in Europe, the heaviest pays about six percent more for the same route.", "So the bill needs the registration, the aircraft's own number plate, and the weight declared for it. If no weight is declared, Europe charges it as the heaviest aircraft of that type.", "So, four questions. How does it fly? That's the ICAO code. What's on offer? The IATA code. How is the cabin laid out? The configuration. And which exact aircraft is it? The registration."], "cap": ["One aircraft, several names.", "B738, 73H and C12Y162 can all be the same aircraft.", "Each one answers a different question.", "The ICAO code goes in the flight plan.", "A new ICAO code needs a real difference in performance.", "Passenger or cargo: both B738. The MAX 8 is B38M.", "The IATA code goes in schedules and bookings.", "IATA splits one ICAO type into several codes.", "You can go from 73H to B738, but not back.", "The type is the aircraft. The configuration is the cabin.", "C is business, Y is economy: 12 and 162 seats.", "Different cabin, same type.", "Move the divider, and the cabin split changes.", "Overflight charges in Europe and Canada use distance and weight.", "Same type, same route, about 6% more to pay.", "No declared weight? Europe uses the heaviest of that type.", "Four questions, four codes."]},LEN=Q.at(-1);
+/* one colour per code: ICAO pink, IATA cream, seats green, registration blue */
+const CI=P,CA='#f6e7ae',CS=GR,CG=BL,NE='#7fa3c4',NOPE='#c8d6e4',PANEL='#154673',SKIN='#dbe6f0';
+const CHAP=[['One aircraft, several names',0],['The ICAO code',3],['The IATA code',6],['Why they don’t match',8],['Seat configuration',9],['What sets the charge',13],['In short',16]];
+/* the moment a word is spoken, estimated from its place in the line */
+const at=(i,w,o=0)=>{const s=SAY[i],k=s.indexOf(w);if(k<0)throw Error(i+w);return Q[i]+.25+DU[i]*k/s.length+o};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),blend=(a,b,k)=>{if(k<=0)return a;if(k>=1)return b;const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(mix(v,y[i],k)).toString(16).padStart(2,'0')).join('')};
+function layout(W,H){const tall=W/H<1,U=tall?Math.min(W/9,H/15.6):Math.min(W/16,H/9);return{W,H,U,tall,cx:W/2,m:tall?W*.07:U*.95,top:tall?U*.9:Math.max(U*.6,(H-U*9)/2+U*.6),capY:tall?H-U*1.6:H-U*.85,f:tall?U*.42:U*.36}}
+const box=(c,x,y,w,h,r,col)=>{c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=col;c.fill()};
+const fade=(c,a,fn)=>{if(a<=0)return;c.save();c.globalAlpha*=clamp(a);fn();c.restore()};
+const lines=(c,s,x,y,f,w,maxW,al='left',col=INK,lh=1.18)=>{c.font=`${w} ${f}px ${FONT}`;const L=wrap(c,s,maxW);L.forEach((l,i)=>txt(c,l,x,y+i*f*lh,f,w,al,col));return L.length*f*lh};
+const pop=(t,a)=>{const k=ramp(t,a,a+.45);return k<=0?0:1-Math.pow(1-k,3)};
+const title=(c,L,s,a=1)=>fade(c,a,()=>{let f=L.tall?L.U*.78:L.U*.92;c.font=`900 ${f}px ${FONT}`;f*=Math.min(1,(L.W-2*L.m)/c.measureText(s).width);txt(c,s,L.m,L.top+L.U*.35,f,900)});
+/* a code as a row of tiles, like a departures board. cols: one colour, or a function of the letter's place */
+const codeW=(s,h)=>s.length*h*.8;
+function code(c,s,x,y,h,col,al='center'){const g=h*.8,w=g*s.length,X=al==='center'?x-w/2:al==='right'?x-w:x;for(let i=0;i<s.length;i++){const k=typeof col==='function'?col(i):col;box(c,X+i*g+g*.04,y-h/2,g*.92,h,h*.1,k);c.fillStyle='#0a203826';c.fillRect(X+i*g+g*.04,y-h*.012,g*.92,h*.024);txt(c,s[i],X+(i+.5)*g,y,h*.72,900,'center',K)}}
+
+/* aircraft from the side, 10 units long, nose to the right. o: wing (winglet 0..1), max, cargo, col, tip colour, reg */
+function jet(c,x,y,s,o={}){const lw=.075,col=o.col||SKIN,tip=o.tip||CA;c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';c.lineWidth=lw;c.strokeStyle=K;
+  const poly=(P,f)=>{c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.closePath();if(f){c.fillStyle=f;c.fill();c.stroke()}};
+  poly([[-3.1,-.55],[-4.45,-2.3],[-5.25,-2.3],[-4.75,-.4]],o.fin||col);
+  c.beginPath();c.moveTo(5,.12);c.quadraticCurveTo(4.72,-.44,3.7,-.62);c.lineTo(-3.2,-.62);c.quadraticCurveTo(-4.3,-.6,-5,-.4);c.lineTo(-5,-.2);c.quadraticCurveTo(-3.9,.16,-2.8,.6);c.lineTo(3.6,.6);c.quadraticCurveTo(4.75,.58,5,.12);c.closePath();c.fillStyle=col;c.fill();c.stroke();
+  if(o.cargo){c.beginPath();c.roundRect(1.55,-.46,1.3,.82,.08);c.fillStyle=blend(col,'#0a2038',.12);c.fill();c.lineWidth=.05;c.stroke();c.lineWidth=lw;if(o.cargo>.5){c.fillStyle='#c98f55';c.fillRect(1.85,-.18,.52,.46);c.strokeRect(1.85,-.18,.52,.46)}}
+  else{c.fillStyle=K;for(let i=0;i<17;i++){c.beginPath();c.roundRect(-3.08+i*.365,-.28,.17,.24,.07);c.fill()}}
+  if(o.reg){c.font=`800 46px ${FONT}`;c.save();c.translate(-2.35,.24);c.scale(.01,.01);c.textAlign='center';c.textBaseline='middle';const w=c.measureText(o.reg).width+30;c.fillStyle=CG;c.beginPath();c.roundRect(-w/2,-27,w,54,10);c.fill();c.fillStyle=K;c.fillText(o.reg,0,4);c.restore()}
+  c.fillStyle=K;poly([[3.98,-.42],[4.36,-.34],[4.62,-.1],[4.02,-.12]]);c.fill();
+  poly([[-3.9,-.26],[-4.95,0],[-5.4,0],[-4.75,-.3]],col);
+  const e=o.max?1.16:1;c.save();c.translate(1.55,.6);c.scale(e,e);c.beginPath();c.moveTo(0,0);c.quadraticCurveTo(.11,.3,0,.6);c.lineTo(-1.15,.56);if(o.max){for(let i=0;i<5;i++)c.lineTo(-1.7+(i%2)*.14,.44-i*.08)}else{c.lineTo(-1.7,.4);c.lineTo(-1.7,.16)}c.lineTo(-1.15,0);c.closePath();c.fillStyle=o.eng||col;c.fill();c.stroke();c.restore();
+  poly([[1.05,.3],[-.6,.3],[-2.55,1.36],[-1.95,1.36]],col);
+  const w=o.wing||0;if(w>0)poly([[-1.95,1.36],[-2.55,1.36],[mix(-2.55,-2.95,w),mix(1.36,.5,w)],[mix(-1.95,-2.68,w),mix(1.36,.5,w)]],tip);
+  if(o.max)poly([[-2,1.36],[-2.5,1.36],[-2.8,1.74]],tip);
+  c.restore()}
+/* small aircraft from above */
+function dart(c,x,y,s,rot,col){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.beginPath();for(const m of[1,-1]){c.moveTo(0,-1);c.quadraticCurveTo(.12*m,-.9,.12*m,-.66);c.lineTo(.12*m,-.26);c.lineTo(.95*m,.24);c.lineTo(.95*m,.4);c.lineTo(.12*m,.16);c.lineTo(.09*m,.64);c.lineTo(.36*m,.84);c.lineTo(.36*m,.97);c.lineTo(0,.88);c.closePath()}c.fillStyle=col;c.fill();c.restore()}
+function sky(c,L,t){c.fillStyle=BG;c.fillRect(0,0,L.W,L.H);const{U,W,H}=L;c.fillStyle='#103760';[[.1,.2,1.5],[.55,.12,1.1],[.85,.42,1.7],[.3,.66,1.9],[.7,.8,1.3]].forEach(([x,y,k],i)=>{const s=U*k,X=((x*W-t*U*.1*k)%(W+s*6)+W+s*6)%(W+s*6)-s*3,Y=y*H;c.beginPath();c.roundRect(X-s*1.6,Y,s*3.2,s*.5,s*.25);c.roundRect(X-s*.9,Y-s*.4,s*1.7,s*.8,s*.4);c.fill()})}
+function arrow(c,x0,y0,x1,y1,w,col,k=1,dash){if(k<=0)return;const a=Math.atan2(y1-y0,x1-x0),X=mix(x0,x1,k),Y=mix(y0,y1,k);c.save();c.strokeStyle=c.fillStyle=col;c.lineWidth=w;if(dash)c.setLineDash([w*1.6,w*1.2]);c.beginPath();c.moveTo(x0,y0);c.lineTo(X-Math.cos(a)*w*2,Y-Math.sin(a)*w*2);c.stroke();c.translate(X,Y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.lineTo(-w*2.8,-w*1.9);c.lineTo(-w*2.8,w*1.9);c.fill();c.restore()}
+
+/* the cabin from above, nose to the right (or up when tall). rows: [[kind, seats a side], ...] from the nose. kind: C real business, B blocked middle, Y economy, - no seats drawn yet */
+function cabin(c,L,cx,cy,len,rows,o={}){const n=32.5,p=len/(n+7.5),sw=p*.8,h=p*7.9;c.save();c.translate(cx,cy);if(L.tall)c.rotate(-Math.PI/2);
+  const a=o.shell??1;c.beginPath();c.moveTo(len/2,0);c.quadraticCurveTo(len/2-p*1.6,-h/2,len/2-p*5.2,-h/2);c.lineTo(-len/2+p*2,-h/2);c.quadraticCurveTo(-len/2,-h*.4,-len/2,0);c.quadraticCurveTo(-len/2,h*.4,-len/2+p*2,h/2);c.lineTo(len/2-p*5.2,h/2);c.quadraticCurveTo(len/2-p*1.6,h/2,len/2,0);c.closePath();c.fillStyle=o.fill||'#1d4f7e';c.fill();c.strokeStyle=o.edge||SKIN;c.lineWidth=p*.32;c.stroke();
+  if(a>0){let x=len/2-p*5.8;rows.forEach((r,i)=>{const[k,side,onlyOne]=r,pitch=k==='C'?p*1.5:p,k2=o.fillK===undefined?1:clamp(o.fillK*rows.length-i);x-=pitch;if(k2<=0)return;for(const s of[-1,1]){if(onlyOne&&s>0)continue;for(let j=0;j<side;j++){const g=k==='C'?p*1.5:p,y=s*(p*.62+g*(j+.5));const blocked=k==='B'&&j===1,q=(k==='C'?p*1.2:sw)*k2;c.globalAlpha=a;c.beginPath();c.roundRect(x+(pitch-q)/2,y-q/2,q,q,q*.24);if(blocked){c.strokeStyle=CS;c.lineWidth=p*.09;c.stroke()}else{c.fillStyle=k==='Y'?NOPE:CS;c.fill()}}}});}
+  if(o.divider!==undefined){const x=len/2-p*5.8-p*o.divider;c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(x-p*.1,-h/2-p*.8,p*.22,h+p*1.6)}
+  c.restore()}
+const QF=[...Array(3).fill(['C',2]),...Array(27).fill(['Y',3])],FR=[...Array(31).fill(['Y',3]),['Y',3,1]];
+
+/* scenes */
+const TRIO=[['Air traffic control','B738',CI,'How does it fly?','B seven'],['Airline schedule','73H',CA,'What’s on offer?','seven three H'],['Cabin plan','C12Y162',CS,'How is it laid out?','C twelve']];
+function sNames(c,L,t){const{U,W,tall}=L,q=glide(t,Q[1]-.3,Q[1]+.7),s=mix(tall?U*.74:U*1.05,tall?U*.66:U*.72,q),y=L.top+(tall?mix(U*5.6,U*3.5,q):mix(U*4.1,U*2.55,q))+Math.sin(t*1.1)*U*.05,off=(1-ramp(t,0,1.6))**3*W;
+  title(c,L,'Boeing 737-800',pop(t,at(0,'A Boeing')));jet(c,L.cx-off+(tall?0:q*U*2.4),y,s,{wing:1,tip:SKIN});
+  fade(c,pop(t,at(0,'different'))*(1-q),()=>txt(c,'?',L.cx,L.top+(tall?U*9.4:U*6.5),U*1.7,900,'center',CA));
+  const g=U*.35,w=tall?W-2*L.m:(W-2*L.m-2*g)/3,h=tall?U*2.15:U*2.95,y0=L.top+(tall?U*5.2:U*3.95);
+  TRIO.forEach((r,i)=>fade(c,pop(t,at(1,r[4])-.5),()=>{const x=tall?L.m:L.m+i*(w+g),Y=tall?y0+i*(h+g*.8):y0;box(c,x,Y,w,h,U*.18,PANEL);const k=ramp(t,at(1,r[4])-.1,at(1,r[4])+.3),qq=pop(t,at(2,'Each one')+i*.25),ch=tall?U*.85:U*.82;
+    if(tall){txt(c,r[0],x+U*.35,Y+U*.52,L.f*1.05,600,'left','#d3e2f1');fade(c,k,()=>code(c,r[1],x+U*.35,Y+U*1.38,ch,r[2],'left'));fade(c,qq,()=>i<2?txt(c,r[3],x+w-U*.35,Y+U*1.38,L.f*1.05,800,'right',r[2]):lines(c,r[3],x+w-U*.35,Y+U*.52,L.f*1.05,800,U*4,'right',r[2]))}
+    else{txt(c,r[0],x+w/2,Y+U*.5,L.f*1.05,600,'center','#d3e2f1');fade(c,k,()=>code(c,r[1],x+w/2,Y+U*1.4,Math.min(ch,w*.9/r[1].length/.8),r[2]));fade(c,qq,()=>txt(c,r[3],x+w/2,Y+U*2.5,L.f*1.12,800,'center',r[2]))}}))}
+function sPlan(c,L,t){const{U,W,tall}=L;title(c,L,'The ICAO code',pop(t,Q[3]+.1));const w=tall?W-2*L.m:U*7.6,h=tall?U*6.3:U*5,x=tall?L.m:L.m,y=L.top+(tall?U*1.7:U*1.45),a=pop(t,at(3,'It goes in')-.3),k=pop(t,at(3,'It goes in')+.7);
+  if(!tall||a<1)fade(c,tall?pop(t,at(3,'four'))*(1-a):pop(t,at(3,'four')),()=>{const X=tall?L.cx:W-L.m-U*2.9,Y=tall?L.top+U*5:L.top+U*2.7;code(c,'B738',X,Y,tall?U*2:U*1.6,CI);txt(c,'up to four characters',X,Y+U*1.5,L.f*1.05,600,'center','#d3e2f1')});
+  fade(c,a,()=>{box(c,x,y,w,h,U*.12,'#fff');txt(c,'Flight plan',x+U*.4,y+U*.6,U*.5,900,'left',K);
+    [['Aircraft identification','XXX123'],['Type of aircraft',null],['Departure and time','EIDW 0800'],['Destination','LEMD']].forEach((r,i)=>{const Y=y+U*(1.45+i*(tall?1.2:.93));c.fillStyle='#c7d3df';c.fillRect(x+U*.4,Y+U*(tall?.56:.44),w-U*.8,U*.03);txt(c,r[0],x+U*.4,Y,L.f*.98,600,'left',K);if(r[1])txt(c,r[1],x+w-U*.4,Y,L.f*1.05,800,'right',K);else{fade(c,k,()=>code(c,'B738',x+w-U*.4,Y,U*(.82+.12*Math.sin(clamp((t-at(3,'It goes in')-.7)/.6)*Math.PI)),CI,'right'))}})});
+  fade(c,pop(t,at(3,'How does')),()=>txt(c,'How does it fly?',tall?L.cx:W-L.m-U*2.9,tall?y+h+U*1.4:L.top+U*5.6,U*.66,900,'center',CI))}
+/* two climbs: same path keeps the code, different path earns a new one */
+function sClimb(c,L,t){const{U,W,tall}=L,q=Q[4],g=U*.45,w=tall?W-2*L.m:(W-2*L.m-g)/2,h=tall?U*5.15:U*5.5,y0=L.top+(tall?U*1.4:U*1.3);title(c,L,'When does ICAO add a code?',pop(t,q+.1));
+  [['Flies alike: same code',1,Q[4]+.5],['Flies differently: new code',0,at(4,'performs')]].forEach(([n,same,a],i)=>fade(c,pop(t,a),()=>{const x=tall?L.m:L.m+i*(w+g),y=tall?y0+i*(h+g):y0;box(c,x,y,w,h,U*.18,PANEL);txt(c,n,x+U*.35,y+U*.55,L.f*1.15,800);c.fillStyle='#2a6f58';c.fillRect(x,y+h-U*.5,w,U*.22);
+    const k=glide(t,a+.3,a+3),fly=(steep,col,lab,d)=>{const pt=v=>[x+U*.6+(w-U*2.1)*v,y+h-U*.75-(h-U*2.7)*steep*Math.pow(v,1.7)-d*v];c.save();c.strokeStyle=col;c.lineWidth=U*.07;c.setLineDash([U*.16,U*.12]);c.beginPath();for(let j=0;j<=30*k;j++)c[j?'lineTo':'moveTo'](...pt(j/30));c.stroke();c.restore();const p=pt(k),r=pt(k-.01);dart(c,p[0],p[1],U*.42,Math.atan2(p[1]-r[1],p[0]-r[0])+Math.PI/2,col);fade(c,ramp(k,.75,1),()=>tag(c,lab,p[0]-U*.75,p[1]-(d?U*.0:0),L.f,col,K,'right'))};
+    if(same){fly(.86,CI,'B738',U*.55);fly(.8,CI,'B738',-U*.35)}else{fly(.98,CA,'New code',U*.1);fly(.42,CI,'B738',0)}}))}
+function rowJets(c,L,t,R,top){const{U,W,tall}=L,n=R.length,H=L.capY-top-U*(tall?.9:.8);R.forEach((r,i)=>fade(c,pop(t,r.a),()=>{const s=tall?U*.5:U*.4,x=tall?L.m+s*5.5:L.m+(W-2*L.m)*(i+.5)/n,y=tall?top+H*(i+.5)/n:top+U*1.35;jet(c,x,y,s,r.o);const f=L.f*1.05;
+    if(tall){txt(c,r.name,L.m,y-s*3.1,f*1.1,800);fade(c,pop(t,r.b),()=>code(c,r.code,W-L.m,y+s*.1,U*(r.code.length>3?.72:.85),r.col,'right'))}else{txt(c,r.name,x,y+s*2.9,f*1.1,800,'center');fade(c,pop(t,r.b),()=>code(c,r.code,x,y+s*2.9+U*1.15,U*1.05,r.col))}}))}
+function sTrio(c,L,t){title(c,L,'One code or two?',pop(t,Q[5]+.1));const b=at(5,'both'),m=at(5,'The newer');rowJets(c,L,t,[{name:'Passenger 737-800',o:{wing:1,tip:SKIN},a:Q[5]+.2,b,code:'B738',col:CI},{name:'Cargo 737-800',o:{wing:1,tip:SKIN,cargo:1},a:at(5,'one converted'),b,code:'B738',col:CI},{name:'737 MAX 8',o:{wing:1,max:1,tip:SKIN,col:'#fff'},a:m,b:at(5,'B three'),code:'B38M',col:CI}],L.top+L.U*(L.tall?1.2:1.7))}
+function sBoard(c,L,t){const{U,W,tall}=L;title(c,L,'The IATA code',pop(t,Q[6]+.1));const x=L.m,w=W-2*L.m,y=L.top+U*(tall?1.7:1.35),R=[['08:00','Madrid','73H'],['08:25','Lisbon','32N'],['09:10','Boston','789'],['09:40','Milan','73H']],rh=U*(tall?1.35:.98),a=at(6,'It goes in'),f=tall?U*.5:U*.56;
+  fade(c,pop(t,Q[6]+.3),()=>{box(c,x,y,w,rh*(R.length+.85),U*.16,'#071a2e');['Time','To','Aircraft'].forEach((n,i)=>txt(c,n,i===2?x+w-U*.4:x+[U*.4,w*(tall?.27:.24)][i],y+rh*.42,L.f,600,i===2?'right':'left','#d3e2f1'));R.forEach((r,i)=>{const Y=y+rh*(i+1.27);c.fillStyle='#ffffff22';c.fillRect(x+U*.3,Y-rh/2,w-U*.6,U*.025);txt(c,r[0],x+U*.4,Y,f,800);txt(c,r[1],x+w*(tall?.27:.24),Y,f,800);fade(c,pop(t,a+i*.2),()=>code(c,r[2],x+w-U*.4,Y,U*.74,CA,'right'))})});
+  fade(c,pop(t,at(6,'What is')),()=>txt(c,'What’s on offer?',L.cx,y+rh*(R.length+.85)+U*(tall?1.3:.62),U*(tall?.72:.6),900,'center',CA))}
+function sSplit(c,L,t){const{U,W,tall}=L,k=pop(t,Q[7]+.2);fade(c,k,()=>{if(tall){txt(c,'One ICAO type',L.m,L.top+U*.35,U*.62,900);code(c,'B738',W-L.m,L.top+U*.35,U*.8,CI,'right')}else{txt(c,'One ICAO type',L.m,L.top+U*.35,U*.92,900);code(c,'B738',L.m+U*7.1,L.top+U*.35,U*.95,CI,'left')}});
+  rowJets(c,L,t,[{name:'Standard',o:{},a:at(7,'Seven three eight')-.4,b:at(7,'Seven three eight'),code:'738',col:CA},{name:'Winglets',o:{wing:glide(t,at(7,'winglets')-.3,at(7,'winglets')+.5)},a:at(7,'Seven three H')-.4,b:at(7,'Seven three H'),code:'73H',col:CA},{name:'Freighter with winglets',o:{wing:1,cargo:1},a:at(7,'Seven three K')-.4,b:at(7,'Seven three K'),code:'73K',col:CA}],L.top+U*(tall?1.2:1.7))}
+/* IATA codes on the left, ICAO codes on the right. k: how far the lines are drawn; back: 0..1 the way back */
+function mapping(c,x,y,w,h,I,A,o){const{hot,k=1,back=0,u}=o,n=I.length,m=A.length,ch=Math.min(u,h/n*.72),cH=Math.min(u*1.3,h/m*.72),xL=x+codeW(I[0]||'XXX',ch),xR=x+w-codeW(A[0],cH),yy=(i,n)=>y+h*(i+.5)/n;
+  const link=(i,j,kk,col,lw)=>{const a=yy(i,n),b=yy(j,m),p=v=>{const e=v*v*(3-2*v);return[mix(xL+u*.2,xR-u*.2,v),mix(a,b,e)]};c.strokeStyle=col;c.lineWidth=lw;c.beginPath();for(let q=0;q<=40*kk;q++)c[q?'lineTo':'moveTo'](...p(q/40));c.stroke();return p};
+  I.forEach((s,i)=>A.forEach((b,j)=>{const on=hot===undefined||hot===s;link(i,j,k,on?'#ffffffcc':'#ffffff33',u*(on?.07:.05))}));
+  I.forEach((s,i)=>{const on=hot===undefined||hot===s;c.save();c.globalAlpha*=on?1:.45;code(c,s,x,yy(i,n),ch,CA,'left');c.restore()});A.forEach((s,j)=>code(c,s,x+w,yy(j,m),cH,CI,'right'));
+  if(back>0)I.forEach((s,i)=>{const p=link(i,0,0,'#0000',1),v=1-back*.86,[X,Y]=p(v);c.beginPath();c.arc(X,Y,u*.3,0,TAU);c.fillStyle=CI;c.fill();txt(c,'?',X,Y,u*.42,900,'center',K)})}
+function sMap(c,L,t){const{U,W,tall}=L,a=at(8,'From seven'),b=at(8,'But from');title(c,L,t<b?'73H means B738':'B738 could mean any of these',pop(t,t<b?a:b));
+  const y=L.top+U*(tall?2:1.4),h=L.capY-y-U*(tall?1.6:1.2),w=tall?W-2*L.m:U*11.5,x=tall?L.m:L.cx-w/2;fade(c,pop(t,Q[8]),()=>mapping(c,x,y,w,h,['738','73H','73U','73K'],['B738'],{hot:t>a&&t<b?'73H':undefined,k:t<a?glide(t,Q[8]+.4,a):1,back:glide(t,b+.4,b+1.8),u:U*(tall?.95:1.15)}))}
+function sSeats(c,L,t){const{U,W,tall}=L,q9=t<Q[10],len=tall?U*10.6:U*14,cx=tall?W-L.m-U*1.35:L.cx,cy=tall?L.top+U*6.7:L.top+U*4.3;
+  const type=at(9,'The type'),conf=at(9,'The configuration'),x0=L.m;
+  let rows=QF,o={},str='',col=CS;
+  if(q9){title(c,L,'Type and configuration',pop(t,Q[9]+.1));o.fillK=glide(t,conf,conf+2);const hot=show(t,type,conf);o.edge=blend(SKIN,CI,Math.max(hot,ramp(t,type,type+.4)))}
+  else if(t<Q[11]){const z=at(10,'That\'s a');title(c,L,t<z?'Reading a configuration':tall?'Qantas':'Qantas 737-800',t<z?pop(t,Q[10]+.1):pop(t,z))}
+  else if(t<Q[12]){rows=FR;o.fillK=glide(t,Q[11]+.2,Q[11]+2.2);title(c,L,tall?'Ryanair':'Ryanair 737-800',pop(t,Q[11]+.1))}
+  else{const m=at(12,'moving'),n=mix(3,7,glide(t,m,m+2.4)),r=Math.round(n);rows=[...Array(r).fill(['B',3]),...Array(30-r).fill(['Y',3])];o.divider=n;str=`C${r*4}Y${(30-r)*6}`;title(c,L,'Moving the divider',pop(t,Q[12]+.1))}
+  cabin(c,L,cx,cy,len,rows,o);
+  const ch=tall?U*.62:U*1.15,cy2=L.top+U*(tall?2.3:1.95),X=tall?x0:L.cx,al=tall?'left':'center',W2=tall?U*4.6:W;
+  if(q9){const A=[['The type','is the aircraft that flies',CI,'B738',type],['The configuration','is how the cabin is fitted out',CS,'C12Y162',conf]];A.forEach((r,i)=>fade(c,pop(t,r[4]),()=>{if(tall){const y=L.top+U*(2.6+i*4.2);tag(c,r[0],x0,y,L.f*1.1,r[2],K,'left');lines(c,r[1],x0,y+U*.95,L.f*1.05,600,W2)}else{const y=i?L.top+U*6.45:L.top+U*2.1;c.font=`800 ${L.f*1.15}px ${FONT}`;const w=c.measureText(r[0]).width+L.f*1.15*.9;tag(c,r[0],L.m,y,L.f*1.15,r[2],K,'left');txt(c,r[1],L.m+w+U*.3,y,L.f*1.15,600)}}))}
+  else if(t<Q[11]){const a=at(10,'C is'),b=at(10,'Y is'),d=at(10,'means twelve'),e=at(10,'one hundred and sixty-two economy'),full=t>at(10,'So C'),g=i=>i<3?CS:NOPE;fade(c,pop(t,a),()=>{if(full)code(c,'C12Y162',X,cy2,ch,g,al);else{code(c,'C',tall?x0:L.cx-U*3,cy2,ch,CS,al);txt(c,'Business',tall?x0+ch:L.cx-U*2.4,cy2,L.f*1.2,800,'left',CS);fade(c,pop(t,b),()=>{code(c,'Y',tall?x0:L.cx+U*1,cy2+(tall?U*1:0),ch,NOPE,al);txt(c,'Economy',tall?x0+ch:L.cx+U*1.6,cy2+(tall?U*1:0),L.f*1.2,800)})}});
+    const yy=tall?L.top+U*4.2:L.top+U*6.4;fade(c,pop(t,d),()=>txt(c,'12 business',tall?x0:L.cx+U*5.4,yy,L.f*1.25,800,tall?'left':'center',CS));fade(c,pop(t,e),()=>txt(c,'162 economy',tall?x0:L.cx-U*1.5,yy+(tall?U*.8:0),L.f*1.25,800,tall?'left':'center'))}
+  else if(t<Q[12]){fade(c,pop(t,at(11,'Y one')),()=>code(c,'Y189',X,cy2,ch*(tall?1.4:1),NOPE,al));fade(c,pop(t,at(11,'but still')),()=>{if(tall){txt(c,'Still',x0,L.top+U*4.2,L.f*1.25,800);code(c,'B738',x0,L.top+U*5.1,U*.85,CI,'left')}else{txt(c,'Still',L.cx-U*2.1,L.top+U*6.45,U*.5,800,'right');code(c,'B738',L.cx-U*1.8,L.top+U*6.45,U*.72,CI,'left')}})}
+  else{fade(c,pop(t,Q[12]+.2),()=>code(c,str,X,cy2,ch,i=>i<str.indexOf('Y')?CS:NOPE,al));const s='Middle seats in business are left empty';fade(c,pop(t,at(12,'turns')),()=>tall?lines(c,s,x0,L.top+U*4,L.f*1.1,600,W2):txt(c,s,L.cx,L.top+U*6.45,L.f*1.15,600,'center'))}}
+function sCharge(c,L,t){const{U,W,tall}=L,z=at(13,'none of'),y0=L.top+U*(tall?2:1.6);title(c,L,'What sets the charge?',pop(t,Q[13]+.1));
+  TRIO.forEach((r,i)=>fade(c,pop(t,Q[13]+.4+i*.2),()=>{const x=tall?L.m:L.m+(W-2*L.m)*[.1,.4,.79][i],y=tall?y0+i*U*1.15:y0,k=ramp(t,z,z+.5);c.save();c.globalAlpha*=mix(1,.3,k);code(c,r[1],x,y,U*.85,r[2],tall?'left':'center');c.restore()}));
+  const R=[['Distance','how far it flew','The charge depends'],['Weight factor','from maximum take-off weight','on weight'],['Unit rate','set by each country','on weight']],g=U*.75,w=tall?W-2*L.m:(W-2*L.m-2*g)/3,h=tall?U*1.75:U*2.7,Y=L.top+U*(tall?5.7:3.6),hot=ramp(t,at(13,'And weight'),at(13,'And weight')+.4);
+  R.forEach((r,i)=>fade(c,pop(t,at(13,r[2])+(i===2?.7:0)),()=>{const x=tall?L.m:L.m+i*(w+g),y=tall?Y+i*(h+U*.6):Y,on=i===1?hot:0;box(c,x,y,w,h,U*.18,blend(PANEL,CG,on));txt(c,r[0],tall?x+U*.35:x+w/2,y+U*(tall?.6:.8),U*.58,900,tall?'left':'center',on>.5?K:INK);lines(c,r[1],tall?x+U*.35:x+w/2,y+U*(tall?1.22:1.55),L.f*.98,600,w-U*.5,tall?'left':'center',on>.5?K:'#d3e2f1');if(i)txt(c,'×',tall?L.cx:x-g/2,tall?y-U*.3:y+h/2,U*.6,900,'center')}))}
+function sWeight(c,L,t){const{U,W,tall}=L,a=at(14,'seventy and'),b=at(14,'up to'),e=at(14,'Every'),d=at(14,'the heaviest');title(c,L,'Same type, different weight',pop(t,Q[14]+.1));
+  const s=tall?U*.5:U*.62,full=tall?W-2*L.m-U*1.6:U*4.6;[['70.5 t',100,a],['79.0 t',105.9,b]].forEach((r,i)=>fade(c,pop(t,r[2]),()=>{const y=L.top+U*(tall?3.1+i*5.3:2.65+i*2.85),x=L.m+s*5.5;jet(c,x,y,s,{wing:1,tip:SKIN});txt(c,r[0],tall?W-L.m:x+s*5.6,y-(tall?U*.6:U*.55),U*(tall?.75:.72),900,tall?'right':'left',CG);fade(c,pop(t,e+i*.2),()=>code(c,'B738',tall?W-L.m:x+s*5.6,y+U*(tall?.35:.35),U*(tall?.6:.62),CI,tall?'right':'left'));
+    const bx=tall?L.m:W-L.m-full,by=tall?y+U*1.75:y-U*.35,g=glide(t,d-.4+i*.25,d+.7+i*.25);if(g>0){const w=full*r[1]/106,bh=U*.75;box(c,bx,by,w*g,bh,U*.1,NOPE);if(i&&g>=1){const v=full*100/106;box(c,bx+v,by,w-v,bh,U*.06,P);fade(c,pop(t,at(14,'about six')),()=>txt(c,'+6%',bx+w,by-U*.42,U*.56,900,'right',P))}txt(c,'Charge',bx+U*.25,by+bh/2,L.f*1.05,800,'left',K)}}))}
+function sReg(c,L,t){const{U,W,tall}=L,a=at(15,'the registration'),b=at(15,'and the weight'),n=at(15,'If no'),s=tall?U*.76:U*1.02,x=L.cx,y=L.top+(tall?U*4.6:U*3.45);title(c,L,'This exact aircraft',pop(t,Q[15]+.1));jet(c,x,y,s,{wing:1,tip:SKIN,reg:t>a-.1?'XX-ABC':null});
+  const R=[['Registration','XX-ABC',a],[t<n?'Declared weight':'No weight declared',t<n?'74.9 t':'Heaviest of its type',b]],g=U*.4,w=tall?W-2*L.m:(W-2*L.m-g)/2,h=tall?U*1.9:U*1.5,Y=L.top+U*(tall?7.6:5.35);R.forEach((r,i)=>fade(c,pop(t,r[2]),()=>{const X=tall?L.m:L.m+i*(w+g),yy=tall?Y+i*(h+g):Y,k=i?ramp(t,n,n+.4):0;box(c,X,yy,w,h,U*.18,blend(CG,P,k));txt(c,r[0],X+U*.35,yy+h*.27,L.f*1.05,600,'left',K);txt(c,r[1],X+U*.35,yy+h*.67,U*.62,900,'left',K)}))}
+function sEnd(c,L,t){const{U,W,tall}=L,R=[['How does it fly?','ICAO code','B738',CI,'How does','That\'s'],['What’s on offer?','IATA code','73H',CA,'What\'s','The IATA'],['How is the cabin laid out?','Configuration','C12Y162',CS,'How is','The conf'],['Which exact aircraft?','Registration','XX-ABC',CG,'And which','The reg']],h=(L.capY-L.top-U*(tall?1:.8))/4;
+  R.forEach((r,i)=>fade(c,pop(t,at(16,r[4])),()=>{const y=L.top+h*(i+.5)-(tall?0:U*.1),k=pop(t,at(16,r[5]));if(tall){txt(c,r[0],L.m,y-U*.75,U*.56,800);fade(c,k,()=>{code(c,r[2],L.m,y+U*.25,U*.85,r[3],'left');txt(c,r[1],W-L.m,y+U*.25,L.f*(r[2].length>6?.95:1.05),600,'right',r[3])})}else{txt(c,r[0],L.m,y,U*.58,800);fade(c,k,()=>{code(c,r[2],W*.505,y,U*.76,r[3],'left');txt(c,r[1],W-L.m,y,L.f*1.15,800,'right',r[3])})}}))}
+
+const SC=[[0,3,sNames],[3,4,sPlan],[4,5,sClimb],[5,6,sTrio],[6,7,sBoard],[7,8,sSplit],[8,9,sMap],[9,13,sSeats],[13,14,sCharge],[14,15,sWeight],[15,16,sReg],[16,17,sEnd]];
+let layer=null;
+function drawFilm(c,W,H,t){t=clamp(t,0,LEN-.01);const L=layout(W,H);c.save();c.globalAlpha=1;sky(c,L,t);
+  for(const[a,b,fn]of SC){const x=Q[a],y=Q[b],k=Math.min(a?ramp(t,x,x+.3):1,b<17?1-ramp(t,y-.3,y):1);if(t<x&&a||t>=y||k<=0)continue;if(k>=1){c.save();fn(c,L,t);c.restore()}
+    else{const m=c.getTransform(),q=Math.hypot(m.a,m.b)||1;layer||=document.createElement('canvas');layer.width=Math.round(W*q);layer.height=Math.round(H*q);const l=layer.getContext('2d');l.setTransform(q,0,0,q,0,0);fn(l,L,t);c.globalAlpha=k;c.drawImage(layer,0,0,W,H);c.globalAlpha=1}}
+  CAP.forEach((s,i)=>fade(c,show(t,Q[i]+(i?.1:-1),Q[i+1]+.1,.25),()=>{const f=L.tall?L.U*.5:L.U*.46;c.font=`600 ${f}px ${FONT}`;const w=wrap(c,s,L.W*.88);w.forEach((l,j)=>txt(c,l,L.cx,L.capY+(j-(w.length-1)/2)*f*1.25,f,600,'center'))}));c.restore()}
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),film=$('film');
+function fit(cv,h){const w=cv.clientWidth,H=h(w),d=Math.min(devicePixelRatio||1,2);cv.style.height=H+'px';cv.width=Math.round(w*d);cv.height=Math.round(H*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,H]}
+
+const POSTER=Q[3]-.6;let F,t=0,on=false,last=0;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$('seek').max=LEN;$('ch').innerHTML=CHAP.map((c,i)=>`<button id="c${i}">${c[0]}</button>`).join('');
+const btns=CHAP.map((c,i)=>$('c'+i)),cues=CHAP.map(c=>c[1]?Q[c[1]]:0),voice=new Audio();let sound=true,heard=false;voice.preload='auto';
+fetch('narration.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>voice.src=URL.createObjectURL(b)).catch(()=>voice.src='narration.mp3');
+voice.addEventListener('error',()=>{heard=false;$('snd').textContent='No sound';$('snd').disabled=true});
+function ui(){$('play').textContent=on?'Pause':t>=LEN?'Replay':'Play';$('big').hidden=on||t>0;$('seek').value=t;$('time').textContent=mmss(t)+' / '+mmss(LEN);let k=0;cues.forEach((c,i)=>{if(t>=c-.01)k=i});btns.forEach((b,i)=>{const v=String(i===k);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)})}
+function paint(){drawFilm(F[0],F[1],F[2],t===0&&!on?POSTER:t);ui()}
+/* the narration is the clock while it plays; without it the film runs on its own */
+function tick(n){if(!on)return;if(last)t=Math.min(LEN,t+Math.min(.1,(n-last)/1000));last=n;if(heard&&!voice.ended&&Math.abs(voice.currentTime-t)>.12)t=Math.min(LEN,voice.currentTime);if(t>=LEN)on=false;paint();if(on)requestAnimationFrame(tick);else voice.pause()}
+function seek(x){t=x;try{voice.currentTime=x}catch{}}
+function go(v){on=v;last=0;heard=false;if(on){if(t>=LEN)t=0;seek(t);voice.muted=!sound;voice.play().then(()=>{heard=on;if(!on)voice.pause()}).catch(()=>{});requestAnimationFrame(tick)}else voice.pause();ui()}
+$('play').addEventListener('click',()=>go(!on));$('big').addEventListener('click',()=>go(true));film.addEventListener('click',()=>go(!on));
+$('snd').addEventListener('click',()=>{sound=!sound;voice.muted=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',String(sound))});
+
+$('seek').addEventListener('input',e=>{const x=+e.target.value;go(false);seek(x);paint()});
+btns.forEach((b,i)=>b.addEventListener('click',()=>{const was=on;seek(cues[i]);paint();if(!was)go(true)}));
+
+
+
+/* decode a code: ICAO, IATA, model */
+const T=`A319|319|Airbus A319
+A319|32D|Airbus A319, sharklets
+A320|320|Airbus A320
+A320|32A|Airbus A320, sharklets
+A321|321|Airbus A321
+A321|32B|Airbus A321, sharklets
+A19N|31N|Airbus A319neo
+A20N|32N|Airbus A320neo
+A21N|32Q|Airbus A321neo, LR and XLR
+A332|332|Airbus A330-200
+A332|33X|Airbus A330-200 freighter
+A333|333|Airbus A330-300
+A333|33Y|Airbus A330-300 freighter
+A338|338|Airbus A330-800
+A339|339|Airbus A330-900
+A342|342|Airbus A340-200
+A343|343|Airbus A340-300
+A345|345|Airbus A340-500
+A346|346|Airbus A340-600
+A359|359|Airbus A350-900
+A35K|351|Airbus A350-1000
+A388|388|Airbus A380-800
+A306|AB6|Airbus A300-600
+A306|ABY|Airbus A300-600 freighter
+BCS1|221|Airbus A220-100
+BCS3|223|Airbus A220-300
+B733|733|Boeing 737-300
+B733|73C|Boeing 737-300, winglets
+B733|73Y|Boeing 737-300 freighter
+B734|734|Boeing 737-400
+B734|73P|Boeing 737-400 freighter
+B735|735|Boeing 737-500
+B735|73E|Boeing 737-500, winglets
+B736|736|Boeing 737-600
+B737|73G|Boeing 737-700
+B737|73W|Boeing 737-700, winglets
+B738|738|Boeing 737-800
+B738|73H|Boeing 737-800, winglets
+B738|73U|Boeing 737-800 freighter
+B738|73K|Boeing 737-800 freighter, winglets
+B739|739|Boeing 737-900 and 900ER
+B739|73J|Boeing 737-900, winglets
+B37M|7M7|Boeing 737 MAX 7
+B38M|7M8|Boeing 737 MAX 8
+B39M|7M9|Boeing 737 MAX 9
+B3XM|7MJ|Boeing 737 MAX 10
+B744|744|Boeing 747-400
+B744|74E|Boeing 747-400 combi
+B744|74Y|Boeing 747-400 freighter
+B748|74H|Boeing 747-8 passenger
+B748|74N|Boeing 747-8 freighter
+B752|752|Boeing 757-200
+B752|75W|Boeing 757-200, winglets
+B752|75F|Boeing 757 freighter
+B753|753|Boeing 757-300
+B762|762|Boeing 767-200
+B762|76X|Boeing 767-200 freighter
+B763|763|Boeing 767-300 and 300ER
+B763|76W|Boeing 767-300ER, winglets
+B763|76Y|Boeing 767-300 freighter
+B764|764|Boeing 767-400ER
+B772|772|Boeing 777-200 and 200ER
+B77L|77L|Boeing 777-200LR
+B77L|77X|Boeing 777 freighter
+B773|773|Boeing 777-300
+B77W|77W|Boeing 777-300ER
+B788|788|Boeing 787-8
+B789|789|Boeing 787-9
+B78X|781|Boeing 787-10
+E170|E70|Embraer 170
+E75S|E75|Embraer 175, short wing
+E75L|E7W|Embraer 175, long wing
+E190|E90|Embraer 190
+E195|E95|Embraer 195
+E290|290|Embraer E190-E2
+E295|295|Embraer E195-E2
+CRJ2|CR2|CRJ200
+CRJ7|CR7|CRJ700
+CRJ9|CR9|CRJ900
+CRJX|CRK|CRJ1000
+AT43|AT4|ATR 42-300
+AT45|AT5|ATR 42-500
+AT46|ATR|ATR 42-600
+AT72|AT7|ATR 72-200
+AT73|ATR|ATR 72-210
+AT75|ATR|ATR 72-500
+AT76|ATR|ATR 72-600
+DH8D|DH4|Dash 8-400
+MD11|M11|MD-11
+MD11|M1F|MD-11 freighter
+C919|919|Comac C919`.split('\n').map(l=>l.split('|'));
+const FAM={737:['Boeing 737',/^Boeing 737/],777:['Boeing 777',/^Boeing 777/],'73F':['Boeing 737 freighter',/^Boeing 737.*freighter/],'74F':['Boeing 747 freighter',/^Boeing 747.*freighter/],'76F':['Boeing 767 freighter',/^Boeing 767.*freighter/],ATR:['ATR 42 and ATR 72',/^ATR/]};
+const CAB={F:['First',CI],P:['First, premium',CI],J:['Business, premium',CS],C:['Business',CS],W:['Premium economy',CG],Y:['Economy',NOPE]},FREIGHT={LL:'containers and pallets (unit load positions)',PP:'pallet positions'};
+$('ex').innerHTML=['B738','73H','73K','B77L','ATR','C12Y162','Y189','P12F24C100Y264LL10PP12'].map(x=>`<button data-c="${x}">${x}</button>`).join('');
+const uniq=a=>[...new Set(a)],ans=(h,b,p,k='')=>`<div class="ans"><h3>${h}</h3><b class="${k}">${b}</b>${p?`<p>${p}</p>`:''}</div>`,btn=x=>`<button data-c="${x}">${x}</button>`,and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+let M,VIEW=null;
+function decode(){const s=$('q').value.toUpperCase().replace(/[^A-Z0-9]/g,'');let h='';VIEW=null;
+  const ic=T.filter(r=>r[0]===s),ia=T.filter(r=>r[1]===s),cf=/^(?:(LL|PP|[FPJCWY])(\d{1,3}))+$/.test(s)?[...s.matchAll(/(LL|PP|[FPJCWY])(\d{1,3})/g)].map(m=>[m[1],+m[2]]):null;
+  if(ic.length){VIEW={I:ic.map(r=>r[1]),A:[s]};h=ans('This is an ICAO type code',s,'Used in the flight plan and by air traffic control.','i')+ans('It covers',ic[0][2].split(/,| freighter/)[0],ic.length>1?`${ic.length} versions share it in this list, so the ICAO code alone won’t tell you which one flew.`:'This list has only one IATA code for it.')+ans('IATA codes it could be','','<span class="chips" style="flex-direction:column">'+ic.map(r=>`<span>${btn(r[1])}&ensp;${r[2]}</span>`).join('')+'</span>')}
+  else if(FAM[s]){const R=T.filter(r=>FAM[s][1].test(r[2])),A=uniq(R.map(r=>r[0]));VIEW={I:[s],A};h=ans('This is an IATA family code',s,'Used when the exact version isn’t given.','a')+ans('It covers',FAM[s][0],'The exact version is unknown, so the ICAO code is too.')+ans('ICAO codes it could be','',`<span class="chips">${A.map(btn).join('')}</span>`)}
+  else if(ia.length){const r=ia[0],sib=T.filter(x=>x[0]===r[0]);VIEW={I:sib.map(x=>x[1]),A:[r[0]],hot:s};h=ans('This is an IATA type code',s,'Used in schedules and bookings.','a')+ans('It means',r[2])+ans('ICAO type code',r[0],sib.length>1?`Shared with ${and(sib.filter(x=>x[1]!==s).map(x=>`${x[1]} (${x[2]})`))}.`:'','i')}
+  else if(cf){const seats=cf.filter(x=>CAB[x[0]]),n=seats.reduce((a,x)=>a+x[1],0),fr=cf.filter(x=>FREIGHT[x[0]]);VIEW={seats};h=ans('This is a seat configuration',s,'It describes one airline’s cabin. It doesn’t say which aircraft type it is.','s')+ans('Seats',n.toLocaleString('en-GB'),seats.map(x=>`${x[1]} ${CAB[x[0]][0].toLowerCase()} (${x[0]})`).join('<br>'))+(fr.length?ans('Freight','',fr.map(x=>`${x[1]} ${FREIGHT[x[0]]} (${x[0]})`).join('<br>')):'')}
+  else h=ans('Not in this list',s?s.slice(0,24):'Type a code',/^[A-Z]{1,2}-?[A-Z0-9]{3,5}$/.test(s)&&s.length>=5?'It might be a registration, which names one individual aircraft.':'This page covers common airliners. A configuration looks like C12Y162, with a letter then a number for each cabin.');
+  $('out').innerHTML=h;$('ex').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===s)));$('map').setAttribute('aria-label',VIEW?.A?`${VIEW.I.join(', ')} linked to ${VIEW.A.join(', ')}`:VIEW?'One square for each seat, coloured by cabin':'No picture for this code');drawMap()}
+function drawMap(){if(!M)return;const[c,W,H]=M;c.fillStyle='#103760';c.fillRect(0,0,W,H);if(!VIEW)return txt(c,'?',W/2,H/2,H*.4,900,'center',NE);const p=W*.05;
+  if(VIEW.A){const f=Math.max(14,W*.026);txt(c,'IATA',p,p*.9,f,800,'left',CA);txt(c,'ICAO',W-p,p*.9,f,800,'right',CI);return mapping(c,p,p*1.6,W-2*p,H-p*2.4,VIEW.I,VIEW.A,{hot:VIEW.hot,u:Math.min(W*.085,H*.2)})}
+  const all=VIEW.seats.flatMap(([k,n])=>Array(n).fill(CAB[k][1])),n=all.length;if(!n)return;let g=Math.sqrt((W-2*p)*(H-2*p)/n);while(Math.floor((W-2*p)/g)*Math.floor((H-2*p)/g)<n)g*=.98;g=Math.min(g,W*.06);const r=Math.floor((H-2*p)/g),cols=Math.ceil(n/r),x0=(W-cols*g)/2,y0=(H-r*g)/2;all.forEach((k,i)=>box(c,x0+Math.floor(i/r)*g+g*.1,y0+(i%r)*g+g*.1,g*.8,g*.8,g*.18,k))}
+$('q').addEventListener('input',decode);
+for(const id of['ex','out'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){$('q').value=b.dataset.c;decode()}});
+
+/* the same type at different weights */
+function price(){const w=+$('wt').value,km=+$('km').value,f=x=>Math.round(Math.sqrt(x/50)*100)/100,a=km/100*32.9*f(w),lo=km/100*32.9*f(70.5),hi=km/100*32.9*f(79),e=x=>'€'+x.toFixed(2);
+  $('wv').textContent=w.toFixed(1)+' tonnes';$('kv').textContent=km+' km';$('eur').textContent=e(a);$('b1').style.width=lo/hi*100+'%';$('b2').style.width=(a-lo)/hi*100+'%';
+  const d=Math.round((a/lo-1)*1000)/10;$('why').textContent=`Weight factor ${f(w).toFixed(2)}, the square root of ${w.toFixed(1)} ÷ 50. `+(d>0?`That is ${d}% more than the lightest 737-800 Boeing lists, which would pay ${e(lo)}.`:'This is the lightest 737-800 Boeing lists.')}
+$('wt').addEventListener('input',price);$('km').addEventListener('input',price);
+
+const TB=[['ICAO type code','B738','i','ICAO, in Doc 8643','Flight plans, air traffic control','Passenger or cargo, winglets, seats, exact weight'],['IATA type code','73H','a','IATA, in its schedules manual','Schedules, bookings','Seats, exact weight. A family code hides the version too'],['Seat configuration','C12Y162','s','The airline','Schedule messages, cabin plans','Which aircraft type it is'],['Registration','XX-ABC','g','The country of registration','Flight plans, fleet declarations','Nothing by itself: you look up the type and weight']];
+$('tb').innerHTML=TB.map(r=>`<tr><th scope="row">${r[0]}</th><td><b class="${r[2]}">${r[1]}</b></td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+
+$('src').innerHTML='Sources: '+[['ICAO Doc 8643 foreword','https://cfapps.icao.int/doc8643/Fo.en.pdf'],['FAA aircraft type designators','https://www.faa.gov/documentLibrary/media/Order/JO_7360.1G_Aircraft_Type_Designators_FINAL.pdf'],['IATA schedules manual, 2011 edition','https://usermanual.wiki/Pdf/242320788SSIMManualMarch2011.1329255234/html'],['List of type codes','https://en.wikipedia.org/wiki/List_of_aircraft_type_designators'],['IATA code list','https://www.flugzeuginfo.net/table_accodes_iata_en.php'],['Flight plan instructions','https://caa.gov.tt/wp-content/uploads/2020/07/Flight-Plan-Instructions.pdf'],['Qantas 737-800 seats','https://qantas.com/au/en/qantas-experience/onboard/seat-maps/boeing-737-800.html'],['Ryanair fleet','https://corporate.ryanair.com/about-us/our-fleet/'],['Moving cabin dividers','https://onemileatatime.com/insights/intra-europe-business-class'],['Boeing 737 airport planning document','https://www.boeing.com/content/dam/boeing/v2/airports/acaps/737NG_REV_C.pdf'],['EUROCONTROL Customer Guide to Charges, April 2026','https://www.eurocontrol.int/sites/default/files/2026-04/eurocontrol-customer-guide-to-charges.pdf'],['NAV CANADA customer guide','https://www.navcanada.ca/en/customer-guide-to-charges-jan-2025-en.pdf'],['US overflight fee formula','https://www.law.cornell.edu/cfr/text/14/187.53']].map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(', ')+'.';
+function size(){F=fit(film,w=>w>=900?Math.min(w*.5625,Math.max(420,innerHeight*.8)):w>560?w*.86:w*1.55);M=fit($('map'),w=>w<520?w*.72:w*.55);paint();drawMap()}
+decode();price();
+let lw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;size()}});ro.observe(document.body);
+Promise.all(['600','800','900'].map(w=>document.fonts.load(w+' 20px Overpass'))).then(size).catch(()=>{});
+}
+</script>
+</body>
+</html>

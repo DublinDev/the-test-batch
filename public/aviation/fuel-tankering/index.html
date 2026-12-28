@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How fuel tankering works</title>
+<meta name="description" content="Why airlines sometimes carry fuel they don’t need for the trip.">
+<meta name="claude:search" content="A narrated animated film on fuel tankering: why airlines carry extra fuel, what it costs to carry, why overflight charges do not change, the climate cost, and the EU 90% refuelling limit. Below, a person sets distance, prices and airport to see if tankering pays and whether the ReFuelEU rule counts it. Deep blue with pink and cream. Also: ReFuelEU Aviation Article 5, anti-tankering, UK SAF mandate, Lufthansa Frankfurt.">
+<link rel="stylesheet" href="../assets/fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#12406b;--deep:#0b2c4d;--ink:#fff;--soft:#d3e2f1;--p:#ff8cc6;--k:#0a2038;--cream:#f4e6b4;--c:#8cc4f5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b2c4d;--deep:#082038}}
+:root[data-theme=dark]{--bg:#0b2c4d;--deep:#082038}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,60px) max(4vw,16px)}.deep{background:var(--deep)}
+.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,3.2vw,40px);line-height:1.08;font-weight:800;margin:0 0 12px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch;color:var(--soft)}
+a{color:var(--p)}
+header.band{padding-block:clamp(18px,2.4vw,32px)}
+canvas{display:block;width:100%}
+#film{cursor:pointer;background:#0b2c4d}
+.stage{position:relative}
+#big{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;background:var(--p);border:4px solid var(--k);padding:0 0 0 8px;display:grid;place-items:center}
+#big[hidden]{display:none}#big svg{width:38px}@media(min-width:1000px){#big{left:68%;top:50%}}
+.bar{background:var(--deep);padding:10px max(4vw,16px) 14px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.row #seek{flex:1 1 140px;width:auto}
+button,select{font:600 16px/1.1 Overpass,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:none;border:2px solid #ffffff59;border-radius:4px;min-height:44px;padding:4px 14px;cursor:pointer}
+select{background:var(--deep);width:100%}
+button:hover{border-color:#fff}
+button[aria-pressed=true],#play{background:var(--p);border-color:var(--p);color:var(--k)}
+#play{width:92px}#snd{width:112px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--p);cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#time{font-variant-numeric:tabular-nums;font-size:15px}
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+label{font-weight:600}
+.pick{margin:0 0 18px}.pick h3{margin-bottom:8px}
+.ans{border-top:2px solid #ffffff40;padding:12px 0}.ans h3{font-size:16px;font-weight:600;color:var(--soft);margin:0 0 2px}.ans b{display:block;font-size:24px;line-height:1.2;font-weight:800;margin-bottom:4px}.ans p{margin:0}
+.ans b.r{color:var(--p)}.ans b.e{color:var(--cream)}
+.ans b.g{color:#9fe0c4}#gain{border-radius:6px}.sl{margin:0 0 10px}.sl label{display:flex;justify-content:space-between;gap:12px}.sl output{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:18px}
+.src{font-size:15px;max-width:95ch}
+@media(max-width:820px){.try,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<nav aria-label="Site" style="background:#0a2038;padding:0 max(4vw,16px)"><a href="../index.html" style="display:inline-flex;align-items:center;min-height:44px;color:#fff;font:600 16px Overpass,Arial,sans-serif;text-decoration:none">← All topics</a></nav>
+<header class="band"><div class="in"><h1>How fuel tankering works</h1></div></header>
+<div class="stage"><canvas id="film" role="img" aria-label="Animated, narrated film. An aircraft seen from above fills its wing tanks with fuel for the trip, a reserve, and extra fuel for the next flight, in pink. It flies between an airport where fuel is cheap and one where it is dear. The film shows the extra fuel burned to carry fuel, a worked example, why overflight charges stay the same, the climate cost, the EU rule to load at least 90 percent, and when a shortage is a valid reason."></canvas><button id="big" aria-label="Play the film with sound"><svg viewBox="0 0 24 24"><path d="M4 2l18 10L4 22z" fill="#0a2038"/></svg></button></div>
+<div class="bar"><div class="in">
+<div class="row"><button id="play">Play</button><input id="seek" type="range" min="0" max="100" step="0.05" value="0" aria-label="Position in the film"><span id="time">0:00</span><button id="snd" aria-pressed="true">Sound on</button></div>
+<div class="chips" id="ch" style="margin-top:10px"></div>
+</div></div>
+
+<section class="band deep"><div class="in">
+<h2>Does tankering pay?</h2>
+<p>Set the trip, the prices and the airport where the plane would skip buying fuel.</p>
+<div class="try"><div>
+<canvas id="gain" role="img"></canvas>
+<div style="margin-top:20px" id="sl"></div>
+<div id="picks"></div></div>
+<div id="out" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>The rules by place</h2>
+<div class="three">
+<div><h3>European Union</h3><p>An airline must load at least 90% of the fuel its flights need at each EU airport it leaves, averaged over the year. It covers airlines with 500 or more passenger flights a year from EU airports, or 52 cargo flights, and airports with over 800,000 passengers or 100,000 tonnes of freight.</p></div>
+<div><h3>Switzerland</h3><p>Zurich and Geneva are covered by the same rule, according to OPSGROUP’s January 2026 update.</p></div>
+<div><h3>United Kingdom</h3><p>There is no limit so far. The government asked for evidence on tankering between 16 June and 28 July 2026, after some in the industry said its sustainable fuel mandate may lead to more of it.</p></div>
+</div>
+</div></section>
+
+<section class="band deep"><div class="in">
+<h2>How this affects charges</h2>
+<div class="three">
+<div><h3>Overflight charges don’t move</h3><p>EUROCONTROL’s weight factor uses the highest certified maximum take-off weight in the flight manual. A plane full of extra fuel pays the same as the same plane flying light.</p></div>
+<div><h3>Carbon does move</h3><p>The fuel burned to carry fuel adds CO₂, and on flights covered by an emissions trading scheme that needs allowances. At €80 a tonne it adds about a quarter to the cost of carrying in this example.</p></div>
+<div><h3>A valid reason needs proof</h3><p>The EU allows a shortfall for fuel safety, including a shortage at an airport backed by an official notice to pilots (a NOTAM). In May 2026 the Commission said a steep price rise doesn’t qualify.</p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>Sources and limits</h2>
+<p class="src">The example flights are EUROCONTROL’s from 2019: 2,037 kg of return fuel and 45 kg burned to carry it over 300 nautical miles, and 3,592 kg and 167.5 kg over 600. The prices are this page’s own round numbers. European jet fuel was near $135 a barrel in late December 2026, which is about €1,000 a tonne, and EU carbon was close to €80 a tonne.</p>
+<p class="src">The calculator draws a straight line through those two flights. Above 600 nautical miles it also cuts the extra fuel, reaching half at 900, because EUROCONTROL’s example aircraft would otherwise be too heavy to land. Real airlines work this out for each flight. The weights on the scale in the film are made up; 77 tonnes is the example aircraft’s certified maximum.</p>
+<p class="src">The figures of one flight in five, €265 million and 901,000 tonnes of CO₂ are a 2019 estimate, made with 2018 traffic, fuel at €550 a tonne and carbon at €20, before the EU limit existed. An outside summary of EASA’s 2026 report says fuel counted as not loaded at EU airports fell from 2.4 million tonnes in 2024 to 147,000 tonnes in 2025. EASA’s own report could not be opened to check that.</p>
+<p class="src">The monthly bars in the film are invented to show how an average works. The EU also allows exemptions for some short routes. The Commission opened a review of the wider sustainable fuel law on 18 December 2026, so check for changes. This is a general explanation, not legal advice. The narration is a computer-generated voice.</p>
+<p class="src" id="src"></p>
+<p class="src">For why airlines take longer routes to save money, see <a href="../flight-routes/index.html">Why planes don’t fly straight</a>.</p>
+</div></section>
+
+<script>
+const INK='#fff',K='#0a2038',BG='#0b2c4d',SEA='#1d5c93',LANDC='#e6d9a4',P='#ff6fb5',PL='#ffb3d9',BL='#8cc4f5',CR='#f4e6b4',GR='#9fe0c4',FONT='Overpass,"Helvetica Neue",Arial,sans-serif',TAU=Math.PI*2,rad=d=>d*Math.PI/180;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mix=(a,b,k)=>a+(b-a)*k,ease=x=>x<.5?4*x*x*x:1-Math.pow(2-2*x,3)/2;
+const ramp=(t,a,b)=>clamp((t-a)/(b-a)),glide=(t,a,b)=>ease(ramp(t,a,b)),show=(t,a,b,f=.4)=>Math.min(ramp(t,a,a+f),1-ramp(t,b-f,b));
+function txt(c,s,x,y,size,w=600,al='left',col=INK){c.font=`${w} ${size}px ${FONT}`;c.textAlign=al;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y+size*.07)}
+function wrap(c,s,w){const o=[];let l='';for(const k of s.split(' ')){const n=l?l+' '+k:k;if(c.measureText(n).width>w&&l){o.push(l);l=k}else l=n}o.push(l);return o}
+function tag(c,s,x,y,f,bg=K,col=INK,al='center'){c.font=`800 ${f}px ${FONT}`;const w=c.measureText(s).width+f*.9,X=al==='center'?x-w/2:al==='left'?x:x-w;c.fillStyle=bg;c.beginPath();c.roundRect(X,y-f*.78,w,f*1.56,f*.25);c.fill();txt(c,s,X+f*.45,y,f,800,'left',col)}
+const {cue:Q,dur:DU,say:SAY,cap:CAP}={"cue": [0.5, 4.901, 10.646, 18.563, 25.995, 34.409, 42.844, 54.701, 68.884, 77.141, 86.835, 104.425, 115.3, 125.588, 139.264, 154.422, 164.104], "dur": [3.651, 4.645, 7.167, 6.332, 7.665, 7.335, 11.107, 13.083, 7.157, 8.594, 16.491, 10.125, 9.188, 12.576, 14.058, 6.531], "say": ["Sometimes a plane takes off with far more fuel than its flight needs.", "Usually it's about price. Fuel costs less here than it does where the plane is going.", "Every flight carries fuel for the trip, and a reserve to stay safe. This plane adds a third part. Fuel for its next flight.", "That's fuel tankering. The plane fills up once, flies out and back, and buys little or nothing at the expensive end.", "But it isn't free, because carrying fuel burns fuel. A heavier plane needs more lift. That makes more drag, so the engines work harder.", "As a rough guide, every hour in the air burns between two and a half and four and a half percent of the extra fuel, just to carry it.", "Here's an example from EUROCONTROL. A flight of six hundred nautical miles, with three point six tonnes of extra fuel for the way back. Carrying it burns about a hundred and seventy kilos.", "Say fuel is twenty percent dearer at the far end. Buying it here saves about seven hundred and twenty euros. Carrying it costs about two hundred and ten, in fuel and carbon. The airline is about five hundred euros ahead.", "Go further, and carrying costs more. The plane can also end up too heavy to land. So tankering works best on short trips.", "What about the overflight charge? In Europe, it stays the same. It's based on the most the plane is certified to weigh at take-off, not what it weighs on the day.", "The climate is worse off, though. In 2019, EUROCONTROL estimated that one flight in five in Europe could gain from tankering. Together they'd save airlines two hundred and sixty-five million euros a year, and add about nine hundred thousand tonnes of carbon dioxide.", "So the EU set a limit. Since 2025, at each large EU airport, an airline has to load at least ninety percent of the fuel its flights from there need.", "That's an average over the year, so a single flight can still tanker. But finish the year below ninety, and the fine is at least twice the price of the fuel you didn't load.", "What matters is the airport where you skip buying. Fill up in London to avoid buying in Dublin, and the EU rule counts it. Fill up in Dublin to avoid buying in London, and it doesn't. The UK has no limit so far.", "Sometimes the reason isn't price at all. In October 2026, supplies ran tight at Frankfurt, and Lufthansa told crews to bring extra fuel in. The EU rule makes room for a real shortage, but not for a high price.", "So it comes down to three questions. Is fuel cheaper here? Is the trip short enough? And what are the rules where you're going?"], "cap": ["Some planes take off with far more fuel than they need.", "Usually it’s about price.", "Fuel for the trip, a reserve, and fuel for the next flight.", "Fuel tankering: fill up once, fly out and back.", "Carrying fuel burns fuel.", "Each hour burns 2.5 to 4.5% of the extra fuel.", "3.6 tonnes extra. About 170 kilos burned to carry it.", "The airline is about €500 ahead.", "Tankering works best on short trips.", "The overflight charge stays the same.", "Airlines save money. The climate pays.", "The EU limit: load at least 90% where you take off.", "It’s a yearly average, with a fine for missing it.", "What matters is the airport where you skip buying.", "A real shortage can be a valid reason. A high price isn’t.", "Is it cheaper? Is it short? Is it allowed?"]},LEN=Q.at(-1),NL=SAY.length;
+const TR='#f6e7ae',RE='#8cc4f5',EX=P,NOPE='#c8d6e4',PANEL='#154673',EMPTY='#1d4f7e',SOFT='#d3e2f1';
+const CHAP=[['Why do it?',0],['How it works',2],['Fuel burns fuel',4],['A worked example',6],['Overflight charge',9],['The climate cost',10],['The EU limit',11],['Which airport counts',13],['Shortages',14],['In short',15]];
+/* the moment a word is spoken, estimated from its place in the line */
+const at=(i,w,o=0)=>{const s=SAY[i],k=s.indexOf(w);if(k<0)throw Error(i+w);return Q[i]+.25+DU[i]*k/s.length+o};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),blend=(a,b,k)=>{if(k<=0)return a;if(k>=1)return b;const x=hex(a),y=hex(b);return'#'+x.map((v,i)=>Math.round(mix(v,y[i],k)).toString(16).padStart(2,'0')).join('')};
+function layout(W,H){const tall=W/H<1,U=tall?W/9:Math.min(W/16,H/9);return{W,H,U,tall,cx:W/2,m:tall?W*.07:U*.95,top:tall?U*.9:Math.max(U*.6,(H-U*9)/2+U*.6),capY:tall?H-U*1.75:H-U*.85,f:tall?U*.42:U*.38}}
+const box=(c,x,y,w,h,r,col)=>{if(w<=0||h<=0)return;c.beginPath();c.roundRect(x,y,w,h,Math.min(r,w/2,h/2));c.fillStyle=col;c.fill()};
+const fade=(c,a,fn)=>{if(a<=0)return;c.save();c.globalAlpha*=clamp(a);fn();c.restore()};
+const lines=(c,s,x,y,f,w,maxW,al='left',col=INK,lh=1.18)=>{c.font=`${w} ${f}px ${FONT}`;const l=wrap(c,s,maxW);l.forEach((q,i)=>txt(c,q,x,y+i*f*lh,f,w,al,col));return l.length*f*lh};
+const pop=(t,a)=>{const k=ramp(t,a,a+.45);return k<=0?0:1-Math.pow(1-k,3)};
+const title=(c,L,s,a=1)=>fade(c,a,()=>{let f=L.U*(L.tall?.72:.86);c.font=`900 ${f}px ${FONT}`;f*=Math.min(1,(L.W-2*L.m)/c.measureText(s).width);txt(c,s,L.m,L.top+L.U*.35,f,900)});
+
+/* aircraft from above, nose up, 10 units long and wide. fills: [[share of the tank, colour], ...] from the body outwards */
+function above(c,x,y,s,fills){c.save();c.translate(x,y);c.scale(s,s);c.lineJoin='round';c.lineWidth=.07;c.strokeStyle=K;
+  const poly=P=>{c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.closePath()};
+  for(const m of[1,-1]){c.save();c.scale(m,1);c.fillStyle='#93a9be';c.beginPath();c.roundRect(1.42,-1.62,.66,1.3,.22);c.fill();c.stroke();
+    poly([[.3,3.75],[1.85,4.55],[1.85,4.95],[.3,4.7]]);c.fillStyle=NOPE;c.fill();c.stroke();
+    poly([[.3,-1.55],[5,1.15],[5,1.62],[2,1.12],[.3,1.2]]);c.fill();c.stroke();
+    const tank=()=>poly([[.62,-1.08],[4.72,1.18],[4.72,1.4],[2,.88],[.62,.93]]);tank();c.fillStyle=EMPTY;c.fill();c.save();tank();c.clip();let p=.62;for(const[a,col]of fills){c.fillStyle=col;c.fillRect(p-.01,-2,4.1*a+.02,5);p+=4.1*a}c.restore();tank();c.lineWidth=.045;c.stroke();c.lineWidth=.07;c.restore()}
+  c.beginPath();c.moveTo(0,-5);c.bezierCurveTo(.5,-4.8,.55,-4,.55,-3.4);c.lineTo(.55,2.6);c.quadraticCurveTo(.5,4,.1,5.1);c.lineTo(-.1,5.1);c.quadraticCurveTo(-.5,4,-.55,2.6);c.lineTo(-.55,-3.4);c.bezierCurveTo(-.55,-4,-.5,-4.8,0,-5);c.closePath();c.fillStyle='#fff';c.fill();c.stroke();
+  poly([[-.3,-4.3],[0,-4.48],[.3,-4.3],[.34,-4.02],[-.34,-4.02]]);c.fillStyle=K;c.fill();box(c,-.05,3.5,.1,1.7,.04,K);c.restore()}
+/* aircraft from the side, 10 units long, nose to the right; the wing takes a colour */
+function side(c,x,y,s,wing,o={}){const lw=.075;c.save();c.translate(x,y);c.rotate(o.rot||0);c.scale(s*(o.flip?-1:1),s);c.lineJoin='round';c.lineWidth=lw;c.strokeStyle=K;const poly=P=>{c.beginPath();P.forEach((p,i)=>c[i?'lineTo':'moveTo'](p[0],p[1]));c.closePath()},f=col=>{c.fillStyle=col;c.fill();c.stroke()};
+  if(o.gear){c.fillStyle=SOFT;for(const g of[3.3,-.7,-.2]){c.fillRect(g-.05,.55,.1,.75);c.beginPath();c.arc(g,1.36,.2,0,TAU);c.fill()}}
+  poly([[-3.1,-.55],[-4.45,-2.3],[-5.25,-2.3],[-4.75,-.4]]);f(NOPE);
+  c.beginPath();c.moveTo(5,.12);c.quadraticCurveTo(4.72,-.44,3.7,-.62);c.lineTo(-3.2,-.62);c.quadraticCurveTo(-4.3,-.6,-5,-.4);c.lineTo(-5,-.2);c.quadraticCurveTo(-3.9,.16,-2.8,.6);c.lineTo(3.6,.6);c.quadraticCurveTo(4.75,.58,5,.12);c.closePath();f('#fff');
+  c.fillStyle=K;for(let i=0;i<17;i++){c.beginPath();c.roundRect(-3.08+i*.365,-.28,.17,.24,.07);c.fill()}poly([[3.98,-.42],[4.36,-.34],[4.62,-.1],[4.02,-.12]]);c.fill();
+  poly([[-3.9,-.26],[-4.95,0],[-5.4,0],[-4.75,-.3]]);f(NOPE);
+  c.beginPath();c.moveTo(1.55,.6);c.quadraticCurveTo(1.66,.9,1.55,1.2);c.lineTo(.4,1.16);c.lineTo(-.15,1);c.lineTo(-.15,.76);c.lineTo(.4,.6);c.closePath();f('#93a9be');
+  poly([[1.05,.3],[-.6,.3],[-2.55,1.36],[-1.95,1.36]]);f(wing);c.restore()}
+function dart(c,x,y,s,rot,col,wing){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);const P=m=>{c.moveTo(0,-1);c.quadraticCurveTo(.12*m,-.9,.12*m,-.66);c.lineTo(.12*m,-.26);c.lineTo(.95*m,.24);c.lineTo(.95*m,.4);c.lineTo(.12*m,.16);c.lineTo(.09*m,.64);c.lineTo(.36*m,.84);c.lineTo(.36*m,.97);c.lineTo(0,.88);c.closePath()};c.beginPath();P(1);P(-1);c.fillStyle=col;c.fill();if(wing){c.beginPath();for(const m of[1,-1]){c.moveTo(.14*m,-.25);c.lineTo(.95*m,.24);c.lineTo(.95*m,.4);c.lineTo(.14*m,.16);c.closePath()}c.fillStyle=wing;c.fill()}c.restore()}
+function sky(c,L,t){c.fillStyle=BG;c.fillRect(0,0,L.W,L.H);const{U,W,H}=L;c.fillStyle='#103760';[[.1,.2,1.5],[.55,.12,1.1],[.85,.42,1.7],[.3,.66,1.9],[.7,.8,1.3]].forEach(([x,y,k],i)=>{const s=U*k,X=((x*W-t*U*.1*k)%(W+s*6)+W+s*6)%(W+s*6)-s*3,Y=y*H;c.beginPath();c.roundRect(X-s*1.6,Y,s*3.2,s*.5,s*.25);c.roundRect(X-s*.9,Y-s*.4,s*1.7,s*.8,s*.4);c.fill()})}
+function arrow(c,x0,y0,x1,y1,w,col,k=1){if(k<=0)return;const a=Math.atan2(y1-y0,x1-x0),X=mix(x0,x1,k),Y=mix(y0,y1,k);c.save();c.strokeStyle=c.fillStyle=col;c.lineWidth=w;c.beginPath();c.moveTo(x0,y0);c.lineTo(X-Math.cos(a)*w*1.6,Y-Math.sin(a)*w*1.6);c.stroke();c.translate(X,Y);c.rotate(a);c.beginPath();c.moveTo(0,0);c.lineTo(-w*2,-w*1.4);c.lineTo(-w*2,w*1.4);c.fill();c.restore()}
+/* a straight fuel gauge: parts are [share, colour] */
+function gauge(c,x,y,w,h,parts){box(c,x-h*.12,y-h*.12,w+h*.24,h*1.24,h*.3,K);box(c,x,y,w,h,h*.2,EMPTY);let p=x;for(const[a,col]of parts){if(a>0){c.fillStyle=col;c.fillRect(p,y,w*a,h)}p+=w*Math.max(0,a)}}
+
+const TRIP=.3,RES=.17,NEXT=.36;
+/* lines 0 and 2: the tanks fill up */
+function sTanks(c,L,t){const{U,W,tall}=L,two=t>=Q[2],a=two?at(2,'fuel for the trip'):at(0,'takes off'),b=at(2,'a reserve'),d=two?at(2,'a third'):at(0,'far more');
+  const k0=two?glide(t,a,a+.9):glide(t,.2,1.5)*.99,k1=two?glide(t,b,b+.8):k0,k2=glide(t,d,d+1.5),s=U*(tall?(two?.73:.84):.97),x=L.cx,y=tall?L.top+(two?U*3.6:(L.capY-L.top)*.47):L.top+U*2.05+Math.sin(t)*U*.04;
+  above(c,x,y,s,two?[[TRIP*k0,TR],[RES*k1,RE],[NEXT*k2,EX]]:[[(TRIP+RES)*k0,TR],[NEXT*k2,EX]]);
+  const lab=(n,sub,span,col,k,j)=>fade(c,k,()=>{const px=x+s*(.62+4.1*span),py=y+s*(-.9+.55*(span*4.1)+.55),f=L.f*1.1;if(tall){const ly=L.top+U*(8+j*.8);box(c,L.m,ly-f*.6,f*1.2,f*1.2,f*.25,col);txt(c,n,L.m+f*1.9,ly,f*1.1,800);txt(c,sub,W-L.m,ly,f*.95,600,'right',SOFT)}else{const lx=U*.95+[0,0,0][j],ly=L.top+U*(4.45+j*.95);box(c,lx,ly-f*.6,f*1.2,f*1.2,f*.25,col);txt(c,n,lx+f*1.75,ly-f*.02,f*1.1,800);txt(c,sub,lx+f*1.75,ly+f*1.02,f*.8,600,'left',SOFT)}});
+  if(two){lab('Trip','this flight',.15,TR,pop(t,a),0);lab('Reserve','to stay safe',.38,RE,pop(t,b),1);lab('Next flight','the extra',.65,EX,pop(t,d),2)}
+  else fade(c,pop(t,d+.3),()=>tag(c,'Extra fuel',x+s*(tall?2.6:3.9),y+s*(tall?2.6:2.5),L.f*1.25,EX,K))}
+/* lines 1 and 3: two airports with two prices */
+function sTrip(c,L,t){const{U,W,tall}=L,three=t>=Q[3],gy=L.capY-U*(tall?3.1:1.35),X=[tall?U*2.1:U*2.7,tall?W-U*2.1:W-U*2.7],bw=U*(tall?3.4:3.8),bh=U*(tall?1.95:1.9),by=gy-U*(tall?2.35:1.78);
+  c.fillStyle='#2a6f58';c.fillRect(0,gy,W,L.H);c.fillStyle=BG;c.fillRect(0,gy+U*.55,W,L.H);
+  const kp=three?[1,1]:[pop(t,at(1,'Fuel costs')),pop(t,at(1,'than it'))],skip=three?pop(t,at(3,'buys little')):0;
+  [['Here','€1,000',TR],['There','€1,200','#fff']].forEach(([n,p,col],i)=>fade(c,kp[i],()=>{c.fillStyle=K;c.fillRect(X[i]-U*.09,by,U*.18,gy-by);box(c,X[i]-bw/2-U*.06,by-bh/2-U*.06,bw+U*.12,bh+U*.12,U*.2,K);box(c,X[i]-bw/2,by-bh/2,bw,bh,U*.16,col);txt(c,n,X[i]-bw/2+U*.25,by-bh*.27,L.f*1.05,800,'left',K);txt(c,p,X[i],by+bh*.06,U*.82,900,'center',K);txt(c,'a tonne of fuel',X[i],by+bh*.37,L.f*.8,600,'center',K)}));
+  fade(c,skip,()=>tag(c,'Buys little or nothing',X[1]-(tall?U*.45:0),by+bh/2+U*.42,L.f,EX,K));
+  const o0=three?glide(t,at(3,'fills up')+.7,at(3,'and back')-.05):glide(t,Q[1]+.4,Q[2]-.2)*.9,b0=three?glide(t,at(3,'and back')+.25,Q[4]-.35):0,k=o0*(1-b0),back=b0>0,arc=Math.sin(Math.PI*k),x=mix(X[0],X[1],k),y=gy-U*(tall?4.3:3.58)-arc*U*(tall?.8:.3),s=U*(tall?.36:.42);
+  const f3=three?glide(t,Q[3]+.1,at(3,'fills up')+.7):0,ex=three?NEXT*f3*(1-b0):0,tr=three?TRIP*(f3)*(1-o0):TRIP*(1-o0);
+  side(c,x,y,s,three&&ex>.02?EX:NOPE,{flip:back});
+  if(three){const w=U*(tall?7.2:5.6),h=U*.55,gx=L.cx-w/2,g0=L.top+U*(tall?1.2:-.05);gauge(c,gx,g0,w,h,[[tr,TR],[RES,RE],[ex,EX]]);txt(c,back?'Coming back on the extra fuel':'In the tanks',L.cx,g0+h+U*.42,L.f*.95,600,'center',SOFT)}}
+function sHeavy(c,L,t){const{U,tall}=L,s=U*(tall?.5:.74),x=L.cx,y=L.top+(L.capY-L.top)*(tall?.46:.47),w=at(4,'heavier'),l=at(4,'more lift'),d=at(4,'more drag'),e=at(4,'engines'),k=glide(t,at(4,'carrying fuel'),at(4,'carrying fuel')+1);
+  const g=a=>.45+.55*glide(t,a,a+.8),aw=U*.34,F=L.f*1.25,v=U*(tall?3.4:2.35),h=U*(tall?1.2:2.9);
+  arrow(c,x,y+s*.9,x,y+s*.9+v*g(w),aw,EX);arrow(c,x,y-s*.8,x,y-s*.8-v*g(l),aw,TR);arrow(c,x-s*5.3,y,x-s*5.3-h*g(d),y,aw,RE);arrow(c,x+s*5.2,y,x+s*5.2+h*g(e),y,aw,'#fff');
+  side(c,x,y,s,blend(NOPE,EX,k));
+  const o=U*.75;fade(c,pop(t,w-.1),()=>txt(c,'More weight',x+o,y+s*.9+v*.6,F,800,'left',EX));fade(c,pop(t,l-.1),()=>txt(c,'More lift',x+o,y-s*.8-v*.6,F,800,'left',TR));
+  fade(c,pop(t,d-.1),()=>txt(c,'More drag',tall?L.m:x-s*5.3-h*.5,y+(tall?U*1.45:U*.85),F,800,tall?'left':'center',RE));fade(c,pop(t,e-.1),()=>txt(c,'More thrust',tall?L.W-L.m:x+s*5.2+h*.5,y+(tall?U*1.45:U*.85),F,800,tall?'right':'center'))}
+function sHour(c,L,t){const{U,W,tall}=L,n=tall?10:20,r=100/n,g=tall?(W-2*L.m)/10:Math.min((W-2*L.m)/20,U*.72),x0=L.cx-n*g/2,y0=L.top+U*(tall?1.35:2.35),a=at(5,'every hour'),b=at(5,'two and'),d=at(5,'four and');
+  title(c,L,tall?'The extra fuel, in 100 parts':'The extra fuel, split into 100 parts',pop(t,Q[5]+.05));
+  const lo=2.5*glide(t,b,b+.7),hi=2*glide(t,d,d+.7);
+  for(let i=0;i<100;i++){const x=x0+(i%n)*g,y=y0+Math.floor(i/n)*g,z=g*.84,o=(g-z)/2,j=99-i;box(c,x+o,y+o,z,z,z*.18,EX);
+    const wl=clamp(lo-j),wh=clamp(lo+hi-j);if(wh>0)box(c,x+o+z*(1-wh),y+o,z*wh,z,z*.18,'#8a5f90');if(wl>0)box(c,x+o+z*(1-wl),y+o,z*wl,z,z*.18,'#fff')}
+  const yy=y0+r*g+U*(tall?.55:.7),f=L.f*1.1,row=(q,col,s,k,j)=>fade(c,k,()=>{const x=tall?x0:x0+j*U*7.1,y=yy+(tall?j*U*.72:0);box(c,x+g*.08,y-f*.5,f,f,f*.2,col);txt(c,s,x+f*1.6,y,f,800)});
+  row(0,'#fff','Burned every hour: at least 2.5',pop(t,b),0);row(0,'#8a5f90','Some aircraft: up to 4.5',pop(t,d),1)}
+function sEx(c,L,t){const{U,W,tall}=L,x0=L.m+U*.4,x1=W-L.m-U*.4,y=L.top+U*(tall?4.6:2.7),k=glide(t,at(6,'A flight'),Q[7]-.6),H=U*(tall?1.6:1.15),pt=k=>[mix(x0,x1,k),y-Math.sin(Math.PI*k)*H];
+  title(c,L,'600 nautical miles',pop(t,at(6,'six hundred')));
+  c.strokeStyle=SOFT;c.lineWidth=U*.05;c.setLineDash([U*.16,U*.13]);c.beginPath();for(let i=0;i<=40;i++)c[i?'lineTo':'moveTo'](...pt(i/40));c.stroke();c.setLineDash([]);for(const x of[x0,x1]){c.beginPath();c.arc(x,y,U*.17,0,TAU);c.fillStyle='#fff';c.fill()}
+  const p=pt(k),q=pt(clamp(k+.01)),o=pt(clamp(k-.01));dart(c,...p,U*.62,Math.atan2(q[1]-o[1],q[0]-o[0])+Math.PI/2,'#fff',EX);
+  const e=at(6,'three point'),b=at(6,'Carrying it'),w=W-2*L.m,by=L.top+U*(tall?7.6:4.35),h=U*(tall?1.4:1.2),B=.0466;
+  fade(c,pop(t,e),()=>{txt(c,'3.6 tonnes of extra fuel',L.m,by-U*.5,L.f*1.15,800,'left',EX);box(c,L.m,by,w,h,U*.12,EX)});
+  const z=glide(t,b,b+1.2);fade(c,pop(t,b),()=>{const s=w*B*z;c.fillStyle=BG;c.fillRect(L.m+w-s-U*.06,by,U*.06,h);c.fillStyle='#fff';c.beginPath();c.roundRect(L.m+w-s,by,s,h,[0,U*.12,U*.12,0]);c.fill();txt(c,'About 170 kg burned to carry it',L.m+w,by+h+U*.5,L.f*1.15,800,'right')})}
+function sSum(c,L,t){const{U,W,tall}=L,a=at(7,'saves'),b=at(7,'costs about'),d=at(7,'is about five',-.2),w=W-2*L.m,h=U*(tall?1.05:.82),step=U*(tall?3:1.72),y0=L.top+U*(tall?2.9:1.75),S=w/720*(tall?1:1);
+  title(c,L,tall?'20% dearer there':'Fuel is 20% dearer at the far end',pop(t,Q[7]+.1));
+  const row=(i,k,n,v,x,len,col)=>fade(c,pop(t,k),()=>{const y=y0+i*step;txt(c,n,L.m,y-U*.42,L.f*1.1,600);txt(c,v,W-L.m,y-U*.42,L.f*1.45,900,'right',col);box(c,L.m,y,w,h,U*.1,'#103760');box(c,L.m+x*S,y,len*S*glide(t,k,k+.9),h,U*.1,col)});
+  row(0,a,'Saved by buying it here','€720',0,720,GR);row(1,b,tall?'Spent on carrying it':'Spent on carrying it: fuel, then carbon','€210',510,210,EX);row(2,d,'Airline is ahead by','€510',0,510,TR);
+  fade(c,pop(t,b+.9),()=>{const y=y0+step+h/2;c.fillStyle=BG;c.fillRect(L.m+(510+168)*S,y0+step,U*.05,h);});
+  fade(c,pop(t,Q[7]+.8),()=>txt(c,tall?'Here €1,000 a tonne. Carbon €80 a tonne.':'Fuel here €1,000 a tonne, there €1,200. Carbon €80 a tonne.',L.m,y0+2*step+h+U*.42,L.f*.82,600,'left',SOFT))}
+function sRange(c,L,t){const{U,W,tall}=L,R=[[300,1,'All of it'],[600,1,'All of it'],[900,.5,'Half at most']],h=(L.capY-L.top-U*(tall?3.4:1.9))/3,full=W-2*L.m-(tall?0:U*5.1);title(c,L,tall?'How much can it carry?':'How much of the return fuel can it carry?',pop(t,Q[8]));
+  R.forEach(([d,q,s],i)=>{const st=Q[8]+.1+i*.9,k=glide(t,st,st+1.8),y=L.top+U*(tall?2.1:1.35)+h*(i+.5),x0=L.m,x1=x0+full*d/900,X=mix(x0,x1,k),yl=tall?y-U*.35:y+U*.12;fade(c,pop(t,st-.1),()=>{txt(c,d+' nautical miles',x0,yl-U*.72,L.f,800);c.strokeStyle='#4d7ea9';c.lineWidth=U*.08;c.beginPath();c.moveTo(x0,yl);c.lineTo(x1,yl);c.stroke();c.strokeStyle='#fff';c.beginPath();c.moveTo(x0,yl);c.lineTo(X,yl);c.stroke();dart(c,X,yl,U*.45,Math.PI/2,'#fff',q<1?blend(NOPE,EX,.5):EX);
+    const gx=tall?x0:W-L.m-U*3.9,gy=tall?y+U*.4:y-U*.28,w=U*(tall?4.4:3.9),g=U*.5;gauge(c,gx,gy,w,g,[[q*k,EX]]);if(tall)txt(c,s,gx+w+U*.35,gy+g/2,L.f,800);else txt(c,s,gx,gy-U*.45,L.f,800)})});
+  fade(c,pop(t,at(8,'too heavy')),()=>txt(c,tall?'Any more, and this one is too heavy to land.':'Any more over 900 nautical miles, and this example is too heavy to land.',L.m,L.capY-U*(tall?1.15:.78),L.f*.9,600,'left',EX))}
+function sCharge(c,L,t){const{U,W,tall}=L,a=at(9,'it stays'),b=at(9,'the most'),d=at(9,'not what'),k=glide(t,Q[9]+.5,Q[9]+2.6),x=tall?L.cx:W*.29,y=L.top+U*(tall?2.95:3.3),s=U*(tall?.7:.62),gy=y+s*1.56;
+  title(c,L,'The overflight charge',pop(t,Q[9]+.05));box(c,x-s*5.4,gy,s*10.8,U*.3,U*.08,SOFT);side(c,x,y,s,blend(NOPE,EX,k),{gear:1});
+  const ww=U*4.9,wy=gy+U*.3;box(c,x-ww/2,wy,ww,U*1.6,U*.14,K);txt(c,'Weight today',x,wy+U*.42,L.f*.85,600,'center',SOFT);txt(c,(64+3.6*k).toFixed(1)+' tonnes',x,wy+U*1.05,U*.62,900,'center',k>.02?EX:INK);
+  const w=U*(tall?7.6:6.6),h=U*(tall?4.05:4.3),X=tall?L.cx-w/2:W-L.m-w,Y=tall?L.top+U*6.25:L.top+U*1.65,p=U*.35;box(c,X+U*.1,Y+U*.1,w,h,U*.14,'#0006');box(c,X,Y,w,h,U*.14,'#fff');txt(c,'Overflight charge',X+p,Y+U*.6,U*.54,900,'left',K);c.fillStyle='#b9c9d8';c.fillRect(X+p,Y+U*1.08,w-2*p,U*.04);
+  fade(c,pop(t,b),()=>{txt(c,'Based on',X+p,Y+U*1.5,L.f*.85,600,'left','#3b5670');box(c,X+p*.6,Y+U*1.8,w-p*1.2,U*.85,U*.1,TR);txt(c,'Certified maximum: 77 tonnes',X+p,Y+U*2.22,L.f*(tall?1.02:.98),800,'left',K)});
+  fade(c,pop(t,a),()=>{txt(c,'With the extra fuel',X+p,Y+h-U*.62,L.f*.95,600,'left','#3b5670');txt(c,'No change',X+w-p,Y+h-U*.62,L.f*1.25,900,'right',K)})}
+function sClimate(c,L,t){const{U,W,tall}=L,a=at(10,'one flight'),b=at(10,'two hundred'),d=at(10,'nine hundred'),n=10,g=U*(tall?.54:.59),x0=tall?L.cx-4.5*g:L.m+g*.45,y0=L.top+U*(tall?1.5:1.45);title(c,L,tall?'Before the EU limit':'Europe, before the EU limit',pop(t,Q[10]+.1));
+  for(let i=0;i<100;i++){const k=i<21?ramp(t,a+i*.045,a+i*.045+.3):0;fade(c,pop(t,Q[10]+.2+i*.008),()=>dart(c,x0+(i%n)*g,y0+Math.floor(i/n)*g,g*.41,Math.PI/2,blend('#7fa3c4',EX,k)))}
+  const X=tall?L.m:x0+n*g+U*.7,Y=tall?y0+n*g+U*.25:L.top+U*2.05,sp=U*(tall?1.33:1.9),R=[['About 1 in 5 flights','could gain from tankering',EX,a],['€265 million a year','saved by airlines',GR,b],['900,000 tonnes of CO₂','added each year',EX,d]];
+  R.forEach((r,i)=>fade(c,pop(t,r[3]),()=>{const y=Y+i*sp;txt(c,r[0],X,y,U*(tall?.62:.66),900,'left',r[2]);txt(c,r[1],X,y+U*.62,L.f,600)}))}
+function sRule(c,L,t){const{U,W,tall}=L,w=W-2*L.m,y=L.top+U*(tall?6.2:3.65),h=U*1.5,a=at(11,'an airline has'),b=at(11,'ninety'),d=at(11,'its flights'),k=glide(t,a,b+.7);
+  title(c,L,'The EU limit',pop(t,at(11,'the EU')));fade(c,pop(t,at(11,'Since')),()=>txt(c,'Since 1 January 2025',L.m,L.top+U*(tall?1.35:1.3),L.f*1.1,600,'left',SOFT));
+  fade(c,pop(t,at(11,'at each')),()=>{txt(c,tall?'A year of fuel for flights from one airport':'All the fuel its flights from one airport need in a year',L.m,y-U*.55,L.f*(tall?.95:1.05),600);gauge(c,L.m,y,w,h,[[.9*k,TR]])});
+  fade(c,pop(t,b),()=>{const X=L.m+w*.9;c.fillStyle='#fff';c.fillRect(X-U*.05,y-U*.22,U*.1,h+U*.44);txt(c,'90%',L.m+w*.45,y+h/2,U*1.05,900,'center',K);txt(c,'At least this much loaded here',L.m,y+h+U*.65,L.f*1.15,800,'left',TR)});
+  fade(c,pop(t,d),()=>{c.fillStyle=EX;c.fillRect(L.m+w*.9+U*.05,y,w*.1-U*.05,h);txt(c,'At most 10% brought in',L.m+w,y+h+U*(tall?1.4:.65),L.f*1.15,800,'right',EX)})}
+const MON=[97,93,99,72,96,98,94,88,99,95,97,96],LOW=[90,80,92,66,88,90,79,74,92,84,86,87],avg=a=>a.reduce((x,y)=>x+y)/a.length;
+function sYear(c,L,t){const{U,W,tall}=L,b=at(12,'But finish'),d=at(12,'the fine'),k=glide(t,b,b+1),w=W-2*L.m,g=w/12,y1=L.top+U*(tall?7.8:5.75),h=U*(tall?5.5:4.1),Y=v=>y1-h*(v-50)/50,V=MON.map((v,i)=>mix(v,LOW[i],k)),A=avg(V),up=glide(t,Q[12]+.1,Q[12]+1.5);
+  title(c,L,'Average for the year: '+Math.round(A)+'%',pop(t,Q[12]+.3));
+  V.forEach((v,i)=>{const top=Y(mix(50,v,clamp(up*1.6-i*.05)));box(c,L.m+i*g+g*.12,top,g*.76,y1-top,U*.07,v<90?EX:TR);txt(c,'JFMAMJJASOND'[i],L.m+(i+.5)*g,y1+U*.33,L.f*.8,600,'center',SOFT)});
+  c.save();c.strokeStyle='#fff';c.lineWidth=U*.06;c.setLineDash([U*.2,U*.14]);c.beginPath();c.moveTo(L.m,Y(90));c.lineTo(W-L.m,Y(90));c.stroke();c.restore();tag(c,'90%',W-L.m,Y(90),L.f*.9,K,INK,'right');
+  fade(c,show(t,at(12,'a single'),b,.3),()=>tag(c,'A low month is allowed',L.m+3.5*g,Y(72)-U*.45,L.f*.95,EX,K));
+  fade(c,pop(t,d),()=>{const f=L.f*(tall?1.05:1.15);if(tall){box(c,L.m,y1+U*.85,w,U*1.65,U*.14,'#fff');txt(c,'Fine: at least 2 × the price',L.cx,y1+U*1.35,f,800,'center',K);txt(c,'of the fuel not loaded',L.cx,y1+U*1.98,f,800,'center',K)}else tag(c,'Fine: at least 2 × the price of the fuel not loaded',L.cx,Y(71),f,'#fff',K)})}
+function sWhich(c,L,t){const{U,W,tall}=L,a=at(13,'Fill up in London'),b=at(13,'Fill up in Dublin'),va=at(13,'the EU rule'),vb=at(13,'it doesn'),H=L.capY-L.top-U*(tall?1.7:1.75),h=H/2,dw=U*(tall?2.35:3.3),dh=U*(tall?1.7:1.6),X=[L.m+dw/2,W-L.m-dw/2];title(c,L,'Where do you skip buying?',pop(t,Q[13]+.1));
+  [[a,va,1,'The EU rule counts it',EX],[b,vb,0,'No EU rule, no UK limit',GR]].forEach(([st,v,from,s,col],i)=>fade(c,pop(t,st),()=>{const y=L.top+U*(tall?1.5:1.25)+h*(i+.5)-(tall?U*.4:0);
+    [['Dublin','EU'],['London','UK']].forEach(([n,r],j)=>{const fill=j===from;box(c,X[j]-dw/2,y-dh/2,dw,dh,U*.16,fill?TR:PANEL);txt(c,n+(tall?'':' ('+r+')'),X[j],y-U*.28,L.f*1.15,900,'center',fill?K:INK);txt(c,fill?'Fills up':'Skips buying',X[j],y+U*.35,L.f*.88,600,'center',fill?K:SOFT)});
+    const d=from?-1:1,x0=X[from]+d*(dw/2+U*.55),x1=X[1-from]-d*(dw/2+U*.55),k=glide(t,st+.4,st+3),x=mix(x0,x1,k),yy=y-U*(tall?.25:.35);c.strokeStyle='#4d7ea9';c.lineWidth=U*.06;c.beginPath();c.moveTo(x0,yy);c.lineTo(x1,yy);c.stroke();dart(c,x,yy,U*.5,d*Math.PI/2,'#fff',EX);
+    fade(c,pop(t,v),()=>tag(c,s,L.cx,tall?y+dh/2+U*.65:y+U*.62,L.f*1.02,col,K))}))}
+function sShort(c,L,t){const{U,W,tall}=L,a=at(14,'supplies'),b=at(14,'Lufthansa'),d=at(14,'a real'),e=at(14,'but not'),low=1-.68*glide(t,a-.4,a+1.6),up=glide(t,b+1.2,Q[15]),gy=L.top+U*(tall?6.9:5.2),tw=U*(tall?1.9:2.1),th=U*(tall?2.1:1.85);title(c,L,'Frankfurt, October 2026',pop(t,at(14,'In October')));
+  c.fillStyle='#2a6f58';c.fillRect(0,gy,W,U*.22);
+  for(let i=0;i<3;i++){const x=(tall?L.cx-tw*1.8:W-L.m-tw*3.6)+i*tw*1.3,v=clamp(low+up*.12);box(c,x-U*.06,gy-th-U*.06,tw+U*.12,th+U*.06,U*.14,K);c.fillStyle=EMPTY;c.fillRect(x,gy-th,tw,th);c.fillStyle=TR;c.fillRect(x,gy-th*v,tw,th*v)}
+  fade(c,pop(t,a+.3),()=>txt(c,'Fuel at the airport',tall?L.cx:W-L.m-tw*1.65,gy-th-U*.45,L.f,600,'center',SOFT));
+  if(t>b){for(let i=0;i<3;i++){const k=((t-b)*.13+i*.34)%1,x1=tall?W*.45:W*.52,x=mix(-U*2.4,x1,k),y=mix(L.top+U*(tall?1.9:1.6),tall?gy-th-U*1.35:gy-U*.75,k*k);fade(c,Math.min(ramp(t,b,b+.4),1-ramp(k,.88,1)),()=>side(c,x,y,U*(tall?.2:.26),EX,{rot:.13}))}}
+  const cw=tall?W-2*L.m:(W-2*L.m-U*.4)/2,ch=U*(tall?1.15:1.05),cy=gy+U*(tall?.8:.62);[['A real shortage can be a reason',d,GR],['A high price is not',e,EX]].forEach(([s,k,col],i)=>fade(c,pop(t,k),()=>{const x=tall?L.m:L.m+i*(cw+U*.4),y=tall?cy+i*(ch+U*.3):cy;box(c,x,y,cw,ch,U*.16,col);txt(c,s,x+cw/2,y+ch/2,L.f*1.12,800,'center',K)}))}
+function sEnd(c,L,t){const{U,W,tall}=L,m=tall?W*.07:U*1.4,R=[['Is fuel cheaper here?',at(15,'Is fuel'),TR],['Is the trip short enough?',at(15,'Is the trip'),INK],['What are the rules where you’re going?',at(15,'And what'),EX]],h=(L.capY-L.top-U*(tall?1.2:1))/3;R.forEach((r,i)=>fade(c,pop(t,r[1]),()=>{const y=L.top+h*(i+.5),z=U*(tall?.62:.66);c.beginPath();c.arc(m+z*.8,y,z*.8,0,TAU);c.fillStyle=r[2];c.fill();txt(c,String(i+1),m+z*.8,y,z*1.05,900,'center',K);const f=U*(tall?.62:.68);c.font=`800 ${f}px ${FONT}`;const n=wrap(c,r[0],W-m*1.6-z*2.1).length;lines(c,r[0],m+z*2.2,y-(n-1)*f*.59,f,800,W-m*1.6-z*2.1)}))}
+
+const SC=[sTanks,sTrip,sTanks,sTrip,sHeavy,sHour,sEx,sSum,sRange,sCharge,sClimate,sRule,sYear,sWhich,sShort,sEnd];
+let layer=null;
+function drawFilm(c,W,H,t){t=clamp(t,0,LEN-.01);const L=layout(W,H);c.save();c.globalAlpha=1;sky(c,L,t);
+  SC.forEach((fn,a)=>{const x=Q[a],y=Q[a+1],k=Math.min(a?ramp(t,x,x+.3):1,a<NL-1?1-ramp(t,y-.3,y):1);if(t<(a?x:-1)||t>=y||k<=0)return;if(k>=1){c.save();fn(c,L,t);c.restore()}
+    else{const m=c.getTransform(),q=Math.hypot(m.a,m.b)||1;layer||=document.createElement('canvas');layer.width=Math.round(W*q);layer.height=Math.round(H*q);const l=layer.getContext('2d');l.setTransform(q,0,0,q,0,0);fn(l,L,t);c.globalAlpha=k;c.drawImage(layer,0,0,W,H);c.globalAlpha=1}});
+  CAP.forEach((s,i)=>fade(c,show(t,Q[i]+(i?.1:-1),Q[i+1]+.1,.25),()=>{const f=L.tall?L.U*.5:L.U*.46;c.font=`600 ${f}px ${FONT}`;const w=wrap(c,s,L.W*.88);w.forEach((l,j)=>txt(c,l,L.cx,L.capY+(j-(w.length-1)/2)*f*1.25,f,600,'center'))}));c.restore()}
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),film=$('film');
+function fit(cv,h){const w=cv.clientWidth,H=h(w),d=Math.min(devicePixelRatio||1,2);cv.style.height=H+'px';cv.width=Math.round(w*d);cv.height=Math.round(H*d);const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,H]}
+
+let F,t=0,on=false,last=0;
+const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+$('seek').max=LEN;$('ch').innerHTML=CHAP.map((c,i)=>`<button id="c${i}">${c[0]}</button>`).join('');
+const btns=CHAP.map((c,i)=>$('c'+i)),cues=CHAP.map(c=>c[1]?Q[c[1]]:0),voice=new Audio();let sound=true,heard=false;voice.preload='auto';
+fetch('narration.mp3').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>voice.src=URL.createObjectURL(b)).catch(()=>voice.src='narration.mp3');
+voice.addEventListener('error',()=>{heard=false;$('snd').textContent='No sound';$('snd').disabled=true});
+function ui(){$('play').textContent=on?'Pause':t>=LEN?'Replay':'Play';$('big').hidden=on||t>0;$('seek').value=t;$('time').textContent=mmss(t)+' / '+mmss(LEN);let k=0;cues.forEach((c,i)=>{if(t>=c-.01)k=i});btns.forEach((b,i)=>{const v=String(i===k);if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)})}
+function paint(){drawFilm(F[0],F[1],F[2],t===0&&!on?Q[3]-.5:t);ui()}
+/* the narration is the clock while it plays; without it the film runs on its own */
+function tick(n){if(!on)return;if(last)t=Math.min(LEN,t+Math.min(.1,(n-last)/1000));last=n;if(heard&&!voice.ended&&Math.abs(voice.currentTime-t)>.12)t=Math.min(LEN,voice.currentTime);if(t>=LEN)on=false;paint();if(on)requestAnimationFrame(tick);else voice.pause()}
+function seek(x){t=x;try{voice.currentTime=x}catch{}}
+function go(v){on=v;last=0;heard=false;if(on){if(t>=LEN)t=0;seek(t);voice.muted=!sound;voice.play().then(()=>{heard=on;if(!on)voice.pause()}).catch(()=>{});requestAnimationFrame(tick)}else voice.pause();ui()}
+$('play').addEventListener('click',()=>go(!on));$('big').addEventListener('click',()=>go(true));film.addEventListener('click',()=>go(!on));
+$('snd').addEventListener('click',()=>{sound=!sound;voice.muted=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',String(sound))});
+
+$('seek').addEventListener('input',e=>{const x=+e.target.value;go(false);seek(x);paint()});
+btns.forEach((b,i)=>b.addEventListener('click',()=>{const was=on;seek(cues[i]);paint();if(!was)go(true)}));
+
+
+/* does tankering pay */
+const SL=[['d','Distance, one way',200,900,20,600,v=>v+' NM'],['p','Fuel price here, a tonne',400,1600,50,1000,v=>'€'+v.toLocaleString('en-GB')],['g','How much dearer it is there',0,40,1,20,v=>v+'%'],['co','Carbon price, a tonne of CO₂',0,150,5,80,v=>'€'+v],['sh','Share of the year’s fuel there that is skipped',0,100,1,8,v=>v+'%']],S=Object.fromEntries(SL.map(s=>[s[0],s[5]]));S.where=0;S.why=0;
+$('sl').innerHTML=SL.map(([k,n,a,b,st,v])=>`<div class="sl"><label for="i_${k}"><span>${n}</span><output id="o_${k}"></output></label><input id="i_${k}" type="range" min="${a}" max="${b}" step="${st}" value="${v}"></div>`).join('');
+const PK=[['where','Where it skips buying',['EU airport','UK airport','Elsewhere']],['why','Reason',['Price','Fuel shortage']]];
+$('picks').innerHTML=PK.map(([k,n,o])=>`<div class="pick" role="group" aria-label="${n}"><h3>${n}</h3><div class="chips">${o.map((x,i)=>`<button data-k="${k}" data-i="${i}">${x}</button>`).join('')}</div></div>`).join('');
+/* EUROCONTROL's two example flights, joined by a straight line */
+function calc(d,p,g,co){const share=d<=600?1:1-(d-600)/600,ret=mix(2037,3592,(d-300)/300),R=ret*share,b=mix(45.1/2037,167.5/3592,(d-300)/300),E=R*b,save=R/1000*p*g/100,cost=E/1000*(p+3.15*co);return{share,ret,R,E,co2:E*3.15,save,cost,net:save-cost,be:100*b*(p+3.15*co)/p}}
+const eur=v=>(v<0?'−':'')+'€'+Math.abs(Math.round(v/10)*10).toLocaleString('en-GB'),kg=v=>v>=1000?(v/1000).toFixed(1)+' tonnes':Math.round(v)+' kg';
+let G;
+function answer(){const r=calc(S.d,S.p,S.g,S.co),o=[],win=r.net>5;
+  SL.forEach(s=>$('o_'+s[0]).textContent=s[6](S[s[0]]));
+  o.push(S.why===1?['This trip',(r.net<0?'Costs ':'Saves ')+eur(Math.abs(r.net)),r.net<0?'r':'g','In a shortage, the point is to have fuel for the next flight, so it can make sense even at a loss.']:[win?'The airline is ahead by':'The airline loses',eur(Math.abs(r.net)),win?'g':'r',`Buying here saves ${eur(r.save)}. Carrying it costs ${eur(r.cost)}. It only pays if fuel there is at least ${r.be.toFixed(1)}% dearer.`]);
+  o.push(['Extra fuel on board',kg(r.R),'e',(r.share<1?`That is ${Math.round(r.share*100)}% of the fuel for the way back. Any more and the example aircraft is too heavy to land. `:'That is all the fuel for the way back. ')+`Carrying it burns ${kg(r.E)}, which makes ${kg(r.co2)} of CO₂.`]);
+  const up=100-S.sh,low=up<90;
+  if(S.where===0)o.push(['The EU rule',low?(S.why?'Below 90%, with a possible reason':'Below 90%, so a fine applies'):'Within the limit',low?(S.why?'e':'r'):'g',!low?`Loading ${up}% over the year keeps this airline at or above 90% at that airport.`:S.why?`Loading only ${up}% needs a justification. A shortage can count as fuel safety when an official notice to pilots backs it up.`:`Loading only ${up}% over the year breaks the rule. The fine is at least twice the average fuel price for every tonne not loaded, which would be about ${eur(2*S.p*(1+S.g/100))} a tonne here.`]);
+  else o.push(S.where===1?['The rule','No UK limit so far','g','The EU rule looks at EU airports only. The UK asked for evidence on tankering in summer 2026.']:['The rule','The EU limit doesn’t apply','g','It covers large EU airports, and the same rule applies in Zurich and Geneva. This page did not check other countries’ own rules.']);
+  o.push(['Overflight charge','No change','','In Europe it uses the certified maximum weight, so the extra fuel makes no difference.']);
+  $('out').innerHTML=o.map(a=>`<div class="ans"><h3>${a[0]}</h3><b class="${a[2]}">${a[1]}</b><p>${a[3]}</p></div>`).join('');
+  $('picks').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(S[b.dataset.k]===+b.dataset.i)));
+  $('i_sh').closest('.sl').style.opacity=S.where?.45:1;$('gain').setAttribute('aria-label',`Line chart of what the airline gains by distance. At ${S.d} nautical miles it is ${eur(r.net)}.`);chart(r)}
+/* gain against distance, with the chosen trip marked */
+function chart(r){if(!G)return;const[c,W,H]=G,f=W<520?14:16,l=f*3.7,rr=W-f*1.6,tp=f*3.4,bt=H-f*2.6,pts=[];for(let d=200;d<=900;d+=10)pts.push([d,calc(d,S.p,S.g,S.co).net]);
+  let hi=Math.max(100,...pts.map(p=>p[1])),lo=Math.min(-100,...pts.map(p=>p[1]));const st=[100,200,500,1000,2000].find(s=>(hi-lo)/s<=5)||5000;hi=Math.ceil(hi/st)*st;lo=Math.floor(lo/st)*st;const X=d=>l+(rr-l)*(d-200)/700,Y=v=>bt-(bt-tp)*(v-lo)/(hi-lo);
+  c.fillStyle='#103760';c.fillRect(0,0,W,H);txt(c,'Gain per trip, by distance',f,f*1.5,f*1.1,800);for(let v=lo;v<=hi;v+=st){c.fillStyle=v?'#ffffff26':'#ffffffb0';c.fillRect(l,Y(v)-(v?.5:1),rr-l,v?1:2);txt(c,(v<0?'−':'')+'€'+Math.abs(v).toLocaleString('en-GB'),l-f*.5,Y(v),f*.85,600,'right',SOFT)}
+  for(const d of[200,400,600,800])txt(c,d+(d===800?' NM':''),X(d),bt+f*1.3,f*.85,600,'center',SOFT);
+  const z=Y(0);for(const[y0,h,col]of[[0,z,GR],[z,H-z,EX]]){c.save();c.beginPath();c.rect(0,y0,W,h);c.clip();c.beginPath();pts.forEach((p,i)=>c[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));c.strokeStyle=col;c.lineWidth=3;c.lineJoin='round';c.stroke();c.lineTo(X(900),z);c.lineTo(X(200),z);c.closePath();c.globalAlpha=.18;c.fillStyle=col;c.fill();c.restore()}
+  const x=X(S.d),y=Y(r.net);c.beginPath();c.arc(x,y,f*.5,0,TAU);c.fillStyle='#fff';c.fill();const near=y<tp+f*2.2;tag(c,eur(r.net),clamp(x,l+f*2,rr-f*2),near?y+f*1.7:y-f*1.7,f,'#fff',K)}
+$('sl').addEventListener('input',e=>{S[e.target.id.slice(2)]=+e.target.value;answer()});
+$('picks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.k]=+b.dataset.i;answer()});
+
+$('src').innerHTML='Sources: '+[['EUROCONTROL on fuel tankering, 2019','https://www.eurocontrol.int/sites/default/files/2019-06/think-paper-fuel-tankering-2019_0.pdf'],['The EUROCONTROL team’s 2021 paper','https://www.mdpi.com/2226-4310/8/2/37'],['EU Regulation 2023/2405, Articles 3, 5 and 12','https://eur-lex.europa.eu/eli/reg/2023/2405/2023-10-31/eng/pdf'],['Commission notice, May 2026','https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX%3A52026XC02669'],['OPSGROUP on the EU rule','https://ops.group/blog/refueleu-europes-new-anti-tankering-rules-explained/?print=pdf'],['UK call for evidence','https://www.gov.uk/government/calls-for-evidence/saf-mandate-saf-supply-and-industry-certainty-in-an-evolving-market/saf-mandate-saf-supply-and-industry-certainty-in-an-evolving-market'],['Lufthansa at Frankfurt, October 2026','https://www.businessday.co.za/world/2026-10-15-lufthansa-jets-told-to-carry-extra-fuel-into-frankfurt-report/'],['Summary of EASA’s 2026 report','https://emitter360.com/briefings/easa-2025-review-is-about-evidence/'],['EU review, December 2026','https://avi-go.com/news/articles/702049b026fbc9fe5afeae831b453279'],['EUROCONTROL route charges circular','https://www.eurocontrol.int/sites/default/files/2024-12/circ-2025-01-eurocontrol-route-charges-system.pdf'],['Jet fuel price, 22 December 2026','https://avi-go.com/news/articles/b18518135b534c15527fce64165c5479'],['EU carbon price, 14 December 2026','https://carbonprice.co.uk/eu-carbon-price']].map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(', ')+'.';
+function size(){F=fit(film,w=>w>=900?Math.min(w*.5625,Math.max(420,innerHeight*.8)):w>560?w*.86:w*1.55);G=fit($('gain'),w=>w<520?w*.72:w*.52);paint();answer()}
+let lw=0;const ro=new ResizeObserver(()=>{if(innerWidth!==lw){lw=innerWidth;size()}});ro.observe(document.body);
+Promise.all(['600','800','900'].map(w=>document.fonts.load(w+' 20px Overpass'))).then(size).catch(()=>{});
+}
+</script>
+</body>
+</html>
