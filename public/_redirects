@@ -1,0 +1,3 @@
+# The aviation pages moved from /aviation to /learning/aviation. Cloudflare reads this file; the local Node server does not.
+/aviation /learning/aviation/ 301
+/aviation/* /learning/aviation/:splat 301
