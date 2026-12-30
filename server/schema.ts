@@ -1,5 +1,5 @@
 /**
- * Everything mutable belongs to a sandbox. The same schema runs on a SQLite file locally
+ * Everything mutable belongs to a sandbox, except topic requests. The same schema runs on a SQLite file locally
  * and on Cloudflare D1 when hosted.
  */
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
@@ -83,4 +83,18 @@ export const emails = sqliteTable(
     createdAt: integer('created_at').notNull(),
   },
   (t) => [index('emails_sandbox_idx').on(t.sandboxId)],
+);
+
+/**
+ * Films that visitors to /learning/aviation have asked for. This is the one table that is real rather than part of the
+ * demo: it has no sandbox, it is never cleaned up, and no endpoint reads it back. "npm run topic-requests" lists it.
+ */
+export const topicRequests = sqliteTable(
+  'topic_requests',
+  {
+    id: text('id').primaryKey(),
+    topic: text('topic').notNull(),
+    createdAt: integer('created_at').notNull(),
+  },
+  (t) => [index('topic_requests_created_idx').on(t.createdAt)],
 );

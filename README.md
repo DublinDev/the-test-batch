@@ -117,6 +117,7 @@ Errors always look like `{ "error": { "code": "...", "message": "...", "fields":
 - `shared/` holds the types and the switch definitions used by both.
 - `tests/` is the reference Playwright suite, built with page objects. See [tests/README.md](tests/README.md).
 - `examples/` holds one-feature demonstrations that import nothing from `tests/`.
+- `public/learning/aviation/` is a separate set of static pages on how aviation works. Its "Request a topic" form is the one thing on the site that saves real data. `npm run topic-requests` lists what visitors asked for. It needs a Cloudflare sign-in, because no page or endpoint shows the list.
 - `drizzle/` holds the database migrations, generated from `server/schema.ts` with `npm run db:generate`.
 
 `npm run test:workers` runs the same tests against the Cloudflare Workers runtime locally, to check the two runtimes behave the same.

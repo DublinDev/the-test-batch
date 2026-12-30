@@ -16,7 +16,9 @@
   // (about 70 sandboxes and 300 writes in half a minute), tight enough to stop a runaway script.
   "ratelimits": [
     { "name": "SANDBOX_LIMITER", "namespace_id": "1001", "simple": { "limit": 150, "period": 60 } },
-    { "name": "WRITE_LIMITER", "namespace_id": "1002", "simple": { "limit": 900, "period": 60 } }
+    { "name": "WRITE_LIMITER", "namespace_id": "1002", "simple": { "limit": 900, "period": 60 } },
+    // Topic requests are kept for good, so they have a much lower limit.
+    { "name": "TOPIC_LIMITER", "namespace_id": "1003", "simple": { "limit": 10, "period": 60 } }
   ],
   "d1_databases": [
     {

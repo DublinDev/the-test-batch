@@ -14,6 +14,7 @@ interface Bindings {
   /** Cloudflare rate limiters, counted per visitor address. Limits are set in wrangler.jsonc. */
   SANDBOX_LIMITER?: RateLimiter;
   WRITE_LIMITER?: RateLimiter;
+  TOPIC_LIMITER?: RateLimiter;
 }
 
 interface RateLimiter {
@@ -26,7 +27,7 @@ export default {
   fetch(request: Request, env: Bindings, ctx: ExecutionContext) {
     if (!cached || cached.binding !== env.DB) {
       const rateLimit: RateLimit = async (kind, key) => {
-        const limiter = kind === 'sandbox' ? env.SANDBOX_LIMITER : env.WRITE_LIMITER;
+        const limiter = kind === 'sandbox' ? env.SANDBOX_LIMITER : kind === 'topic' ? env.TOPIC_LIMITER : env.WRITE_LIMITER;
         return limiter ? (await limiter.limit({ key })).success : true;
       };
       const app = createApp({ db: drizzle(env.DB, { schema }) as unknown as Database, payOrigin: env.PAY_ORIGIN, rateLimit });
