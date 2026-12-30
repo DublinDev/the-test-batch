@@ -44,12 +44,13 @@ const ENDPOINTS: Endpoint[] = [
   { method: 'delete', path: '/api/sandbox', tag: 'Sandbox', summary: 'Delete the current sandbox and everything in it.', responses: { '204': 'Deleted.' } },
   { method: 'get', path: '/api/sandbox/switches', tag: 'Sandbox', summary: 'The current switch values and the definition of every switch.', responses: { '200': 'Switches and definitions.' } },
   { method: 'put', path: '/api/sandbox/switches', tag: 'Sandbox', summary: 'Turn bug and chaos switches on or off. Send only the ones you want to change.', body: Object.fromEntries(SWITCH_DEFINITIONS.map((def) => [def.id, def.kind === 'toggle' ? 'true or false.' : `One of ${def.choices!.map((c) => c.value).join(', ')}.`])), responses: { '200': 'Sandbox state.', '400': 'Unknown switch or invalid value.' } },
+  { method: 'post', path: '/api/topic-requests', tag: 'Site', summary: 'Ask for a film on /learning/aviation. Unlike everything else here, this is real: requests are kept outside the sandbox, so please do not practise on it.', body: { topic: 'string, 3 to 200 characters, without links.' }, responses: { '201': 'Saved.', '400': 'Validation failed.', '429': 'Too many requests.' } },
   { method: 'get', path: '/api/config', tag: 'Site', summary: 'Site settings the front end needs, such as the origin of the payment service.', responses: { '200': 'The settings.' } },
   { method: 'get', path: '/api/health', tag: 'Site', summary: 'Answers when the API is up.', responses: { '200': 'ok.' } },
 ];
 
 const INTRO =
-  'The API behind The Test Batch, a demo bakery built to be tested. Everything you change lives in a sandbox: send the tb_sandbox cookie, or the X-Sandbox-Id header with an id from POST /api/sandbox. Errors always have the shape { "error": { "code", "message", "fields" } }. Nothing here is real: no orders, no payments, no email. On the public site, requests that change something are limited per address and answer 429 with a Retry-After header when the limit is reached.';
+  'The API behind The Test Batch, a demo bakery built to be tested. Everything you change lives in a sandbox: send the tb_sandbox cookie, or the X-Sandbox-Id header with an id from POST /api/sandbox. Errors always have the shape { "error": { "code", "message", "fields" } }. Nothing here is real: no orders, no payments, no email. The one exception is POST /api/topic-requests. On the public site, requests that change something are limited per address and answer 429 with a Retry-After header when the limit is reached.';
 
 export function openApiDocument() {
   const paths: Record<string, Record<string, unknown>> = {};

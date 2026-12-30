@@ -36,6 +36,15 @@ li a:hover{background:#1a5288}li a:hover h3{text-decoration:underline;text-decor
 @media(max-width:999px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}.odd li:first-child{grid-column:1/-1}}
 @media(min-width:620px) and (max-width:999px){.odd li:first-child a{flex-direction:row}.odd li:first-child img{width:56%;height:100%}}
 @media(max-width:619px){ul{grid-template-columns:minmax(0,1fr)}}
+#request form{background:var(--tile);border-radius:8px;padding:clamp(18px,2.4vw,28px)}
+#request p{margin:0 0 14px;color:var(--soft);max-width:70ch}
+#request label{display:block;font-weight:700;font-size:19px;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+#topic{flex:1 1 280px;min-height:48px;padding:10px 14px;border:2px solid #7fa3c7;border-radius:8px;background:#08213b;color:#fff;font:inherit}
+#request button{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:var(--p);color:#08213b;font:inherit;font-weight:700;cursor:pointer}
+#request button:hover{background:#ffa9d4}#request button:disabled{opacity:.6;cursor:default}
+#request .note{font-size:16px;margin:12px 0 0}#request #sent{color:var(--cream);font-weight:600;margin:12px 0 0}#request #sent:empty{display:none}
+.hp{position:absolute;left:-9999px}
 footer{padding-block:clamp(28px,4vw,48px);color:var(--soft);font-size:16px}
 footer p{margin:0;max-width:80ch}
 </style>
@@ -44,7 +53,7 @@ footer p{margin:0;max-width:80ch}
 <header>
 <h1>How flying works</h1>
 <p>25 short films about aviation. Pick a tile to watch one, then explore the topic on the same page.</p>
-<nav aria-label="Topic groups"><a href="#at-the-airport">At the airport</a><a href="#in-the-sky">In the sky</a><a href="#the-aircraft">The aircraft</a><a href="#rules-and-money">Rules and money</a></nav>
+<nav aria-label="Topic groups"><a href="#at-the-airport">At the airport</a><a href="#in-the-sky">In the sky</a><a href="#the-aircraft">The aircraft</a><a href="#rules-and-money">Rules and money</a><a href="#request">Request a topic</a></nav>
 </header>
 <main>
 <section id="at-the-airport" aria-labelledby="at-the-airport-h"><h2 id="at-the-airport-h">At the airport</h2><ul class="r0 "><li><a href="runway-numbers/index.html"><img src="assets/runway-numbers.jpg" alt="" width="800" height="500"><div><h3>Runway numbers</h3><p>What the big painted numbers mean, and why they sometimes change.</p><p class="try">2 min film, then: turn a runway and drag the years</p></div></a></li>
@@ -72,7 +81,30 @@ footer p{margin:0;max-width:80ch}
 <li><a href="aircraft-leases/index.html"><img src="assets/aircraft-leases.jpg" alt="" width="800" height="500"><div><h3>Aircraft leases</h3><p>Dry, wet or damp: who brings what, and who pays when the plane is rented.</p><p class="try">3 min film, then: pick a lease and see who gets the invoice</p></div></a></li>
 <li><a href="fuel-tankering/index.html"><img src="assets/fuel-tankering.jpg" alt="" width="800" height="500"><div><h3>Fuel tankering</h3><p>Why airlines sometimes carry fuel they don’t need for the trip.</p><p class="try">3 min film, then: set the prices and see if it pays</p></div></a></li>
 <li><a href="airline-carbon/index.html"><img src="assets/airline-carbon.jpg" alt="" width="800" height="500"><div><h3>Paying for carbon</h3><p>How Europe’s, the UK’s and the world’s carbon schemes charge airlines.</p><p class="try">3 min film, then: pick a flight and work out what it owes</p></div></a></li></ul></section>
+<section id="request" aria-labelledby="request-h"><h2 id="request-h">Request a topic</h2>
+<form>
+<label for="topic">What should the next film explain?</label>
+<div class="row"><input id="topic" name="topic" required minlength="3" maxlength="200" autocomplete="off" aria-describedby="topic-note"><button>Send request</button></div>
+<div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="sent" role="status"></p>
+<p class="note" id="topic-note">Only what you type here is saved, so please leave out names and contact details. You won’t get a reply, and not every topic becomes a film.</p>
+</form></section>
 </main>
 <footer><p>These are general explanations, not operational, legal or billing advice. The narration is a computer-generated voice. Each page lists its own sources and limits.</p></footer>
+<script>
+document.querySelector('#request form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target, button = form.querySelector('button'), sent = document.getElementById('sent');
+  button.disabled = true; sent.textContent = 'Sending…';
+  let message = 'That didn’t send. Please try again.';
+  try {
+    const r = await fetch('/api/topic-requests', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+    const answer = await r.json();
+    if (r.status === 201 && answer.ok) { message = 'Thanks, your request is saved.'; form.reset(); }
+    else if (answer.error) message = answer.error.fields?.topic || answer.error.message;
+  } catch {}
+  sent.textContent = message; button.disabled = false;
+});
+</script>
 </body>
 </html>

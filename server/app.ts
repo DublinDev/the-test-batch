@@ -2,7 +2,7 @@
  * The Test Batch API. One Hono app that runs unchanged on Node (local) and on Cloudflare Workers (hosted).
  * The only things the two runtimes supply are the database handle and the WebSocket upgrader.
  */
-import { and, asc, desc, eq, lt, sql } from 'drizzle-orm';
+import { and, asc, count, desc, eq, gte, lt, sql } from 'drizzle-orm';
 import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
@@ -59,6 +59,10 @@ const MAX_ATTEMPT = 20;
 const MAX_ORDERS = 50;
 const MAX_EMAILS = 100;
 const CAKE_MESSAGE_LIMIT = 40;
+const TOPIC_MIN = 3;
+const TOPIC_MAX = 200;
+/** Across all visitors. Stops a script from filling the database, and is far more than real visitors will send. */
+const MAX_TOPIC_REQUESTS_A_DAY = 200;
 
 const SHOPS: CollectionOptions['shops'] = [
   { id: 'quay-street', name: 'Quay Street', address: '12 Quay Street' },
@@ -107,7 +111,7 @@ const toSummary = ({ description: _d, reviews: _r, ...summary }: (typeof BAKES)[
  * Asked before every request that changes something. Returns false when the caller has made too many.
  * The hosted site backs this with Cloudflare's rate limiter. Locally there is no limit unless one is supplied.
  */
-export type RateLimit = (kind: 'sandbox' | 'write', key: string) => Promise<boolean>;
+export type RateLimit = (kind: 'sandbox' | 'topic' | 'write', key: string) => Promise<boolean>;
 
 export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigin: string; rateLimit?: RateLimit }) {
   const app = new Hono<Env>();
@@ -191,7 +195,7 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
     app.use('/api/*', async (c, next) => {
       if (c.req.method === 'GET' || c.req.method === 'HEAD' || c.req.method === 'OPTIONS') return next();
       const address = c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? 'unknown';
-      const kind = c.req.method === 'POST' && c.req.path === '/api/sandbox' ? 'sandbox' : 'write';
+      const kind = c.req.path === '/api/topic-requests' ? 'topic' : c.req.method === 'POST' && c.req.path === '/api/sandbox' ? 'sandbox' : 'write';
       if (!(await rateLimit(kind, address))) {
         c.header('Retry-After', '60');
         return fail(c, 429, 'rate-limited', 'Too many requests from your address. Wait a minute and try again.');
@@ -240,9 +244,10 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
   });
 
   // 2. Apply latency and failures. The sandbox endpoints are exempt so the switches can always be turned off again.
+  // Topic requests are exempt because they are real, not part of the demo.
   app.use('/api/*', async (c, next) => {
     const path = c.req.path;
-    if (path.startsWith('/api/sandbox') || path === '/api/health' || path === '/api/config' || path === '/api/docs' || path === '/api/openapi.json' || path.startsWith('/api/ws')) return next();
+    if (path.startsWith('/api/sandbox') || path === '/api/health' || path === '/api/config' || path === '/api/docs' || path === '/api/openapi.json' || path === '/api/topic-requests' || path.startsWith('/api/ws')) return next();
     const switches = c.get('switches');
     const sandbox = c.get('sandbox');
     if (switches['api-delay'] > 0) await sleep(switches['api-delay']);
@@ -830,6 +835,32 @@ export function createApp({ db, payOrigin, rateLimit }: { db: Database; payOrigi
           .limit(1)
       : [];
     return rows[0] ? c.json(toEmail(rows[0])) : fail(c, 404, 'not-found', 'That email is not in your inbox.');
+  });
+
+  // ---------- Topic requests ----------
+
+  // The form on /learning/aviation. Only the topic is stored: no name, no email and no address.
+  app.post('/api/topic-requests', async (c) => {
+    const body = (await c.req.json().catch(() => null)) as { topic?: unknown; website?: unknown } | null;
+    // Control characters go too, because the list is read in a terminal.
+    const topic = typeof body?.topic === 'string' ? body.topic.replace(/[\p{C}\s]+/gu, ' ').trim() : '';
+    if (topic.length < TOPIC_MIN || topic.length > TOPIC_MAX) {
+      return fail(c, 400, 'validation', 'Check the topic.', { topic: `Use ${TOPIC_MIN} to ${TOPIC_MAX} characters.` });
+    }
+    if (/https?:|www\./i.test(topic)) return fail(c, 400, 'validation', 'Check the topic.', { topic: 'Leave out links.' });
+    // Visitors never see the "website" field, so only a script fills it in. It gets the usual answer and nothing is stored.
+    if (body?.website) return c.json({ ok: true }, 201);
+
+    const now = Date.now();
+    const today = await db
+      .select({ n: count() })
+      .from(schema.topicRequests)
+      .where(gte(schema.topicRequests.createdAt, now - 24 * 60 * 60 * 1000));
+    if ((today[0]?.n ?? 0) >= MAX_TOPIC_REQUESTS_A_DAY) {
+      return fail(c, 429, 'too-many-topics', 'There have been a lot of requests today. Please try again tomorrow.');
+    }
+    await db.insert(schema.topicRequests).values({ id: crypto.randomUUID(), topic, createdAt: now });
+    return c.json({ ok: true }, 201);
   });
 
   return app;
